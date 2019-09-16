@@ -26,7 +26,6 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
 
 from typing import Tuple, List
-from ccpn.util.Constants import DEFAULT_ISOTOPE_DICT
 from ccpnmodel.ccpncore.lib.molecule import Labeling
 
 
