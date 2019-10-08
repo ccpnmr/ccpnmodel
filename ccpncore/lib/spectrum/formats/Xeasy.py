@@ -74,7 +74,7 @@ def readParams(paramFileName):
         return
 
     if line[-1] != '1':
-        print('Warning: this XEASY param file version is not 1 so might not be interpreted correctly')
+        getLogger().warning('this XEASY param file version is not 1 so might not be interpreted correctly')
 
     lines = fileObj.readlines()
 
