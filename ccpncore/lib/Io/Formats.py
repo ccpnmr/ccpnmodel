@@ -149,6 +149,10 @@ def analyseUrl(filePath):
     # NBNB TODO:ED is this OK? enough?
     return ('Project', NMRSTAR, filePath)
 
+  elif filePath.endswith('.param'):
+    # NBNB TODO:ED is this OK? enough?
+    return ('Spectrum', XEASY, filePath)
+
   # Set up for further analysis
   dirName, fileName = os.path.split(filePath)
 
