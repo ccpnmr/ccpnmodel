@@ -29,6 +29,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 import os, sys
 
 from ccpn.util.Common import checkIsotope
+from ccpn.util.Logging import getLogger
 
 # from memops.qtgui.MessageDialog import showError
 
@@ -72,8 +73,8 @@ def readParams(fileName):
   if len(headerData) < UCSF_FILE_HEADER:
     msg = "UCSF file %s appears truncated"
     # showError('Error', msg % fileName)
-    print(msg)
-    return
+    getLogger().error(msg)
+    raise RuntimeError
   
   if headerData[:8] != b'UCSF NMR':
     msg = "UCSF file %s not proper UCSF format"
@@ -101,6 +102,7 @@ def readParams(fileName):
   if sys.byteorder != 'big':
     intVals.byteswap()
     floatVals.byteswap()
+
   for dim in range(numDims):
     base = int(((numDims - dim - 1)*UCSF_DIM_HEADER) / 4)
     numPoint = intVals[base+2]

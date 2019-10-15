@@ -110,7 +110,7 @@ def readParams(paramFileName):
     refPoints = [0] * ndim
     specWidths = [0] * ndim
     specFreqs = [0] * ndim
-    isotopes = [0] * ndim
+    isotopes = [None] * ndim
 
     nbits = getValue('nbits', None, int)
     if nbits is None:

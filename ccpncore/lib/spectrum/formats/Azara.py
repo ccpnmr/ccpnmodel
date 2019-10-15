@@ -123,13 +123,13 @@ def readParams(filePath):
 
       elif keyword == 'ndim':
         nDim = int(data[1])
-        numPoints = [None] * nDim
+        numPoints = [0] * nDim
         blockSizes = [1] * nDim
         refPpms = [1.0] * nDim
         refPoints = [1.0] * nDim
         specWidths = [1000.0] * nDim
         specFreqs = [500.0] * nDim
-        isotopes = ['1H'] * nDim
+        isotopes = [None] * nDim
         sampledSigmas = [[]] * nDim
         sampledValues = [[]] * nDim
 

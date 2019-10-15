@@ -125,7 +125,7 @@ def readParams(paramFileName):
     del refPoints[i]
     del refPpms[i]
   
-  isotopes = _guessConsistentNuclei(specFreqs)
+  # isotopes = _guessConsistentNuclei(specFreqs)
 
   data = (FILE_TYPE, dataFile, numPoints, blockSizes,
           wordSize, isBigEndian, isFloatData,
@@ -137,62 +137,62 @@ def readParams(paramFileName):
 
   return data
   
-def _guessConsistentNuclei(sf):
-
-  ndim = len(sf)
-  isotopes = [None] * ndim
-  ratios = [1.0, 0.4052, 0.2512, 0.1013]
-  nuclei = ['1H', '31P', '13C', '15N']
-  
-  sfs  = list(set(sf))
-  if len(sfs) > 1:  # at least two type of nuclei
-    sfs.sort(reverse=True)
-    bestSets  = {}
-
-    sfsTop = sfs[0]
-    sfs = sfs[1:]
-    while len(ratios) >= ndim:
-      topNucleus  = nuclei[0]
-      ratiosTop = ratios[0]
-
-      # remaining nuclei and spec frequencies
-      ratios = ratios[1:]
-      nuclei = nuclei[1:]
-      targetRatio = sfsTop/ratiosTop
-    
-      currentSet  = [(sfsTop,topNucleus)]         
-      bestSum  = 0
-
-      for sf in sfs:          
-        best  = int(float(sys.maxsize))
-        
-        for i,pair in enumerate(zip(ratios,nuclei)):
-        
-          ratio =pair[0]
-          nucleus = pair[1]
-          error  = abs((sf/ratio) - targetRatio)
-        
-          if error < best:
-            best = error
-            bestIndex  = i
-               
-        currentSet.append((sf,nuclei[bestIndex]))
-        bestSum += best
-      
-      bestSets[bestSum] = currentSet
-  
-    keys = sorted(bestSets.keys())
-  
-    nucleiLookup = {}
-    for matches in bestSets[keys[0]]:
-      nucleiLookup[matches[0]]=matches[1]
-    
-    sfs = [sfsTop]+sfs
-    for i in range(ndim):
-      isotopes[i] = nucleiLookup[sfs[i]]
-
-  else: 
-    for i in range(ndim):
-      isotopes[i] = '1H'
-  
-  return isotopes
+# def _guessConsistentNuclei(sf):
+#
+#   ndim = len(sf)
+#   isotopes = [None] * ndim
+#   ratios = [1.0, 0.4052, 0.2512, 0.1013]
+#   nuclei = ['1H', '31P', '13C', '15N']
+#
+#   sfs  = list(set(sf))
+#   if len(sfs) > 1:  # at least two type of nuclei
+#     sfs.sort(reverse=True)
+#     bestSets  = {}
+#
+#     sfsTop = sfs[0]
+#     sfs = sfs[1:]
+#     while len(ratios) >= ndim:
+#       topNucleus  = nuclei[0]
+#       ratiosTop = ratios[0]
+#
+#       # remaining nuclei and spec frequencies
+#       ratios = ratios[1:]
+#       nuclei = nuclei[1:]
+#       targetRatio = sfsTop/ratiosTop
+#
+#       currentSet  = [(sfsTop,topNucleus)]
+#       bestSum  = 0
+#
+#       for sf in sfs:
+#         best  = int(float(sys.maxsize))
+#
+#         for i,pair in enumerate(zip(ratios,nuclei)):
+#
+#           ratio =pair[0]
+#           nucleus = pair[1]
+#           error  = abs((sf/ratio) - targetRatio)
+#
+#           if error < best:
+#             best = error
+#             bestIndex  = i
+#
+#         currentSet.append((sf,nuclei[bestIndex]))
+#         bestSum += best
+#
+#       bestSets[bestSum] = currentSet
+#
+#     keys = sorted(bestSets.keys())
+#
+#     nucleiLookup = {}
+#     for matches in bestSets[keys[0]]:
+#       nucleiLookup[matches[0]]=matches[1]
+#
+#     sfs = [sfsTop]+sfs
+#     for i in range(ndim):
+#       isotopes[i] = nucleiLookup[sfs[i]]
+#
+#   else:
+#     for i in range(ndim):
+#       isotopes[i] = '1H'
+#
+#   return isotopes

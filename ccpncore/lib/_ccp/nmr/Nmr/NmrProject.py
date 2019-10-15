@@ -37,6 +37,7 @@ from ccpnmodel.ccpncore.lib.Io.Formats import AZARA, BRUKER, FELIX, HDF5, NMRPIP
 from ccpn.util.Path import checkFilePath
 from ccpnmodel.ccpncore.lib import V2Upgrade
 from ccpn.util.Logging import getLogger
+from ccpn.util.isotopes import findNucleiFromSpectrometerFrequencies
 
 
 def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
@@ -61,21 +62,12 @@ def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
     msg = 'Spectrum data format could not be determined for %s' % filePath
     getLogger().warning(msg)
     raise ValueError(msg)
-    # # print(msg)
-    # return None
-
-  #
-  # if dataFileFormat == CCPN:
-  #   return project.getSpectrum(filePath)
 
   formatData = paramModules[dataFileFormat].readParams(filePath)
-
   if formatData is None:
     msg = 'Spectrum load failed for "%s": could not read params' % filePath
     getLogger().warning(msg)
     raise ValueError(msg)
-    # # print(msg)
-    # return None
 
   else:
     fileType, specFile, numPoints, blockSizes, wordSize, isBigEndian, \
@@ -86,8 +78,20 @@ def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
     msg = 'Spectrum data file %s not found' % specFile
     getLogger().warning(msg)
     raise ValueError(msg)
-    # # print(msg)
-    # return None
+
+  if None in isotopes:
+      nuclei = findNucleiFromSpectrometerFrequencies(specFreqs)
+      for i, nuc in enumerate(nuclei):
+          if isotopes[i] is None and nuc is None:
+              getLogger().warning('unable to set isotopeCode[%d] automatically' % i)
+
+          elif isotopes[i] is None and nuc is not None:
+              # Not defined
+              isotopes[i] = nuc.isotopeCode
+
+          elif isotopes[i] is not None:
+              # we had a definition
+              pass
 
   # NBNB TBD REDO!
   # This way of setting DataLocationStores and DataUrls is HOPELESS, STUPID KLUDGE!!
