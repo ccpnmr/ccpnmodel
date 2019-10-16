@@ -43,30 +43,24 @@ from ccpn.util.isotopes import findNucleiFromSpectrometerFrequencies
 def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
 
   isOk, msg = checkFilePath(filePath)
-
   if not isOk:
-    # print(msg)
-    getLogger().warning(msg)
+    getLogger().error(msg)
     raise ValueError(msg)
-    # # showError('Error', msg)
-    # return None
 
-  numPoints = None
+  # dataFileFormat = getSpectrumFileFormat(filePath)
+  if dataFileFormat is None:
+    msg = 'Spectrum data format could not be determined for %s' % filePath
+    getLogger().error(msg)
+    raise ValueError(msg)
 
   paramModules = {AZARA:Azara, BRUKER:Bruker, FELIX:Felix,
                   HDF5:Hdf5, NMRPIPE:NmrPipe, NMRVIEW:NmrView,
                   UCSF:Ucsf, VARIAN:Varian, XEASY:Xeasy}
 
-  # dataFileFormat = getSpectrumFileFormat(filePath)
-  if dataFileFormat is None:
-    msg = 'Spectrum data format could not be determined for %s' % filePath
-    getLogger().warning(msg)
-    raise ValueError(msg)
-
   formatData = paramModules[dataFileFormat].readParams(filePath)
   if formatData is None:
     msg = 'Spectrum load failed for "%s": could not read params' % filePath
-    getLogger().warning(msg)
+    getLogger().error(msg)
     raise ValueError(msg)
 
   else:
@@ -76,7 +70,7 @@ def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
 
   if not os.path.exists(specFile):
     msg = 'Spectrum data file %s not found' % specFile
-    getLogger().warning(msg)
+    getLogger().error(msg)
     raise ValueError(msg)
 
   if None in isotopes:
@@ -120,8 +114,7 @@ def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
       name = commonUtil.incrementName(name)
 
   numberType = 'float' if isFloatData else 'int'
-  experiment = self.createExperiment(name=name, numDim=len(numPoints),
-                                sf=specFreqs, isotopeCodes=isotopes)
+  experiment = self.createExperiment(name=name, numDim=len(numPoints), sf=specFreqs, isotopeCodes=isotopes)
 
   # dataLocationStore = self.root.newDataLocationStore(name=name)
   # dataUrl = dataLocationStore.newDataUrl(url=Url(path=os.path.dirname(filePath)))

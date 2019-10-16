@@ -150,19 +150,24 @@ def readParams(filePath, getFileCount=False):
     
       refPpms[i] = (sw + o) / sf
       refPoints[i] = 0
-      n = 4 * ISOTOPE_INDEX[j]
-      isotope = headData[n:n+4].strip()
 
-      # get rid of null termination
-      m = isotope.find(0)
-      if m >= 0:
-        isotope = (isotope[:n])
-      isotopes.append( checkIsotope(isotope.decode("utf-8")) )
-      
-      if isotope == 'ID': # ?
-        isotopes[i] = None
-      else:
-        isotopes[i] = checkIsotope(isotope.decode("utf-8"))
+      # GWV: removed isotopes parts as it actually picks up the NmrPipe labels with unintentional results, e.g.
+      # CA mapping to a Ca (calcium) isotope)
+      # Instead: the isotope codes are derived in the calling loadData functions on the basis of the spectral frequencies
+      #
+      # n = 4 * ISOTOPE_INDEX[j]
+      # isotope = headData[n:n+4].strip()
+      #
+      # # get rid of null termination
+      # m = isotope.find(0)
+      # if m >= 0:
+      #   isotope = (isotope[:n])
+      # isotopes.append( checkIsotope(isotope.decode("utf-8")) )
+      #
+      # if isotope == 'ID': # ?
+      #   isotopes[i] = None
+      # else:
+      #   isotopes[i] = checkIsotope(isotope.decode("utf-8"))
 
     data = (FILE_TYPE, dataFile, numPoints, blockSizes,
             wordSize, isBigEndian, isFloatData,
