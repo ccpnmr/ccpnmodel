@@ -40,6 +40,9 @@ from array import array
 HEADER_SIZE = 512
 HEADER_BYTE_SIZE = HEADER_SIZE*4
 
+MAGIC_BYTES = [0x40, 0x16, 0x14, 0x7b]
+
+
 NDIM_INDEX = 9
 NPTS_INDEX = (99, 219, 15, 32)
 COMPLEX_INDEX = (55, 56, 51, 54)
@@ -86,14 +89,14 @@ def readParams(filePath, getFileCount=False):
     # showError('Error', msg % filePath)
     return
 
-  byte_order = [ 0x40, 0x16, 0x14, 0x7b ]
+  # byte_order = [ 0x40, 0x16, 0x14, 0x7b ]
   t = [ ord(chr(c)) for c in headData[8:12] ]
-  if t == byte_order:
+  if t == MAGIC_BYTES:
     isBigEndian = True
     
   else:
     t.reverse()
-    if t == byte_order:
+    if t == MAGIC_BYTES:
       isBigEndian = False
       
     else:
@@ -376,12 +379,12 @@ def getRegionData(dataSource:'DataSource', startPoint:Sequence[float], endPoint:
 
 
 def _makeNmrPipe2DHeader(self: 'DataSource', xDim: int = 1, yDim: int = 2):
-    """Make and return a NmrPipe header for dimensions (xdim,ydim)
+    """Make and return a NmrPipe header for dimensions (xdim,ydim) as a float array of length HEADER_SIZE
     """
     xDim -= 1
     yDim -= 1
 
-    magicBytes = [0x40, 0x16, 0x14, 0x7b]
+    magicBytes = MAGIC_BYTES  # [0x40, 0x16, 0x14, 0x7b]
     if sys.byteorder != 'big':
         magicBytes.reverse()
     bytes = array('B')  # unsigned char
@@ -423,6 +426,4 @@ def _makeNmrPipe2DHeader(self: 'DataSource', xDim: int = 1, yDim: int = 2):
             w.frombytes(z)
             header[ISOTOPE_INDEX[n]] = w[0]
 
-    # fp.seek(0,0)
-    # header.tofile(fp)
     return header
