@@ -76,16 +76,15 @@ def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
   if None in isotopes:
       nuclei = findNucleiFromSpectrometerFrequencies(specFreqs)
       for i, nuc in enumerate(nuclei):
-          if isotopes[i] is None and nuc is None:
-              getLogger().warning('unable to set isotopeCode[%d] automatically' % i)
-
-          elif isotopes[i] is None and nuc is not None:
-              # Not defined
-              isotopes[i] = nuc.isotopeCode
-
-          elif isotopes[i] is not None:
+          if isotopes[i] is not None:
               # we had a definition
               pass
+          elif isotopes[i] is None and nuc is not None:
+              # Not defined; use nuc
+              isotopes[i] = nuc.isotopeCode
+          else:
+              getLogger().warning('unable to set isotopeCode[%d] automatically' % i)
+
 
   # NBNB TBD REDO!
   # This way of setting DataLocationStores and DataUrls is HOPELESS, STUPID KLUDGE!!
