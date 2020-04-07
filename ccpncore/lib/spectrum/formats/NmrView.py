@@ -37,6 +37,7 @@ from array import array
 from os import stat
 from math import ceil
 import traceback
+from ccpn.util.Logging import getLogger
 
 FILE_TYPE = 'NMRView'
 
@@ -63,17 +64,14 @@ def readParams(paramFileName):
   
   fileObj = open(dataFileName, 'rb')
   parFileText = []
-  with open(parFileName) as parFile:
-    for line in parFile:
-      parFileText.append(line.strip())
+  if os.path.exists(parFileName):
+    try:
+      with open(parFileName) as parFile:
+        for line in parFile:
+          parFileText.append(line.strip())
+    except IOError as e:
+      getLogger().info(f"the file {parFileName} for the spectrum {dataFileName} exists but can't be read ERROR: {e}")
 
-  headData = fileObj.read(headerSize)
-  if len(headData) < headerSize:
-    msg = 'NmrView file %s appears to be truncated'
-    # showError('Error', msg % dataFile)
-    return
-
-  fileObj.close()
   
   intVals = array('i')
   floatVals = array('f')
