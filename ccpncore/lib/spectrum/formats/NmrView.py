@@ -61,8 +61,13 @@ def readParams(paramFileName):
   dataFileName = os.path.splitext(paramFileName)[0] + '.nv'
   parFileName = os.path.splitext(paramFileName)[0] + '.par'
 
-  
-  fileObj = open(dataFileName, 'rb')
+  with open(dataFileName, 'rb') as fileObj:
+    headData = fileObj.read(headerSize)
+
+    headerDataSize = len(headData)
+    if headerDataSize < headerSize:
+      raise Exception(f"the file {dataFileName} appears to be truncated got {headerDataSize} bytes not {headerSize}")
+
   parFileText = []
   if os.path.exists(parFileName):
     try:
