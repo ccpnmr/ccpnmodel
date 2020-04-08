@@ -6,19 +6,19 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2020"
+__credits__ = ("Ed Brooksbank, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
+__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:15 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2020-04-08 18:35:44 +0100 (Wed, April 08, 2020) $"
+__version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -66,7 +66,8 @@ def readParams(paramFileName):
 
     headerDataSize = len(headData)
     if headerDataSize < headerSize:
-      raise Exception(f"the file {dataFileName} appears to be truncated got {headerDataSize} bytes not {headerSize}")
+      # raise Exception(f"the file {dataFileName} appears to be truncated got {headerDataSize} bytes not {headerSize}")
+      raise Exception("the file %s appears to be truncated got %i bytes not %i" % (dataFileName, headerDataSize, headerSize))
 
   parFileText = []
   if os.path.exists(parFileName):
@@ -75,8 +76,8 @@ def readParams(paramFileName):
         for line in parFile:
           parFileText.append(line.strip())
     except IOError as e:
-      getLogger().info(f"the file {parFileName} for the spectrum {dataFileName} exists but can't be read ERROR: {e}")
-
+      # getLogger().info(f"the file {parFileName} for the spectrum {dataFileName} exists but can't be read ERROR: {e}")
+      getLogger().info("the file %s for the spectrum %s exists but can't be read ERROR: %s" % (parFileName, dataFileName, e))
   
   intVals = array('i')
   floatVals = array('f')
