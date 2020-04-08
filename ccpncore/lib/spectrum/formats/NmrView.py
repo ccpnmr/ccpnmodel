@@ -17,7 +17,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-04-08 18:35:44 +0100 (Wed, April 08, 2020) $"
+__dateModified__ = "$dateModified: 2020-04-08 18:42:23 +0100 (Wed, April 08, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -67,7 +67,7 @@ def readParams(paramFileName):
     headerDataSize = len(headData)
     if headerDataSize < headerSize:
       # raise Exception(f"the file {dataFileName} appears to be truncated got {headerDataSize} bytes not {headerSize}")
-      raise Exception("the file %s appears to be truncated got %i bytes not %i" % (dataFileName, headerDataSize, headerSize))
+      raise Exception("the file {} appears to be truncated got {} bytes not {}".format(dataFileName, headerDataSize, headerSize))
 
   parFileText = []
   if os.path.exists(parFileName):
@@ -77,7 +77,7 @@ def readParams(paramFileName):
           parFileText.append(line.strip())
     except IOError as e:
       # getLogger().info(f"the file {parFileName} for the spectrum {dataFileName} exists but can't be read ERROR: {e}")
-      getLogger().info("the file %s for the spectrum %s exists but can't be read ERROR: %s" % (parFileName, dataFileName, e))
+      getLogger().info("the file {} for the spectrum {} exists but can't be read ERROR: {}".format(parFileName, dataFileName, e))
   
   intVals = array('i')
   floatVals = array('f')
