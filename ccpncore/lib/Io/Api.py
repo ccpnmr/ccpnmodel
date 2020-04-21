@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-04-21 13:40:03 +0100 (Tue, April 21, 2020) $"
+__dateModified__ = "$dateModified: 2020-04-21 14:01:29 +0100 (Tue, April 21, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -498,24 +498,38 @@ def loadProject(path:str, projectName:str=None, askFile:"function"=None,
 def cleanupProject(project):
   """Clean up project preparatory to closing (close log handlers etc.)"""
 
-  # clear loggers before deleting
-  if hasattr(project, '_logger'):
-    logger = project._logger
-    for handler in logger.handlers[:]:
-      logger.removeHandler(handler)
+  # clear log handlers before deleting
+  _clearLogHandlers(project)
 
   # delete temporary project directory, if there is one
   deleteTemporaryDirectory(project)
 
 
+def _clearLogHandlers(project):
+  """clear all log handlers attached to the project"""
+  if hasattr(project, '_logger'):
+    logger = project._logger
+    for handler in logger.handlers[:]:
+      logger.removeHandler(handler)
+
+
+def _cleanupTemporaryLogging(project):
+  """remove any logging pointing to the temporary directory"""
+  if hasattr(project, '_logger') and hasattr(project, '_temporaryDirectory'):
+    logger = project._logger
+    if logger.logPath.startswith(project._temporaryDirectory.name):
+      _clearLogHandlers(project)
+
+
 def deleteTemporaryDirectory(project):
   """delete temporary project directory, if there is one"""
-
-  # handlers need to be removed before deletion
   if hasattr(project, '_temporaryDirectory'):
+    _cleanupTemporaryLogging(project)
     project._temporaryDirectory.cleanup()
+
     del project._temporaryDirectory 
-  
+
+
 def saveProject(project, newPath=None, changeBackup=True,
                 createFallback=False, overwriteExisting=False,
                 checkValid=False, changeDataLocations=False,
