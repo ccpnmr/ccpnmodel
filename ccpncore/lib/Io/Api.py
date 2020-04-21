@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-04-21 13:00:53 +0100 (Tue, April 21, 2020) $"
+__dateModified__ = "$dateModified: 2020-04-21 13:40:03 +0100 (Tue, April 21, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -498,7 +498,7 @@ def loadProject(path:str, projectName:str=None, askFile:"function"=None,
 def cleanupProject(project):
   """Clean up project preparatory to closing (close log handlers etc.)"""
 
-  # clear loggers - before deleting
+  # clear loggers before deleting
   if hasattr(project, '_logger'):
     logger = project._logger
     for handler in logger.handlers[:]:
@@ -509,8 +509,10 @@ def cleanupProject(project):
 
 
 def deleteTemporaryDirectory(project):
-  
-  if hasattr(project, '_temporaryDirectory'):  
+  """delete temporary project directory, if there is one"""
+
+  # handlers need to be removed before deletion
+  if hasattr(project, '_temporaryDirectory'):
     project._temporaryDirectory.cleanup()
     del project._temporaryDirectory 
   
@@ -827,13 +829,14 @@ def saveProject(project, newPath=None, changeBackup=True,
     if undo is not None:
       undo.decreaseBlocking()
   
-  if newPath == oldPath:
+  if newPath != oldPath:
+    # create a new logger if the path has changed
     logger = _createLogger(project, useFileLogger=useFileLogger)
 
   if result and (newProjectName != oldProjectName or
                    removeCcpnDirectorySuffix(newPath) != removeCcpnDirectorySuffix(oldPath)):
     # save in newlocation succeeded - remove temporary directories
-    cleanupProject(project)
+    deleteTemporaryDirectory(project)
 
   return result
 
