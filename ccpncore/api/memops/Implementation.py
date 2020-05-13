@@ -14435,7 +14435,7 @@ Implementations
       )
 
     # NB must be done by direct access
-    for topObj in self.__dict__['topObjects'].values():
+    for topObj in list(self.__dict__['topObjects'].values()):
       if topObj.isDeleted:
         for repository in topObj.activeRepositories:
           topObj.removeFrom(repository)
@@ -14455,7 +14455,7 @@ Implementations
       )
 
     # NB must be done by direct access
-    for topObj in self.__dict__['topObjects'].values():
+    for topObj in list(self.__dict__['topObjects'].values()):
       if topObj.isDeleted:
         for repository in topObj.activeRepositories:
           topObj.removeFrom(repository)
