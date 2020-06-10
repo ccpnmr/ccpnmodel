@@ -33,7 +33,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-06-10 13:19:15 +0100 (Wed, June 10, 2020) $"
+__dateModified__ = "$dateModified: 2020-06-10 17:30:02 +0100 (Wed, June 10, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -493,8 +493,9 @@ def _deleteFromV3(obj):
   getApp = getApplication()
   if getApp:
     project = getApp.project
-    if obj in project._data2Obj:
+    if project and obj in project._data2Obj:
       v3obj = project._data2Obj[obj]
       v3obj.delete()
-    else:
-      raise RuntimeError('trying to delete object {}'.format(obj))
+      return
+
+  raise RuntimeError('trying to delete object {}'.format(obj))
