@@ -23,23 +23,21 @@ the keys of either source or target, but can change the key of linked-to objects
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
-
+__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2020"
+__credits__ = ("Ed Brooksbank, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
+__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:09 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2020-06-10 13:19:15 +0100 (Wed, June 10, 2020) $"
+__version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
 #=========================================================================================
-
 __author__ = "$Author: CCPN $"
 __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
@@ -52,7 +50,7 @@ from ccpnmodel.ccpncore.memops.metamodel import Constants as metaConstants
 from ccpnmodel.ccpncore.memops.ApiError import ApiError
 from ccpnmodel.ccpncore.memops.metamodel import Util as metaUtil
 
-def mergeObjects(sourceObj,targetObj):
+def mergeObjects(sourceObj,targetObj, _useV3Delete=False):
   """Merges sourceObj into targetObj, deleting sourceObj.
   Attributes and links from sourceObj are added to targetObj
   provided 1) that they are not there already, and  
@@ -467,14 +465,36 @@ def mergeObjects(sourceObj,targetObj):
                 oo.__dict__['topObject'] = topObj
 
       targetObj.checkValid()
-      sourceObj.delete()
+      if _useV3Delete:
+        _deleteFromV3(sourceObj)
+      else:
+        sourceObj.delete()
+
     finally:
       if undo is not None:
         undo.clear()
 
   else:
     targetObj.checkValid()
-    sourceObj.delete()
+    if _useV3Delete:
+      _deleteFromV3(sourceObj)
+    else:
+      sourceObj.delete()
 
   return targetObj
-   
+
+
+def _deleteFromV3(obj):
+  """Method to delete an object from the v3 identifier
+  Required because v3 notifiers are missed otherwise
+  """
+  from ccpn.framework.Application import getApplication
+
+  getApp = getApplication()
+  if getApp:
+    project = getApp.project
+    if obj in project._data2Obj:
+      v3obj = project._data2Obj[obj]
+      v3obj.delete()
+    else:
+      raise RuntimeError('trying to delete object {}'.format(obj))
