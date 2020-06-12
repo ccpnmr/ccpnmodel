@@ -33,7 +33,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-06-10 17:30:02 +0100 (Wed, June 10, 2020) $"
+__dateModified__ = "$dateModified: 2020-06-12 16:00:40 +0100 (Fri, June 12, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -467,6 +467,7 @@ def mergeObjects(sourceObj,targetObj, _useV3Delete=False):
       targetObj.checkValid()
       if _useV3Delete:
         _deleteFromV3(sourceObj)
+        _notifyChangeV3(targetObj)
       else:
         sourceObj.delete()
 
@@ -478,6 +479,7 @@ def mergeObjects(sourceObj,targetObj, _useV3Delete=False):
     targetObj.checkValid()
     if _useV3Delete:
       _deleteFromV3(sourceObj)
+      _notifyChangeV3(targetObj)
     else:
       sourceObj.delete()
 
@@ -499,3 +501,20 @@ def _deleteFromV3(obj):
       return
 
   raise RuntimeError('trying to delete object {}'.format(obj))
+
+def _notifyChangeV3(obj):
+  """Method to notify an object from the v3 identifier
+  Required because v3 notifiers are missed otherwise
+  """
+  from ccpn.framework.Application import getApplication
+
+  getApp = getApplication()
+  if getApp:
+    project = getApp.project
+    if project and obj in project._data2Obj:
+      v3obj = project._data2Obj[obj]
+      v3obj._finaliseAction('change')
+      return
+
+  raise RuntimeError('trying to notify object {}'.format(obj))
+
