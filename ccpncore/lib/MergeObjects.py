@@ -33,7 +33,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-06-12 16:00:40 +0100 (Fri, June 12, 2020) $"
+__dateModified__ = "$dateModified: 2020-06-23 15:18:26 +0100 (Tue, June 23, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -50,7 +50,7 @@ from ccpnmodel.ccpncore.memops.metamodel import Constants as metaConstants
 from ccpnmodel.ccpncore.memops.ApiError import ApiError
 from ccpnmodel.ccpncore.memops.metamodel import Util as metaUtil
 
-def mergeObjects(sourceObj,targetObj, _useV3Delete=False):
+def mergeObjects(sourceObj,targetObj, _useV3Delete=False, _mergeFunc=None):
   """Merges sourceObj into targetObj, deleting sourceObj.
   Attributes and links from sourceObj are added to targetObj
   provided 1) that they are not there already, and  
@@ -466,6 +466,8 @@ def mergeObjects(sourceObj,targetObj, _useV3Delete=False):
 
       targetObj.checkValid()
       if _useV3Delete:
+        if _mergeFunc:
+          _mergeFunc(sourceObj, targetObj)
         _deleteFromV3(sourceObj)
         _notifyChangeV3(targetObj)
       else:
@@ -478,6 +480,8 @@ def mergeObjects(sourceObj,targetObj, _useV3Delete=False):
   else:
     targetObj.checkValid()
     if _useV3Delete:
+      if _mergeFunc:
+        _mergeFunc(sourceObj, targetObj)
       _deleteFromV3(sourceObj)
       _notifyChangeV3(targetObj)
     else:
@@ -502,6 +506,7 @@ def _deleteFromV3(obj):
 
   raise RuntimeError('trying to delete object {}'.format(obj))
 
+
 def _notifyChangeV3(obj):
   """Method to notify an object from the v3 identifier
   Required because v3 notifiers are missed otherwise
@@ -517,4 +522,20 @@ def _notifyChangeV3(obj):
       return
 
   raise RuntimeError('trying to notify object {}'.format(obj))
+
+
+def _mergeResonances(sourceObj, targetObj):
+  from ccpn.framework.Application import getApplication
+
+  getApp = getApplication()
+  if getApp:
+    project = getApp.project
+    if project and sourceObj in project._data2Obj and targetObj in project._data2Obj:
+
+      # v3 update of chemicalShift ids
+      for shift in project._data2Obj[targetObj].chemicalShifts:
+        shift._refreshPid()
+      return
+
+  raise RuntimeError('trying to merge objects {} -> {}'.format(sourceObj, targetObj))
 

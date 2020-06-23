@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-06-10 13:19:15 +0100 (Wed, June 10, 2020) $"
+__dateModified__ = "$dateModified: 2020-06-23 15:18:26 +0100 (Tue, June 23, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -123,7 +123,7 @@ def absorbResonance(self:'Resonance', resonanceB) -> 'Resonance':
     if matchAppData:
       resonanceB.removeApplicationData(matchAppData)
   
-  MergeObjects.mergeObjects(resonanceB, self, _useV3Delete=True)
+  MergeObjects.mergeObjects(resonanceB, self, _useV3Delete=True, _mergeFunc=MergeObjects._mergeResonances)
   
   # Must be after resonance merge, so that links to peaks are properly set
   for shiftA in self.shifts:
