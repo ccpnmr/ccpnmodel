@@ -14,7 +14,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-02-11 17:32:53 +0000 (Tue, February 11, 2020) $"
+__dateModified__ = "$dateModified: 2020-07-15 15:31:51 +0100 (Wed, July 15, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -402,7 +402,7 @@ def getSliceData(self: 'DataSource', position=None, sliceDim: int = 1):
 
             if blockData.dtype != numpy.float32:
                 blockData = numpy.array(blockData, numpy.float32)
-            data[sliceLower:sliceUpper] = blockData[blockSlice].squeeze()
+            data[sliceLower:sliceUpper] = blockData[tuple(blockSlice)].squeeze()
 
         except Exception as es:
             getLogger().warning('getSliceData: error loading last blockData')
