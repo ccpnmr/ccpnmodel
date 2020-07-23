@@ -49,23 +49,25 @@ def fetchDataUrl(self:'MemopsRoot', fullPath:str, name=None) -> 'DataUrl':
   standardStore = self.findFirstDataLocationStore(name='standard')
   fullPath = Path.normalisePath(fullPath, makeAbsolute=True)
   standardTags = ('insideData', 'alongsideData', 'remoteData')
+  # the following two loops are very time comsuming when loading >100 spectra
   # Check standard DataUrls first
-  checkUrls = [standardStore.findFirstDataUrl(name=tag) for tag in standardTags]
+  # checkUrls = [standardStore.findFirstDataUrl(name=tag) for tag in standardTags]
   # Then check other existing DataUrls
-  checkUrls += [x for x in standardStore.sortedDataUrls() if x.name not in standardTags]
-  for dataUrl in checkUrls:
-    directoryPath = os.path.join(dataUrl.url.path, '')
-    if fullPath.startswith(directoryPath):
-      break
-  else:
-    # No matches found, make a new one
-    dirName, path = os.path.split(fullPath)
-    params = {'url':Url(path=dirName)}
-    if name:
-      params.update({'name':name})
-    dataUrl = standardStore.newDataUrl(**params)
-    # dataUrl = standardStore.newDataUrl(url=Url(path=dirName))
-  #
+  # checkUrls += [x for x in standardStore.sortedDataUrls() if x.name not in standardTags]
+  # for i, dataUrl  in enumerate(checkUrls):
+  #   directoryPath = os.path.join(dataUrl.url.path, '')
+  #   if fullPath.startswith(directoryPath):
+  #     break
+  # if False:
+  #   pass
+  # else:
+  # No matches found, make a new one
+  dirName, path = os.path.split(fullPath)
+  params = {'url':Url(path=dirName)}
+  if name:
+    params.update({'name':name})
+  dataUrl = standardStore.newDataUrl(**params)
+  # dataUrl = standardStore.newDataUrl(url=Url(path=dirName))
   return dataUrl
 
 def fetchNmrProject(self:'MemopsRoot', name:str=None) -> 'NmrProject':
