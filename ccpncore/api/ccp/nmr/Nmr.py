@@ -55828,7 +55828,7 @@ class NmrProject(ccpnmodel.ccpncore.api.memops.Implementation.TopObject):
           elif isinstance(condition, set):
             items[ii] = (key, frozenset(condition))
         
-        for v in currentValues:
+        for v in list(currentValues):
         
           for (key, condition) in items:
             if getattr(v, key, ApiError) != condition:
