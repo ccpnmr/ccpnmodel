@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-06-23 15:18:26 +0100 (Tue, June 23, 2020) $"
+__dateModified__ = "$dateModified: 2020-07-27 10:25:30 +0100 (Mon, July 27, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -34,7 +34,7 @@ from ccpnmodel.ccpncore.lib.assignment import Assignment
 from ccpnmodel.ccpncore.lib.molecule import MoleculeQuery
 from ccpnmodel.ccpncore.memops.ApiError import ApiError
 
-def absorbResonance(self:'Resonance', resonanceB) -> 'Resonance':
+def _absorbResonance(self:'Resonance', resonanceB) -> 'Resonance':
   """
   Transfers all information from resonanceB to resonanceA and deletes resonanceB
 
