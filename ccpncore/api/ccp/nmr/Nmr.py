@@ -83979,7 +83979,7 @@ general permits greater flexibility.
         from ccpn.util.Constants import isotopeRecords
         record = isotopeRecords.get(isotopeCode)
         if record:
-          isValid = value.startswith(record.symbol)
+          isValid = value.startswith(record.symbol) or (value.startswith('Q') and record.symbol == 'H')
       if (not (isValid)):
         raise ApiError("""%s.checkValid: implName:
          implName constraint name_must_match_isotopeCode violated by value""" % self.qualifiedName
@@ -88145,7 +88145,7 @@ general permits greater flexibility.
             from ccpn.util.Constants import isotopeRecords
             record = isotopeRecords.get(isotopeCode)
             if record:
-              isValid = value.startswith(record.symbol)
+              isValid = value.startswith(record.symbol) or (value.startswith('Q') and record.symbol == 'H')
           if (not (isValid)):
             raise ApiError("""%s.setImplName:
              implName constraint name_must_match_isotopeCode violated by value""" % self.qualifiedName
