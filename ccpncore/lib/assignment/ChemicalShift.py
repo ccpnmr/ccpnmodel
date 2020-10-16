@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-03-27 10:37:59 +0000 (Fri, March 27, 2020) $"
+__dateModified__ = "$dateModified: 2020-10-16 14:38:51 +0100 (Fri, October 16, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -30,6 +30,9 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 import os
 from math import exp
 from collections import OrderedDict
+import numpy as np
+from numba import jit
+from scipy.stats import multivariate_normal, norm
 
 
 # TBD DNA/RNA residue probs
@@ -379,6 +382,8 @@ REFDB_SD_MEAN = {
         "HG2*": (0.810046, 0.266148, 0.275790, "CG2"),
         "N"   : (120.724161, 4.673536, 0.144242, "H"),
         }}
+
+REFDB_SD_MEAN_LIST = {k: [(kk, kv) for kk, kv in v.items()] for k, v in REFDB_SD_MEAN.items()}
 
 """
 Below values from ftp://ftp.cbs.cnrs.fr/pub/RESCUE2
@@ -737,7 +742,7 @@ ALL_ATOMS_SORTED = {'alphas'      : ['CA', 'HA', 'HAx', 'HAy', 'HA2', 'HA3'],
                     'deltas'      : ['CD', 'CDx', 'CDy', 'CD1', 'CD2', 'HDx', 'HDy', 'HD1', 'HD2', 'HD3', 'HDx%', 'HDy%'],
                     'moreDeltas'  : ['ND1', 'ND2', 'HD1%', 'HD2%', 'HD2x', 'HD2y', 'HD21', 'HD22'],
                     'epsilons'    : ['CE', 'CEx', 'CEy', 'CE1', 'CE2', 'HE', 'HEx', 'HEy', 'HE1', 'HE2', 'HE3'],
-                    'moreEpsilons': ['CE3', 'NE', 'NE1', 'NE2','HE2x', 'HE2y', 'HE21', 'HE22', 'HE%'],
+                    'moreEpsilons': ['CE3', 'NE', 'NE1', 'NE2', 'HE2x', 'HE2y', 'HE21', 'HE22', 'HE%'],
                     'zetas'       : ['CZ', 'CZ2', 'CZ3', 'HZ', 'HZ2', 'HZ3', 'HZ%', 'NZ'],
                     'etas'        : ['CH2', 'HH2', 'HH1x', 'HH1y', 'HH2x', 'HH2y', 'NH1', 'NH2', 'NHx', 'NHy', 'HH21', 'HH22'],
                     'moreEtas'    : ['HH', 'HH11', 'HH12']
@@ -764,101 +769,119 @@ def _getResidueProbability(ppms, ccpCode, elements, shiftNames=None, ppmsBound=N
     if not shiftNames:
         shiftNames = [None] * len(ppms)
 
-    if not ppmsBound:
-        ppmsBound = [None] * len(ppms)
+    # if not ppmsBound:
+    #     ppmsBound = [None] * len(ppms)
 
-    atomData = [(x, shiftRefs[x]) for x in shiftRefs.keys()]
+    atomData = REFDB_SD_MEAN_LIST.get((molType, ccpCode))
+    # atomData = [(x, shiftRefs[x]) for x in shiftRefs.keys()]
 
-    data = []
-    dataAppend = data.append
+    if ppms:
+        pass
+
+    # data = []
+    # dataAppend = data.append
+    probTot = 1.0
     for i, ppm in enumerate(ppms):
         element = elements[i]
         shiftName = shiftNames[i]
-        ppmB = ppmsBound[i]
+        # ppmB = ppmsBound[i]
         n = 0
 
-        for j, (atomName, stats) in enumerate(atomData):
+        for atomName, stats in atomData:
             if not atomName.startswith(element):
                 continue
 
             if shiftName and not _isAssignmentCompatible(shiftName, atomName):
                 continue
 
-            mean, sd, pMissing, bound = stats
+            mean, sd, _, _ = stats
+            # probTot *= multivariate_normal.pdf(ppm, mean, sd)
+
             d = ppm - mean
 
             if (not shiftName) and (abs(d) > 5 * sd):
                 continue
 
+            # probTot *= _wit(d, sd)
             e = d / sd
-            p = exp(-0.5 * e * e) / (sd * ROOT_TWO_PI)
-
-            if bound and (ppmB is not None):
-                boundData = shiftRefs.get(bound)
-
-                if boundData:
-                    meanB, sdB, pMissingB, boundB = boundData
-                    dB = ppmB - meanB
-                    eB = dB / sdB
-                    pB = exp(-0.5 * eB * eB) / (sdB * ROOT_TWO_PI)
-
-                    p = (p * pB) ** 0.5
-
-            if (not shiftName) and (p < cutoff):
-                continue
-
-            dataAppend((i, j, p))
+            probTot *= exp(-0.5 * e * e) / (sd * ROOT_TWO_PI)
+            #
+            # # if bound and (ppmB is not None):
+            # #     boundData = shiftRefs.get(bound)
+            # #
+            # #     if boundData:
+            # #         meanB, sdB, pMissingB, boundB = boundData
+            # #         dB = ppmB - meanB
+            # #         eB = dB / sdB
+            # #         pB = exp(-0.5 * eB * eB) / (sdB * ROOT_TWO_PI)
+            # #
+            # #         p = (p * pB) ** 0.5
+            #
+            # if (not shiftName) and (p < cutoff):
+            #     continue
+            #
+            # # dataAppend((i, j, p))
+            # probTot *= p
             n += 1
 
         if n == 0:
             return 0.0
 
-    groups = [set([node, ]) for node in data if node[0] == 0]
-
-    while data:
-        node = data.pop()
-        i, j, p = node
-
-        for group in groups[:]:
-            for node2 in group:
-                i2, j2, p2 = node2
-
-                if (i == i2) or (j == j2):
-                    break
-
-            else:
-                newGroup = group.copy()
-                newGroup.add(node)
-                groups.append(newGroup)
-
-    probTot = 0.0
-    for group in groups:
-
-        if len(group) != len(ppms):
-            continue
-
-        found = set([])
-        prob = 1.0
-        for i, j, p in group:
-            found.add(j)
-            prob *= p
-
-        #for k, datum in enumerate(atomData:
-        #  atomName, stats = datum
-        #  pMissing = stats[2]
-        #
-        #  if k in found:
-        #    prob *= 1-pMissing
-        #  else:
-        #    prob *= pMissing
-
-        if found:
-            probTot += prob
+    # groups = [set([node, ]) for node in data if node[0] == 0]
+    #
+    # # print('>>> data {}'.format(data))
+    # _data = data.copy()
+    # while data:
+    #     node = data.pop()
+    #     i, j, p = node
+    #
+    #     for group in groups[:]:
+    #         for node2 in group:
+    #             i2, j2, p2 = node2
+    #
+    #             if (i == i2) or (j == j2):
+    #                 break
+    #
+    #         else:
+    #             newGroup = group.copy()
+    #             newGroup.add(node)
+    #             groups.append(newGroup)
+    #
+    # probTot = 0.0
+    # _lens = [True for group in groups if len(group) == len(ppms)]
+    # # if _lens and len(_lens) > 1:
+    # #     print('>>> TOO MANY?')
+    # #     print('>>> data {}'.format(_data))
+    # #     print('>>> attributes {}  {}  {}  {}'.format(ppms, ccpCode, elements, shiftNames))
+    # #     print('>>> groups {}  {}'.format(len(_lens), groups))
+    #
+    # for group in groups:
+    #
+    #     if len(group) != len(ppms):
+    #         continue
+    #
+    #     found = set([])
+    #     prob = 1.0
+    #     for i, j, p in group:
+    #         found.add(j)
+    #         prob *= p
+    #
+    #     #for k, datum in enumerate(atomData:
+    #     #  atomName, stats = datum
+    #     #  pMissing = stats[2]
+    #     #
+    #     #  if k in found:
+    #     #    prob *= 1-pMissing
+    #     #  else:
+    #     #    prob *= pMissing
+    #
+    #     if found:
+    #         probTot += prob
 
     return probTot
 
 
-def getSpinSystemChainProbabilities(spinSystem, chain, shiftList):
+def getSpinSystemChainProbabilities(spinSystem, chain, shiftList, resShifts):
     probDict = {}
     getProb = getSpinSystemResidueProbability
     priors = getChainResTypesPriors(chain)
@@ -867,7 +890,7 @@ def getSpinSystemChainProbabilities(spinSystem, chain, shiftList):
 
     for ccpCode, molType in ccpCodes:
         probDict[ccpCode] = getProb(spinSystem, shiftList, ccpCode,
-                                    priors[ccpCode], molType)
+                                    priors[ccpCode], molType, resShifts)
 
     return probDict
 
@@ -884,8 +907,8 @@ def getChainResidueCodes(chain):
     return ccpCodes
 
 
-def getSpinSystemScore(spinSystem, shifts, chain, shiftList):
-    scores = getSpinSystemChainProbabilities(spinSystem, chain, shiftList)
+def getSpinSystemScore(spinSystem, resShifts, chain, shiftList):
+    scores = getSpinSystemChainProbabilities(spinSystem, chain, shiftList, resShifts=resShifts)
 
     # ejb - error here, this was empty in nef file: 1nk2_docr_extended.ccpn.nef
     if scores:
@@ -925,7 +948,7 @@ def getCcpCodes(chain):
 
 
 def getSpinSystemResidueProbability(spinSystem, shiftList, ccpCode,
-                                    prior=0.05, molType=PROTEIN_MOLTYPE):
+                                    prior=0.05, molType=PROTEIN_MOLTYPE, resShifts=()):
     """Get probability that Spin system matches molType and ccpCode
     NB to avoid rejection all atom names must be either unassigned (default) or correct!"""
 
@@ -936,17 +959,18 @@ def getSpinSystemResidueProbability(spinSystem, shiftList, ccpCode,
     elementsAppend = elements.append
     atomNamesAppend = atomNames.append
 
-    for resonance in spinSystem.resonances:
-
+    for resonance, shift in resShifts:
+    # for resonance in spinSystem.resonances:
+    #
         isotope = resonance.isotope
         if isotope:
-
-            shift = resonance.findFirstShift(parentList=shiftList)
-            if shift:
-                ppmsAppend(shift.value)
-                elementsAppend(isotope.chemElement.symbol)
-                # NB, use implName to avoid default (unassigned) names.
-                atomNamesAppend(resonance.implName)
+    #
+    #         shift = resonance.findFirstShift(parentList=shiftList)
+    #         if shift:
+            ppmsAppend(shift.value)
+            elementsAppend(isotope.chemElement.symbol)
+            # NB, use implName to avoid default (unassigned) names.
+            atomNamesAppend(resonance.implName)
 
     prob = _getResidueProbability(ppms, ccpCode, elements,
                                   atomNames, prior=prior, molType=molType)
@@ -967,28 +991,32 @@ def _isAssignmentCompatible(assignName: str, atomName: str) -> bool:
     if assignName == atomName:
         return True
 
-    lenPrefix = len(os.path.commonprefix((assignName, atomName)))
+    # lenPrefix = len(os.path.commonprefix((assignName, atomName)))
+    lenPrefix = 0
+    for c1, c2 in zip(assignName, atomName):
+        if c1 != c2:
+            break
+        lenPrefix += 1
+
     lenAtomName = len(atomName)
 
-    if lenAtomName == lenPrefix:
+    if lenPrefix == 0:
+        return False
+
+    elif lenAtomName == lenPrefix:
         if assignName[lenPrefix:] in ('*', '%'):
             # E.g. assign HG* v. HG
             return True
 
     elif lenAtomName - lenPrefix == 1:
-        if atomName[-1] in '123%*':
-            if assignName[lenPrefix:] in ('', 'x', 'y', '*', '%'):
-                # assigned wildcard v. wildcard or single digit, e.g. HGx v. HG* or HG1
-                return True
+        if atomName[-1] in '123*%' and assignName[lenPrefix:] in ('', 'x', 'y', '*', '%'):
+            # assigned wildcard v. wildcard or single digit, e.g. HGx v. HG* or HG1
+            return True
 
     elif lenAtomName - lenPrefix == 2:
-        if atomName[-2] in '123' and atomName[-1] in '123*%':
-            if assignName[lenPrefix:] in ('', 'x', 'y', '*', '%', 'x%', 'y%', 'x*', 'y*'):
-                # E.g. HG, HG%, or HGy* v. HG21 or HG1*
-                return True
-
-    #
-    return False
+        if atomName[-2] in '123' and atomName[-1] in '123*%' and assignName[lenPrefix:] in ('', 'x', 'y', '*', '%', 'x%', 'y%', 'x*', 'y*'):
+            # E.g. HG, HG%, or HGy* v. HG21 or HG1*
+            return True
 
 
 def getAtomProbability(ccpCode, atomName, shiftValue, molType=PROTEIN_MOLTYPE):
