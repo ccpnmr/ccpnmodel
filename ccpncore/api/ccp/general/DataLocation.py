@@ -208,7 +208,9 @@ class AbstractDataStore(ccpnmodel.ccpncore.api.memops.Implementation.DataObject)
     """
     dataDict = self.__dict__
     from ccpn.util.Path import joinPath
-    result = joinPath(self.dataUrl.url.dataLocation, self.path)
+    # Local assignment for debugging purposes
+    urlPath = self.dataUrl.url.dataLocation
+    result = joinPath(urlPath, self.path)
     return result
 
   getInConstructor = ccpnmodel.ccpncore.api.memops.Implementation.ComplexDataType.getInConstructor
