@@ -186,7 +186,8 @@ def getPlaneData(self: 'DataSource', position=None, xDim: int = 1, yDim: int = 2
     """ Get plane data through position in dimensions xDim, yDim
         Returns 2D float32 NumPy array in order (y, x)
         Returns None if numDim < 2 or if there is no dataStore
-        Positions are 1-based """
+        Positions are 1-based
+    """
 
     # Import moved here to avoid circular import problems
     from ccpnmodel.ccpncore.lib.spectrum.formats import Hdf5, NmrPipe
@@ -200,10 +201,7 @@ def getPlaneData(self: 'DataSource', position=None, xDim: int = 1, yDim: int = 2
         return None
 
     if dataStore.fileType == 'NMRPipe':  # data is not blocked but multi-file in general
-        if not hasattr(dataStore, 'template'):
-            dataStore.template = NmrPipe._guessFileTemplate(self)
-        if dataStore.template:
-            return NmrPipe.getPlaneData(self, position, xDim, yDim)
+        return NmrPipe.getPlaneData(self, position, xDim, yDim)
 
     if dataStore.fileType == 'Hdf5':
         return Hdf5.getPlaneData(self, position, xDim, yDim)
@@ -263,7 +261,7 @@ def getPlaneData(self: 'DataSource', position=None, xDim: int = 1, yDim: int = 2
 
     fileName = dataStore.fullPath
     if not os.path.exists(fileName):
-        self.root._logger.warning("File does not exist: %s" % fileName)
+        getLogger().warning("File does not exist: %s" % fileName)
         return data
 
     fp = open(fileName, 'rb')
@@ -330,14 +328,11 @@ def getSliceData(self: 'DataSource', position=None, sliceDim: int = 1):
 
     fileName = dataStore.fullPath
     if not os.path.exists(fileName):
-        self.root._logger.warning("File does not exist: %s" % fileName)
+        getLogger().warning("File does not exist: %s" % fileName)
         return None
 
     if dataStore.fileType == 'NMRPipe':  # data is not blocked but multi-file in general
-        if not hasattr(dataStore, 'template'):
-            dataStore.template = NmrPipe._guessFileTemplate(self)
-        if dataStore.template:
-            return NmrPipe.getSliceData(self, position, sliceDim)
+        return NmrPipe.getSliceData(self, position, sliceDim)
 
     if dataStore.fileType == 'Hdf5':
         return Hdf5.getSliceData(self, position, sliceDim)
@@ -505,9 +500,9 @@ def getRegionData(self: 'DataSource', startPoint: Sequence[float], endPoint: Seq
     intRegion = (startPoint, endPoint)
 
     if dataStore.fileType == 'NMRPipe':  # data is not blocked but multi-file in general
-        if not hasattr(dataStore, 'template'):
-            dataStore.template = NmrPipe._guessFileTemplate(self)
-        if dataStore.template:
+        # if not hasattr(dataStore, 'template'):
+        #     dataStore.template = NmrPipe._guessFileTemplate(self)
+        # if dataStore.template:
             return NmrPipe.getRegionData(self, startPoint, endPoint), intRegion
 
     if dataStore.fileType == 'Hdf5':
@@ -561,7 +556,7 @@ def getRegionData(self: 'DataSource', startPoint: Sequence[float], endPoint: Seq
 
     fileName = dataStore.fullPath
     if not os.path.exists(fileName):
-        self.root._logger.warning("File does not exist: %s" % fileName)
+        getLogger().warning("File does not exist: %s" % fileName)
         return data
     fp = open(fileName, 'rb')
 
@@ -694,141 +689,17 @@ def estimateNoise(self: 'DataSource') -> float:
 
 def getDefaultColours(self: 'DataSource') -> Tuple[str, str]:
     """Get default positivecontourcolour, negativecontourcolour for Spectrum
-    (calculated by hashing spectrum properties to avoid always getting the same colours"""
-
+    (calculated by hashing spectrum properties to avoid always getting the same colours
+    Used in Nmr.py
+    """
     return ('#FF0000', '#FF0000')
 
-
-def _saveNmrPipe2DHeader(self: 'DataSource', fp: 'file', xDim: int = 1, yDim: int = 2):
-    xDim -= 1
-    yDim -= 1
-
-    ndim_index = 9
-    npts_index = (99, 219, 15, 32)
-    complex_index = (55, 56, 51, 54)
-    order_index = (24, 25, 26, 27)
-    sw_index = (229, 100, 11, 29)
-    sf_index = (218, 119, 10, 28)
-    origin_index = (249, 101, 12, 30)
-    nuc_index = (18, 16, 20, 22)
-
-    value_index = 199
-
-    head = 512
-
-    x = array.array('B')  # unsigned char
-    for i in range(8):
-        x.append(0)
-
-    bytes = [0x40, 0x16, 0x14, 0x7b]
-    if sys.byteorder != 'big':
-        bytes.reverse()
-
-    for byte in bytes:
-        x.append(byte)
-
-    y = array.array('f')  # float
-    for n in range(head):
-        y.append(0)
-
-    y[ndim_index] = 2
-
-    for n in range(2):
-        y[order_index[n]] = n + 1
-
-    dataDims = self.sortedDataDims()
-    dataDims2D = (dataDims[xDim], dataDims[yDim])
-    for n, dataDim in enumerate(dataDims2D):
-        dataDimRef = dataDim.getPrimaryDataDimRef()  # will fail if a sampled data set
-        expDimRef = dataDimRef.expDimRef
-        y[npts_index[n]] = dataDim.numPoints
-        y[complex_index[n]] = 1  # real
-        y[sf_index[n]] = expDimRef.sf
-        # note that spectralWidth is in ppm and NmrPipe wants it in Hz, so multiply by sf
-        y[sw_index[n]] = dataDimRef.spectralWidth * expDimRef.sf
-        y[origin_index[n]] = expDimRef.sf * (
-                    dataDimRef.refValue + dataDimRef.refPoint * dataDimRef.spectralWidth / dataDim.numPoints - dataDimRef.spectralWidth)
-        if expDimRef.isotopeCodes:
-            isotopeCode = expDimRef.isotopeCodes[0][:4]
-            isotopeCode += (4 - len(isotopeCode)) * ' '
-            z = array.array('B')  # unsigned char
-            # does this need swapping if not big endian??
-            z.fromstring(isotopeCode)
-            w = array.array('f')
-            w.frombytes(z)
-            y[nuc_index[n]] = w[0]
-
-    x.tofile(fp)
-    y[3:].tofile(fp)
-
+# GWV 15/10/19: to ccpncore/ccpnmodel/lib/spectrum/formats/NmrPipe.py
+# def _saveNmrPipe2DHeader(self: 'DataSource', fp: 'file', xDim: int = 1, yDim: int = 2):
 
 # GWV 5/10/18: Replaced by routines in Core.Lib.SpectrumLib.py
-#
 # def projectedPlaneData(self:'DataSource', xDim:int=1, yDim:int=2, method:str='max', noise=None):
-#
-#   numDim = self.numDim
-#
-#   if numDim != 3:
-#     raise Exception('Can only project from 3D currently')
-#
-#   if not (1 <= xDim <= numDim):
-#     raise Exception('For projection, xDim = %d, must be in range 1 to $d' % (xDim, numDim))
-#
-#   if not (1 <= yDim <= numDim):
-#     raise Exception('For projection, yDim = %d, must be in range 1 to $d' % (yDim, numDim))
-#
-#   if xDim == yDim:
-#     raise Exception('For projection, must have xDim != yDim')
-#
-#   METHODS = ('max', 'max above noise', 'min', 'min below noise', 'sum', 'sum above noise')
-#   if method not in METHODS:
-#     raise Exception('For projection, method must be one of %s' % (METHODS,))
-#
-#   if method.endswith('noise') and noise is None:
-#     raise Exception('For projection method "%s", noise parameter must be defined' % (method,))
-#
-#   dims = set(range(1,numDim+1))
-#   dims.remove(xDim)
-#   dims.remove(yDim)
-#   zDim = dims.pop()
-#
-#   position = [1] * numDim
-#   projectedData = None
-#   dataDims = self.sortedDataDims()
-#   numZPoints = dataDims[zDim-1].numPoints
-#
-#   for zPos in range(1,numZPoints+1):
-#     position[zDim-1] = zPos
-#     planeData = getPlaneData(self, position, xDim, yDim)
-#     if method == 'sum above noise' or method == 'max above noise':
-#       lowIndices = planeData < noise
-#       planeData[lowIndices] = 0
-#     elif method == 'min below noise':
-#       lowIndices = planeData > -noise
-#       planeData[lowIndices] = 0
-#
-#     if projectedData is None:
-#       projectedData = planeData
-#     else:
-#       if method == 'max':
-#         projectedData = numpy.maximum(projectedData, planeData)
-#       elif method == 'min':
-#         projectedData = numpy.minimum(projectedData, planeData)
-#       else:
-#         projectedData += planeData
-#
-#   return projectedData
-#
 # def projectedToFile(self:'DataSource', path:str, xDim:int=1, yDim:int=2, method:str='max', noise=None, format:str=Formats.NMRPIPE):
-#
-#   if format != Formats.NMRPIPE:
-#     raise Exception('Can only project to %s format currently' % Formats.NMRPIPE)
-#
-#   projectedData = projectedPlaneData(self, xDim, yDim, method=method, noise=noise)
-#
-#   with open(path, 'wb') as fp:
-#     _saveNmrPipe2DHeader(self, fp, xDim, yDim)
-#     projectedData.tofile(fp)
 
 
 def addDataStore(self: 'DataSource', spectrumPath, **params):

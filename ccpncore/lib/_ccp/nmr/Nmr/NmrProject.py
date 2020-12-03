@@ -37,45 +37,31 @@ from ccpnmodel.ccpncore.lib.Io.Formats import AZARA, BRUKER, FELIX, HDF5, NMRPIP
 from ccpn.util.Path import checkFilePath
 from ccpnmodel.ccpncore.lib import V2Upgrade
 from ccpn.util.Logging import getLogger
+from ccpn.util.isotopes import findNucleiFromSpectrometerFrequencies
 
 
 def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
 
   isOk, msg = checkFilePath(filePath)
-
   if not isOk:
-    # print(msg)
-    getLogger().warning(msg)
+    getLogger().error(msg)
     raise ValueError(msg)
-    # # showError('Error', msg)
-    # return None
 
-  numPoints = None
+  # dataFileFormat = getSpectrumFileFormat(filePath)
+  if dataFileFormat is None:
+    msg = 'Spectrum data format could not be determined for %s' % filePath
+    getLogger().error(msg)
+    raise ValueError(msg)
 
   paramModules = {AZARA:Azara, BRUKER:Bruker, FELIX:Felix,
                   HDF5:Hdf5, NMRPIPE:NmrPipe, NMRVIEW:NmrView,
                   UCSF:Ucsf, VARIAN:Varian, XEASY:Xeasy}
 
-  # dataFileFormat = getSpectrumFileFormat(filePath)
-  if dataFileFormat is None:
-    msg = 'Spectrum data format could not be determined for %s' % filePath
-    getLogger().warning(msg)
-    raise ValueError(msg)
-    # # print(msg)
-    # return None
-
-  #
-  # if dataFileFormat == CCPN:
-  #   return project.getSpectrum(filePath)
-
   formatData = paramModules[dataFileFormat].readParams(filePath)
-
   if formatData is None:
     msg = 'Spectrum load failed for "%s": could not read params' % filePath
-    getLogger().warning(msg)
+    getLogger().error(msg)
     raise ValueError(msg)
-    # # print(msg)
-    # return None
 
   else:
     fileType, specFile, numPoints, blockSizes, wordSize, isBigEndian, \
@@ -84,10 +70,21 @@ def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
 
   if not os.path.exists(specFile):
     msg = 'Spectrum data file %s not found' % specFile
-    getLogger().warning(msg)
+    getLogger().error(msg)
     raise ValueError(msg)
-    # # print(msg)
-    # return None
+
+  if None in isotopes:
+      nuclei = findNucleiFromSpectrometerFrequencies(specFreqs)
+      for i, nuc in enumerate(nuclei):
+          if isotopes[i] is not None:
+              # we had a definition
+              pass
+          elif isotopes[i] is None and nuc is not None:
+              # Not defined; use nuc
+              isotopes[i] = nuc.isotopeCode
+          else:
+              getLogger().warning('unable to set isotopeCode[%d] automatically' % i)
+
 
   # NBNB TBD REDO!
   # This way of setting DataLocationStores and DataUrls is HOPELESS, STUPID KLUDGE!!
@@ -116,8 +113,7 @@ def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
       name = commonUtil.incrementName(name)
 
   numberType = 'float' if isFloatData else 'int'
-  experiment = self.createExperiment(name=name, numDim=len(numPoints),
-                                sf=specFreqs, isotopeCodes=isotopes)
+  experiment = self.createExperiment(name=name, numDim=len(numPoints), sf=specFreqs, isotopeCodes=isotopes)
 
   # dataLocationStore = self.root.newDataLocationStore(name=name)
   # dataUrl = dataLocationStore.newDataUrl(url=Url(path=os.path.dirname(filePath)))

@@ -85,7 +85,7 @@ def readParams(paramFileName):
   refPoints = [0] * ndim
   specWidths = [0] * ndim
   specFreqs = [0] * ndim
-  isotopes = [0] * ndim
+  isotopes = [None] * ndim
 
   for i in range(ndim):
     numPoints[i] = intVals[20+1*ndim+i]
