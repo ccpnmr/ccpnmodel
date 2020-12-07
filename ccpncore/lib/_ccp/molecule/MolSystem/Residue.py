@@ -14,7 +14,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-12-03 10:01:39 +0000 (Thu, December 03, 2020) $"
+__dateModified__ = "$dateModified: 2020-12-07 17:42:43 +0000 (Mon, December 07, 2020) $"
 __version__ = "$Revision: 3.0.1 $"
 #=========================================================================================
 # Created
@@ -136,13 +136,13 @@ def getAtomNameDifferences(self) -> Tuple[List[str], List[str]]:
             if (linking in ('end', 'none') and "HXT" not in refAtomNames
                     and chemComp.findFirstChemAtom(name="H''")):  # NB "H''" is deliberate!!
                     refAtomNames.add("HXT")
-        # elif linking in ('end', 'none'):
-        #     if "O" in refAtomNames:
-        #         refAtomNames.remove("O")
-        #     refAtomNames.add("O'")
-        #     if "OXT" in refAtomNames:
-        #         refAtomNames.remove("OXT")
-        #     refAtomNames.add("O''")
+        if linking in ('end', ):
+            if "O" in refAtomNames:
+                refAtomNames.remove("O")
+            refAtomNames.add("O'")
+            if "OXT" in refAtomNames:
+                refAtomNames.remove("OXT")
+            refAtomNames.add("O''")
 
     elif molType in ('DNA', 'RNA'):
         if chemComp.code3Letter in ('DA', 'DC', 'DG', 'DT', 'A', 'C', 'G', 'U'):
