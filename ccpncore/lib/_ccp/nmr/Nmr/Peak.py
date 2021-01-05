@@ -118,7 +118,7 @@ def snapToExtremum(self:'Peak', halfBoxSearchWidth:int=2, halfBoxFitWidth:int=2,
   numDim = len(peakDims)
 
   position = [peakDim.position for peakDim in peakDims]
-  height = dataSource.getPositionValue(position)  # no -1 because function does that
+  height = dataSource.getPointvalue(position)  # no -1 because function does that
   position = [peakDim.position - 1 for peakDim in peakDims]  # -1 because points start at 1 in peakDim
 
   plower = [int(numpy.floor(p)) for p in position]

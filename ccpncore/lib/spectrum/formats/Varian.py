@@ -29,8 +29,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 import os, sys, array, re
 
 # from ccpn.util.Common import checkIsotope
-
-# from memops.qtgui.MessageDialog import showError
+from ccpn.util.Logging import getLogger
 
 # Varian uses convention H1, C13, etc.
 # CCPN uses convention 1H, 13C, etc.
@@ -65,10 +64,9 @@ def readParams(filePath):
   try:
     ccpnParams = parseProcparFile(filePath)
     dataFileParams = readDataFileHeader(dataFile)
-  except (IOError, err):
-    msg = 'Varian spectrum parameter read for %s failed: %s'
-    # showError('Error', msg % (filePath, err))
-    return
+  except IOError as err:
+    getLogger().warning('Varian spectrum parameter read for %s failed: %s'% (filePath, err))
+    raise err
   
   blockSizes = []
   ndim = ccpnParams['ndim']
