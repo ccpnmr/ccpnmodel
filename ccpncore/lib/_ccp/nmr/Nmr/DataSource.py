@@ -608,46 +608,46 @@ from ccpn.util.Logging import getLogger
 #     return data.T, intRegion
 
 
-def automaticIntegration(self: 'DataSource', spectralData, regions):
-    #
-    numDim = self.numDim
-    if numDim != 1:
-        return
-    dataStore = self.dataStore
-    if not dataStore:
-        return None
-    # dataSource.valueArray = [[]] * numDim
-    # if len(valueArray[xDim]) != 0:
-    #   valueArray = valueArray[xDim]
-    valueArray = self.valueArray = spectralData
-    noise = estimateNoise(self)
-    level = noise * 6
-    # if len(self.peakList) > 0:
-    #   integrals = self.getPeakIntegralRegions(valueArray[1, :], noise, level)
-    # else:
-    integrals = spInt.getIntegralRegions(spectralData[1, :], noise, level)
-    spInt.setIntegrals(self, integrals)
-
-    # NBNB FIXME the use of spInt is BROKEN. It is imported as a class, never instantiated,
-    # and methods are called on it as if it was an object.
-
-    #
-    for integral in self.integrals:
-        integral.calculateBias(spectralData[1, :], noise)
-        spInt.calculateIntegralValues(integral.points, spectralData[1, :], integral.bias * -1, integral.slope)
-
-    if len(self.integrals) > 0:
-        self.integralFactor = 1 / self.integrals[0].points[-1][0]
-    else:
-        self.integralFactor = None
-    for integral in self.integrals:
-        integral.calculateVolume()
-
-    #
-    # for a in dataSource.integrals:
-    #   # print(dataSource.integralFactor)
-    #
-    return self.integrals
+# def automaticIntegration(self: 'DataSource', spectralData, regions):
+#     #
+#     numDim = self.numDim
+#     if numDim != 1:
+#         return
+#     dataStore = self.dataStore
+#     if not dataStore:
+#         return None
+#     # dataSource.valueArray = [[]] * numDim
+#     # if len(valueArray[xDim]) != 0:
+#     #   valueArray = valueArray[xDim]
+#     valueArray = self.valueArray = spectralData
+#     noise = estimateNoise(self)
+#     level = noise * 6
+#     # if len(self.peakList) > 0:
+#     #   integrals = self.getPeakIntegralRegions(valueArray[1, :], noise, level)
+#     # else:
+#     integrals = spInt.getIntegralRegions(spectralData[1, :], noise, level)
+#     spInt.setIntegrals(self, integrals)
+#
+#     # NBNB FIXME the use of spInt is BROKEN. It is imported as a class, never instantiated,
+#     # and methods are called on it as if it was an object.
+#
+#     #
+#     for integral in self.integrals:
+#         integral.calculateBias(spectralData[1, :], noise)
+#         spInt.calculateIntegralValues(integral.points, spectralData[1, :], integral.bias * -1, integral.slope)
+#
+#     if len(self.integrals) > 0:
+#         self.integralFactor = 1 / self.integrals[0].points[-1][0]
+#     else:
+#         self.integralFactor = None
+#     for integral in self.integrals:
+#         integral.calculateVolume()
+#
+#     #
+#     # for a in dataSource.integrals:
+#     #   # print(dataSource.integralFactor)
+#     #
+#     return self.integrals
 
 
 # def setIntegrals(dataSource, dim, values, factor = 1.0):
