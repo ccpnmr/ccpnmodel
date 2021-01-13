@@ -33,6 +33,7 @@ import math
 import operator
 import collections
 
+import ccpn.core._implementation.resetSerial
 from ccpnmodel.ccpncore.lib import CopyData
 from ccpnmodel.ccpncore.lib import V2Upgrade
 from ccpnmodel.ccpncore.lib import Constants
@@ -747,7 +748,7 @@ def transferAssignments(nmrProject, mainMolSystem, chainMap):
           if len(ll) == 2 and ll[0].startswith('#'):
             try:
               serial = int(ll[0][1:])
-              commonUtil.resetSerial(newNmrChain, serial)
+              ccpn.core._implementation.resetSerial.resetSerial (newNmrChain, serial)
             except:
               pass
             else:
