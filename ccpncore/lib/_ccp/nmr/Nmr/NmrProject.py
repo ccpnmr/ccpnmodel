@@ -27,17 +27,10 @@ __date__ = "$Date: 2017-03-23 14:02:49 +0000 (Thu, March 23, 2017) $"
 #=========================================================================================
 import os
 
-from ccpn.util import Common as commonUtil
-from ccpn.util.Constants import DEFAULT_SPECTRUM_PARAMETERS
 from typing import Sequence
 from ccpnmodel.ccpncore.lib import Constants
-from ccpnmodel.ccpncore.lib.spectrum import Spectrum as spectrumLib
-from ccpnmodel.ccpncore.lib.spectrum.formats import Azara, Bruker, Felix, Hdf5, NmrPipe, NmrView, Ucsf, Varian, Xeasy
-from ccpnmodel.ccpncore.lib.Io.Formats import AZARA, BRUKER, FELIX, HDF5, NMRPIPE, NMRVIEW, UCSF, VARIAN, XEASY
-from ccpn.util.Path import checkFilePath
 from ccpnmodel.ccpncore.lib import V2Upgrade
 from ccpn.util.Logging import getLogger
-from ccpn.util.isotopes import findNucleiFromSpectrometerFrequencies
 
 
 # def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
