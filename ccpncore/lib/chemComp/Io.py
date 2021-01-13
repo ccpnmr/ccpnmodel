@@ -26,6 +26,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
 # Start of code
 #=========================================================================================
+
 """Code for ChemComp I/O"""
 
 #
@@ -69,7 +70,7 @@ def fetchChemComp(project, molType, ccpCode, download=True, partialLoad=False):
   if chemComp is None:
     # try to load it from an existing repository - avoiding mass loading
     packageName = 'ccp.molecule.ChemComp'  
-    chemCompFileSearchString = "%s+%s+*.xml" % (molType,commonUtil.getCcpFileString(ccpCode))
+    chemCompFileSearchString = corePath.makeValidCcpnPath("%s+%s+*.xml" % (molType,ccpCode) )
     
     chemCompXmlFile = apiIo.findCcpXmlFile(project, packageName, chemCompFileSearchString)
     if chemCompXmlFile:
@@ -132,8 +133,8 @@ def fetchChemCompCoord(project, sourceName, molType, ccpCode, download=True, par
   if chemCompCoord is None:
     # try to load it from an existing repository - avoiding mass loading
     packageName = 'ccp.molecule.ChemCompCoord'  
-    chemCompCoordFileSearchString = "%s+%s+%s+*.xml" % (commonUtil.getCcpFileString(sourceName),
-                                                        molType, commonUtil.getCcpFileString(ccpCode))
+    chemCompCoordFileSearchString = corePath.makeValidCcpnPath("%s+%s+%s+*.xml" %
+                                                               (sourceName, molType, ccpCode))
     
     chemCompCoordXmlFile = apiIo.findCcpXmlFile(project, packageName,
                                                  chemCompCoordFileSearchString)
