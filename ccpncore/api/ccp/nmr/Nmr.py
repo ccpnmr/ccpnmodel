@@ -32159,12 +32159,12 @@ of ExpDims as well.
 
     value = dataDict.get('numScans')
     value = dataDict.get('refComponentName')
-    if (value is not None):
-      if (not (value is None or all(x is self for x in self.nmrProject.findAllExperiments(refComponentName=value, experimentType=self.experimentType)))):
-        raise ApiError("""%s.checkValid: refComponentName:
-         refComponentName constraint refComponentName_and_experimentType_combination_must_be_unique violated by value""" % self.qualifiedName
-         + ": %s" % (value,)
-        )
+    # if (value is not None):
+    #   if (not (value is None or all(x is self for x in self.nmrProject.findAllExperiments(refComponentName=value, experimentType=self.experimentType)))):
+    #     raise ApiError("""%s.checkValid: refComponentName:
+    #      refComponentName constraint refComponentName_and_experimentType_combination_must_be_unique violated by value""" % self.qualifiedName
+    #      + ": %s" % (value,)
+    #     )
 
     value = dataDict.get('sampleState')
     value = dataDict.get('sampleVolume')
@@ -37701,14 +37701,14 @@ of ExpDims as well.
       pass
     except TypeError as ex:
       pass
-    if (notOverride):
-      if (notInConstructor):
-        if (value is not None):
-          if (not (value is None or all(x is self for x in self.nmrProject.findAllExperiments(refComponentName=value, experimentType=self.experimentType)))):
-            raise ApiError("""%s.setRefComponentName:
-             refComponentName constraint refComponentName_and_experimentType_combination_must_be_unique violated by value""" % self.qualifiedName
-             + ": %s" % (value,)
-            )
+    # if (notOverride):
+    #   if (notInConstructor):
+    #     if (value is not None):
+    #       if (not (value is None or all(x is self for x in self.nmrProject.findAllExperiments(refComponentName=value, experimentType=self.experimentType)))):
+    #         raise ApiError("""%s.setRefComponentName:
+    #          refComponentName constraint refComponentName_and_experimentType_combination_must_be_unique violated by value""" % self.qualifiedName
+    #          + ": %s" % (value,)
+    #         )
 
     dataDict['refComponentName'] = value
     if (notIsReading):
