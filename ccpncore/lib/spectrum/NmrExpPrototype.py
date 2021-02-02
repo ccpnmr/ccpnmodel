@@ -408,6 +408,7 @@ def testExpPrototypes(resetCodes=False):
       if usename != key:
         synonyms.append((usename, key))
 
+  # FIXME: no print!
   print ("All axisCodes: %s" % list(sorted(axisCodeSet)))
 
   for key, val in sorted(useNames.items()):
