@@ -14,7 +14,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Luca Mureddu $"
-__dateModified__ = "$dateModified: 2021-02-26 14:59:54 +0000 (Fri, February 26, 2021) $"
+__dateModified__ = "$dateModified: 2021-02-26 15:09:43 +0000 (Fri, February 26, 2021) $"
 __version__ = "$Revision: 3.0.3 $"
 #=========================================================================================
 # Created
@@ -50,7 +50,7 @@ def getDimCodes(self: 'DataSource'):
     """
     isotopeCodes = getIsotopeCodesList(self)
 
-    acqExpDim = self.experiment._getAcqExpDim()
+    acqExpDim = self.experiment.getAcqExpDim()
     dataDims = self.sortedDataDims()
     dimCodes = [None] * self.numDim
     for ii, dataDim in enumerate(dataDims):
