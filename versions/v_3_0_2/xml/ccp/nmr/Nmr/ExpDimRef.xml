@@ -446,10 +446,11 @@ if refExperiment is not None:
     <documentation>setter for derived link refExpDimRef</documentation>
     <target>www.ccpn.ac.uk_Fogh_2006-08-16-18:20:05_00025</target>
     <codeStubs>
-      <item tag="python">if value.refExpDim.refExperiment.name == self.expDim.experiment.experimentType:
-  self.axisCode = value.axisCode
-else:
-  raise ValueError("RefExpDimRef %s does not match RefExperiment %s" % (value, self.expDim.experiment.experimentType))</item>
+      <item tag="python">if value:
+  if value.refExpDim.refExperiment.name == self.expDim.experiment.experimentType:
+    self.axisCode = value.axisCode
+  else:
+    raise ValueError("RefExpDimRef %s does not match RefExperiment %s" % (value, self.expDim.experiment.experimentType))</item>
     </codeStubs>
   </MetaOperation>
 
