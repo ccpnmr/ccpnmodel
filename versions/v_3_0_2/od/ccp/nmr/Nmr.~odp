@@ -22135,10 +22135,11 @@ objectdomain.uml.core.Stereotype-owns $22
 ($9 4046 < 0_ndo_i31ft3yn_-p8h "code:python" 4043
 (name "code:python"
 )
-(value "if value.refExpDim.refExperiment.name == self.expDim.experiment.experimentType:"
-"  self.axisCode = value.axisCode"
-"else:"
-"  raise ValueError(\"RefExpDimRef %s does not match RefExperiment %s\" % (value, self.expDim.experiment.experimentType))"
+(value "if value:"
+"  if value.refExpDim.refExperiment.name == self.expDim.experiment.experimentType:"
+"    self.axisCode = value.axisCode"
+"  else:"
+"    raise ValueError(\"RefExpDimRef %s does not match RefExperiment %s\" % (value, self.expDim.experiment.experimentType))"
 )
 (uid "0_ndo_i31ft3yn_-p8h"))
 ($9 4047 < 0_jd_i32229zh_-p90 "guid" 4043
