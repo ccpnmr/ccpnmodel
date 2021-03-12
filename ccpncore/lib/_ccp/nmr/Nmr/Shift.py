@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2021-01-14 19:26:54 +0000 (Thu, January 14, 2021) $"
+__dateModified__ = "$dateModified: 2021-03-12 17:15:36 +0000 (Fri, March 12, 2021) $"
 __version__ = "$Revision: 3.0.3 $"
 #=========================================================================================
 # Created
@@ -136,3 +136,31 @@ def recalculateValue(self: 'Shift', simulatedPeakScale: float = 0.0001) -> float
     self.peakDims = peakDims
 
     return mean
+
+
+def checkContribs(self: 'Shift') -> bool:
+    """
+    Check whether the shift has no resonances
+    """
+
+    if self.isDeleted:
+        return 0
+
+    resonance = self.resonance
+    contribs = 0
+
+    for contrib in resonance.peakDimContribs:
+
+        if contrib.isDeleted:
+            # Function may be called during PeakDimContrib deletion
+            continue
+
+        peakDim = contrib.peakDim
+        peak = peakDim.peak
+
+        if peak.isDeleted or peakDim.isDeleted:
+            continue
+
+        contribs += 1
+
+    return contribs
