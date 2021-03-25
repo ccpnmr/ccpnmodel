@@ -26955,19 +26955,19 @@ with a DimensionScaling
       pass
     except TypeError as ex:
       pass
-    _undo = root.__dict__.get('_undo')
-    if (_undo is not None):
-      _undo.increaseBlocking()
-
-    try:
-      if value:
-        if value.refExpDim.refExperiment.name == self.expDim.experiment.experimentType:
-          self.axisCode = value.axisCode
-        else:
-          raise ValueError("RefExpDimRef %s does not match RefExperiment %s" % (value, self.expDim.experiment.experimentType))
-    finally:
-      if (_undo is not None):
-        _undo.decreaseBlocking()
+    # _undo = root.__dict__.get('_undo')
+    # if (_undo is not None):
+    #   _undo.increaseBlocking()
+    #
+    # try:
+    #   if value:
+    #     if value.refExpDim.refExperiment.name == self.expDim.experiment.experimentType:
+    #       self.axisCode = value.axisCode
+    #     else:
+    #       raise ValueError("RefExpDimRef %s does not match RefExperiment %s" % (value, self.expDim.experiment.experimentType))
+    # finally:
+    #   if (_undo is not None):
+    #     _undo.decreaseBlocking()
 
     if (notIsReading):
       if (notInConstructor):
