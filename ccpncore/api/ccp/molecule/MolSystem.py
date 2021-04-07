@@ -4388,7 +4388,7 @@ creates the Residue and Atom objects corresponding to it.
           objectsCreated.update(self.chainFragments)
         
           # add atoms for atomSets
-          self.expandMolSystemAtoms()
+          # self.expandMolSystemAtoms()
           
           for rs in self.residues:
             objectsCreated.update(rs.atoms)
