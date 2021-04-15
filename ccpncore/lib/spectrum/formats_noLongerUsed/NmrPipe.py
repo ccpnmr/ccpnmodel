@@ -37,6 +37,12 @@ from ccpn.util.Logging import getLogger
 
 from array import array
 
+HEADER_SIZE = 512
+HEADER_BYTE_SIZE = HEADER_SIZE*4
+
+MAGIC_BYTES = [0x40, 0x16, 0x14, 0x7b]
+
+
 NDIM_INDEX = 9
 NPTS_INDEX = (99, 219, 15, 32)
 COMPLEX_INDEX = (55, 56, 51, 54)
@@ -51,11 +57,12 @@ NFILES_INDEX = 442
 FILE_TYPE = 'NMRPipe'
 
 def readParams(filePath, getFileCount=False):
+  #GWV: THIS IS SO UGLY: Retrurns different things depending on getFileCount!!!
 
   dataFile = filePath
   wordSize = 4
   isFloatData = True
-  headerSize = 4*512
+  headerSize = HEADER_BYTE_SIZE
   blockHeaderSize = 0
   sampledValues = []
   sampledSigmas = []
@@ -82,14 +89,14 @@ def readParams(filePath, getFileCount=False):
     # showError('Error', msg % filePath)
     return
 
-  byte_order = [ 0x40, 0x16, 0x14, 0x7b ]
+  # byte_order = [ 0x40, 0x16, 0x14, 0x7b ]
   t = [ ord(chr(c)) for c in headData[8:12] ]
-  if t == byte_order:
+  if t == MAGIC_BYTES:
     isBigEndian = True
     
   else:
     t.reverse()
-    if t == byte_order:
+    if t == MAGIC_BYTES:
       isBigEndian = False
       
     else:
@@ -150,19 +157,24 @@ def readParams(filePath, getFileCount=False):
     
       refPpms[i] = (sw + o) / sf
       refPoints[i] = 0
-      n = 4 * ISOTOPE_INDEX[j]
-      isotope = headData[n:n+4].strip()
 
-      # get rid of null termination
-      m = isotope.find(0)
-      if m >= 0:
-        isotope = (isotope[:n])
-      isotopes.append( checkIsotope(isotope.decode("utf-8")) )
-      
-      if isotope == 'ID': # ?
-        isotopes[i] = None
-      else:
-        isotopes[i] = checkIsotope(isotope.decode("utf-8"))
+      # GWV: removed isotopes parts as it actually picks up the NmrPipe labels with unintentional results, e.g.
+      # CA mapping to a Ca (calcium) isotope)
+      # Instead: the isotope codes are derived in the calling loadData functions on the basis of the spectral frequencies
+      #
+      # n = 4 * ISOTOPE_INDEX[j]
+      # isotope = headData[n:n+4].strip()
+      #
+      # # get rid of null termination
+      # m = isotope.find(0)
+      # if m >= 0:
+      #   isotope = (isotope[:n])
+      # isotopes.append( checkIsotope(isotope.decode("utf-8")) )
+      #
+      # if isotope == 'ID': # ?
+      #   isotopes[i] = None
+      # else:
+      #   isotopes[i] = checkIsotope(isotope.decode("utf-8"))
 
     data = (FILE_TYPE, dataFile, numPoints, blockSizes,
             wordSize, isBigEndian, isFloatData,
@@ -173,6 +185,7 @@ def readParams(filePath, getFileCount=False):
             pulseProgram, dataScale)
 
   return data
+
 
 def _guessFileTemplate(dataSource):
   """
@@ -281,7 +294,8 @@ def readData(dataSource):
     raise Exception('numDim > 4 not implemented yet')
     
   return data
-  
+
+
 def getPlaneData(dataSource:'DataSource', position:Sequence=None, xDim:int=1, yDim:int=2):
     
   xDim -= 1
@@ -319,10 +333,8 @@ def getPlaneData(dataSource:'DataSource', position:Sequence=None, xDim:int=1, yD
     data = data.transpose(axes)
  
   data = data.reshape((yNumPoints, xNumPoints))
-
-  # data *= dataSource.scale
-
   return data
+
 
 def getSliceData(dataSource:'DataSource', position:Sequence=None, sliceDim:int=1):
 
@@ -348,10 +360,8 @@ def getSliceData(dataSource:'DataSource', position:Sequence=None, sliceDim:int=1
 
   data = dataSource.data[tuple(slices)]
   data = data.reshape((numPoints,))
-
-  # data *= dataSource.scale
-
   return data
+
 
 def getRegionData(dataSource:'DataSource', startPoint:Sequence[float], endPoint:Sequence[float]):
 
@@ -365,7 +375,55 @@ def getRegionData(dataSource:'DataSource', startPoint:Sequence[float], endPoint:
     slices[numDim-dim-1] = slice(startPoint[dim], endPoint[dim])
 
   data = dataSource.data[tuple(slices)]
-
-  # data *= dataSource.scale
-
   return data
+
+
+def _makeNmrPipe2DHeader(self: 'DataSource', xDim: int = 1, yDim: int = 2):
+    """Make and return a NmrPipe header for dimensions (xdim,ydim) as a float array of length HEADER_SIZE
+    """
+    xDim -= 1
+    yDim -= 1
+
+    magicBytes = MAGIC_BYTES  # [0x40, 0x16, 0x14, 0x7b]
+    if sys.byteorder != 'big':
+        magicBytes.reverse()
+    bytes = array('B')  # unsigned char
+    for byte in  [0x00]*8 + magicBytes + [0x00]*(HEADER_BYTE_SIZE-12):
+        bytes.append(byte)
+
+    # header data; initialise
+    header = array('f')  # float
+    header.frombytes(bytes)
+
+    header[NDIM_INDEX] = 2
+    for n in range(2):
+        header[ORDER_INDEX[n]] = n + 1
+
+    dataDims = self.sortedDataDims()
+    dataDims2D = (dataDims[xDim], dataDims[yDim])
+
+    for n, dataDim in enumerate(dataDims2D):
+
+        dataDimRef = dataDim.getPrimaryDataDimRef()  # will fail if a sampled data set
+        expDimRef = dataDimRef.expDimRef
+
+        header[NPTS_INDEX[n]] = dataDim.numPoints
+        header[COMPLEX_INDEX[n]] = 1  # real
+
+        header[SF_INDEX[n]] = expDimRef.sf
+        # note that spectralWidth is in ppm and NmrPipe wants it in Hz, so multiply by sf
+        header[SW_INDEX[n]] = dataDimRef.spectralWidth * expDimRef.sf
+        header[ORIGIN_INDEX[n]] = expDimRef.sf * (
+                    dataDimRef.refValue + dataDimRef.refPoint * dataDimRef.spectralWidth / dataDim.numPoints - dataDimRef.spectralWidth)
+
+        if expDimRef.isotopeCodes:
+            isotopeCode = expDimRef.isotopeCodes[0][:4]
+            isotopeCode += (4 - len(isotopeCode)) * ' '
+            z = array('B')  # unsigned char
+            # does this need swapping if not big endian??
+            z.fromstring(isotopeCode)
+            w = array('f')
+            w.frombytes(z)
+            header[ISOTOPE_INDEX[n]] = w[0]
+
+    return header

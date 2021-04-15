@@ -29,25 +29,55 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 import os, sys
 
 from ccpn.util.Common import checkIsotope
-
 # from memops.qtgui.MessageDialog import showError
 
-FILE_TYPE = 'None'
+from array import array
+
+FILE_TYPE = 'Felix'
 
 def readParams(paramFileName):
 
-  dataFile = None
+  dataFile = paramFileName
+  headerSize = 4*4096
+  
   wordSize = 4
   isBigEndian = sys.byteorder == 'big'
   isFloatData = True
-  headerSize = 0
   blockHeaderSize = 0
+  dataScale = 1.0
+
   sampledValues = []
   sampledSigmas = []
   pulseProgram = None
-  dataScale = 1.0
+
+  fileObj = open(paramFileName, 'rb')
+  headData = fileObj.read(headerSize)
   
-  ndim = 2
+  if len(headData) < headerSize:
+    msg = "FELIX file %s appears truncated"
+    # showError('Error', msg % paramFileName)
+    return
+  
+  fileObj .close()
+  
+  intVals = array('i')
+  floatVals = array('f')
+
+  intVals.fromstring(headData)
+  floatVals.fromstring(headData)
+
+  matrix_type = intVals[1]
+  if (matrix_type != 1):
+    isBigEndian = not isBigEndian
+    intVals.byteswap()
+    floatVals.byteswap()
+    
+    if intVals[1] != 1:
+      msg = "FELIX file %s appears to be corrupted"
+      # showError('Error', msg % paramFileName)
+      return 
+
+  ndim = intVals[0]
 
   numPoints = [0] * ndim
   blockSizes = [0] * ndim
@@ -55,8 +85,22 @@ def readParams(paramFileName):
   refPoints = [0] * ndim
   specWidths = [0] * ndim
   specFreqs = [0] * ndim
-  isotopes = [0] * ndim
+  isotopes = [None] * ndim
 
+  for i in range(ndim):
+    numPoints[i] = intVals[20+1*ndim+i]
+    blockSizes[i] = intVals[20+4*ndim+i]
+    specFreqs[i] = floatVals[20+6*ndim+i]
+    specWidths[i] = floatVals[20+7*ndim+i]
+    refPoints[i] = floatVals[20+8*ndim+i]
+    refPpms[i] = floatVals[20+9*ndim+i] / specFreqs[i]
+    isotope = ''
+    j = 0
+    while ((j < 8) and intVals[220+8*i+j]):
+      isotope = isotope + chr(intVals[220+8*i+j])
+      j = j + 1
+    isotopes[i] = checkIsotope(isotope)
+  
   data = (FILE_TYPE, dataFile, numPoints, blockSizes,
           wordSize, isBigEndian, isFloatData,
           headerSize, blockHeaderSize,

@@ -29,6 +29,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 import os, os.path
 
 import importlib
+
 from ccpnmodel.ccpncore.memops.metamodel import Constants as metaConstants
 from ccpn.util import Path
 from ccpnmodel.ccpncore.memops.ApiError import ApiError
@@ -78,14 +79,12 @@ def getTopObjectFile(topObject):
   where topObject can be of class MemopsRoot or TopObject
   """
 
-  from ccpn.util.Common import getCcpFileString
-  
   if topObject.root is topObject:
     # This is MemopsRoot
     result = topObject.name + fileSuffix
   
   else:
-    ll = [getCcpFileString(str(x)) for x in topObject.getFullKey()]
+    ll = [Path.makeValidCcpnFilePath(str(x)) for x in topObject.getFullKey()]
     ll.append(topObject.guid + fileSuffix)
     result = keySep.join(ll)
   

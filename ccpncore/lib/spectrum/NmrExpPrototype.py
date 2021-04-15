@@ -7,8 +7,6 @@ refExpDimRefs and the map.
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-import ccpn.util.Constants
-
 __copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
 __credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
 __licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
@@ -99,6 +97,7 @@ def resetAllAxisCodes(nmrProject):
           else:
             # Different type of axis.
             # For simplicity set to axis_1, axis_2, ... for now
+            # FIXME: no print!
             print ("WARNING, non-std axis - axisCode set to 'axis'")
             code = 'axis'
             foundCodes[code] = 0
@@ -173,6 +172,7 @@ def _connectedShiftMeasurements(expMeasurement):
 
   atomSites = expMeasurement.atomSites
   if len(atomSites) != 1:
+    # FIXME: no print!
     print ("WARNING%s Shift must have single AtomSite, has: %s"
            % (expMeasurement.nmrExpPrototype.name, [x.name for x in atomSites]))
     if not atomSites:
@@ -274,7 +274,8 @@ def rawAxisCode(expMeasurement):
 
 def isotope2Nucleus(isotopeCode):
   """remove integer prefix from integer+string string"""
-  record = Constants.isotopeRecords.get(isotopeCode)
+  from ccpn.util.isotopes import isotopeRecords
+  record = isotopeRecords.get(isotopeCode)
   if record is None:
     raise ValueError("Isotope %s not recognised")
   else:
@@ -393,6 +394,7 @@ def testExpPrototypes(resetCodes=False):
             for redr in red.sortedRefExpDimRefs():
               redr.axisCode = codeMap[redr]
       else:
+        # FIXME: no print!
         print ("Duplicate code in %s: %s. SKIPPING" % (refExperiment.name, codes))
 
       # print ("TEST %s %s" % (refExperiment.name, codes))
@@ -406,10 +408,12 @@ def testExpPrototypes(resetCodes=False):
       if usename != key:
         synonyms.append((usename, key))
 
+  # FIXME: no print!
   print ("All axisCodes: %s" % list(sorted(axisCodeSet)))
 
   for key, val in sorted(useNames.items()):
     if len(val) > 1:
+      # FIXME: no print!
       print ("Duplicate name: %s %s" % (key, val))
 
   # for tt in sorted(synonyms):

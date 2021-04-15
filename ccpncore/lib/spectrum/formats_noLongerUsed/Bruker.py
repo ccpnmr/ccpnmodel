@@ -120,7 +120,7 @@ def readParams(filePath):
   refPoints = [0] * numDim
   specWidths = [0] * numDim
   specFreqs = [0] * numDim
-  isotopes = [0] * numDim
+  isotopes = [None] * numDim
   origNumPoints = [0] * numDim
   pointOffsets = [0] * numDim
   

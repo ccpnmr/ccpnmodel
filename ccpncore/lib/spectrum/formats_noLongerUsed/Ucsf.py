@@ -29,84 +29,102 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 import os, sys
 
 from ccpn.util.Common import checkIsotope
+from ccpn.util.Logging import getLogger
+
 # from memops.qtgui.MessageDialog import showError
+
+UCSF_FILE_HEADER = 180
+UCSF_DIM_HEADER = 128
+
+FILE_TYPE = 'UCSF'
 
 from array import array
 
-FILE_TYPE = 'Felix'
+def readParams(fileName):
 
-def readParams(paramFileName):
-
-  dataFile = paramFileName
-  headerSize = 4*4096
+  # Format invariant
   
   wordSize = 4
-  isBigEndian = sys.byteorder == 'big'
+  dataFile = fileName
   isFloatData = True
+  isBigEndian = True # Always
   blockHeaderSize = 0
+  pulseProgram = None
   dataScale = 1.0
-
   sampledValues = []
   sampledSigmas = []
-  pulseProgram = None
-
-  fileObj = open(paramFileName, 'rb')
-  headData = fileObj.read(headerSize)
   
-  if len(headData) < headerSize:
-    msg = "FELIX file %s appears truncated"
-    # showError('Error', msg % paramFileName)
+  # Params
+  
+  numPoints = []
+  blockSizes = []
+  refPpms = []
+  refPoints = []
+  specWidths = []
+  specFreqs = []
+  isotopes = []
+  params = []
+  sigmas = []
+  
+  fileObj = open(fileName, 'rb')
+  
+  headerData = fileObj.read(UCSF_FILE_HEADER)
+  
+  if len(headerData) < UCSF_FILE_HEADER:
+    msg = "UCSF file %s appears truncated"
+    # showError('Error', msg % fileName)
+    getLogger().error(msg)
+    raise RuntimeError
+  
+  if headerData[:8] != b'UCSF NMR':
+    msg = "UCSF file %s not proper UCSF format"
+    # showError('Error', msg % fileName)
+    print(msg)
     return
   
-  fileObj .close()
+  numDims = ord(chr(headerData[10]))
+  headerSize = UCSF_FILE_HEADER + numDims*UCSF_DIM_HEADER
+  
+  dimData = fileObj.read(numDims*UCSF_DIM_HEADER)
+  if len(dimData) < numDims*UCSF_DIM_HEADER:
+    msg = "UCSF file %s appears truncated"
+    print(msg)
+    # showError('Error', msg % fileName)
+    return
+  
+  fileObj.close()
   
   intVals = array('i')
   floatVals = array('f')
-
-  intVals.fromstring(headData)
-  floatVals.fromstring(headData)
-
-  matrix_type = intVals[1]
-  if (matrix_type != 1):
-    isBigEndian = not isBigEndian
+  
+  intVals.fromstring(dimData)
+  floatVals.fromstring(dimData)
+  if sys.byteorder != 'big':
     intVals.byteswap()
     floatVals.byteswap()
+
+  for dim in range(numDims):
+    base = int(((numDims - dim - 1)*UCSF_DIM_HEADER) / 4)
+    numPoint = intVals[base+2]
+    numPoints.append( numPoint )
+    blockSizes.append( intVals[base+4] )
+    specFreqs.append( floatVals[base+5] )
+    specWidths.append( floatVals[base+6] )
+    refPpms.append( floatVals[base+7] )
+    refPoints.append( 1.0 + 0.5 * numPoint)
     
-    if intVals[1] != 1:
-      msg = "FELIX file %s appears to be corrupted"
-      # showError('Error', msg % paramFileName)
-      return 
-
-  ndim = intVals[0]
-
-  numPoints = [0] * ndim
-  blockSizes = [0] * ndim
-  refPpms = [0] * ndim
-  refPoints = [0] * ndim
-  specWidths = [0] * ndim
-  specFreqs = [0] * ndim
-  isotopes = [0] * ndim
-
-  for i in range(ndim):
-    numPoints[i] = intVals[20+1*ndim+i]
-    blockSizes[i] = intVals[20+4*ndim+i]
-    specFreqs[i] = floatVals[20+6*ndim+i]
-    specWidths[i] = floatVals[20+7*ndim+i]
-    refPoints[i] = floatVals[20+8*ndim+i]
-    refPpms[i] = floatVals[20+9*ndim+i] / specFreqs[i]
-    isotope = ''
-    j = 0
-    while ((j < 8) and intVals[220+8*i+j]):
-      isotope = isotope + chr(intVals[220+8*i+j])
-      j = j + 1
-    isotopes[i] = checkIsotope(isotope)
+    isotope = dimData[4*base:4*base+6]
+    n = isotope.find(0)
+    if n >= 0:
+      isotope = (isotope[:n])
+    isotopes.append( checkIsotope(isotope.decode("utf-8")) )
+   
+  fileObj.close()
   
   data = (FILE_TYPE, dataFile, numPoints, blockSizes,
           wordSize, isBigEndian, isFloatData,
-          headerSize, blockHeaderSize,
-          isotopes, specFreqs,
+          headerSize, blockHeaderSize, isotopes, specFreqs,
           specWidths, refPoints, refPpms,
-          sampledValues, sampledSigmas,
-          pulseProgram, dataScale)
-
+          sampledValues, sampledSigmas, pulseProgram, dataScale)
+  
   return data
