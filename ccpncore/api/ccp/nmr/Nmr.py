@@ -83975,12 +83975,12 @@ general permits greater flexibility.
         )
 
       isValid=True
-      isotopeCode = self.isotopeCode.upper()
-      if not value.startswith(isotopeCode):
-        from ccpn.util.Constants import isotopeRecords
-        record = isotopeRecords.get(isotopeCode)
-        if record:
-          isValid = value.startswith(record.symbol) or (value.startswith('Q') and record.symbol == 'H')
+      # isotopeCode = self.isotopeCode.upper()
+      # if not value.startswith(isotopeCode):
+      #   from ccpn.util.Constants import isotopeRecords
+      #   record = isotopeRecords.get(isotopeCode)
+      #   if record:
+      #     isValid = value.startswith(record.symbol) or (value.startswith('Q') and record.symbol == 'H')
       if (not (isValid)):
         raise ApiError("""%s.checkValid: implName:
          implName constraint name_must_match_isotopeCode violated by value""" % self.qualifiedName
@@ -88141,12 +88141,12 @@ general permits greater flexibility.
             )
 
           isValid=True
-          isotopeCode = self.isotopeCode.upper()
-          if not value.startswith(isotopeCode):
-            from ccpn.util.Constants import isotopeRecords
-            record = isotopeRecords.get(isotopeCode)
-            if record:
-              isValid = value.startswith(record.symbol) or (value.startswith('Q') and record.symbol == 'H')
+          # isotopeCode = self.isotopeCode.upper()
+          # if not value.startswith(isotopeCode):
+          #   from ccpn.util.Constants import isotopeRecords
+          #   record = isotopeRecords.get(isotopeCode)
+          #   if record:
+          #     isValid = value.startswith(record.symbol) or (value.startswith('Q') and record.symbol == 'H')
           if (not (isValid)):
             raise ApiError("""%s.setImplName:
              implName constraint name_must_match_isotopeCode violated by value""" % self.qualifiedName
