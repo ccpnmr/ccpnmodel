@@ -22100,9 +22100,11 @@ objectdomain.uml.core.Stereotype-owns $22
 ($9 4041 < 0_ndo_i31ft3yn_-p8l "code:python" 4038
 (name "code:python"
 )
-(value "refExperiment = self.expDim.experiment.refExperiment"
+(value "expDim = self.expDim"
+"refExperiment = expDim.experiment.refExperiment"
 "result = None"
-"axisCode = self.axisCode"
+"# default code for no defined axis mapping - should revert to v2 functionality"
+"axisCode = (expDim.ccpnInternalData and expDim.ccpnInternalData.get('expDimToRefExpDim')) or self.axisCode"
 "if refExperiment is not None:"
 "  for refExpDim in refExperiment.sortedRefExpDims():"
 "    result = refExpDim.findFirstRefExpDimRef(axisCode=axisCode)"

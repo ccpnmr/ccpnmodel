@@ -25246,9 +25246,11 @@ with a DimensionScaling
     getter for derived lnik refExpDimref
     """
     dataDict = self.__dict__
-    refExperiment = self.expDim.experiment.refExperiment
+    expDim = self.expDim
+    refExperiment = expDim.experiment.refExperiment
     result = None
-    axisCode = self.axisCode
+    # default code for no defined axis mapping - should revert to v2 functionality
+    axisCode = (expDim.ccpnInternalData and expDim.ccpnInternalData.get('expDimToRefExpDim')) or self.axisCode
     if refExperiment is not None:
       for refExpDim in refExperiment.sortedRefExpDims():
         result = refExpDim.findFirstRefExpDimRef(axisCode=axisCode)
