@@ -6,7 +6,8 @@
 #=========================================================================================
 
 __copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2021"
-__credits__ = ("Ed Brooksbank, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
 __licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
@@ -16,8 +17,8 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2021-04-07 11:09:50 +0100 (Wed, April 07, 2021) $"
-__version__ = "$Revision: 3.0.3 $"
+__dateModified__ = "$dateModified: 2021-06-29 14:27:29 +0100 (Tue, June 29, 2021) $"
+__version__ = "$Revision: 3.0.4 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -40,6 +41,7 @@ from ccpnmodel.ccpncore.lib import Constants
 from ccpnmodel.ccpncore.memops.ApiError import ApiError
 from ccpn.util import Common as commonUtil
 from ccpn.util import Sorting
+from ccpn.util.isotopes import name2IsotopeCode
 
 versionSequence = ['2.0.a0', '2.0.a1', '2.0.a2', '2.0.a3', '2.0.b1', '2.0.b2', '2.0.b3',
                    '2.0.4',  '2.0.5',  '2.1.0',  '2.1.1', '2.1.2', '3.0.a1', '3.0.2']
@@ -894,7 +896,7 @@ def transferAssignments(nmrProject, mainMolSystem, chainMap):
           convertResonance.resonanceGroup = resonanceGroup
           convertResonance.name = name
           if convertResonance.isotopeCode in ('?', 'unknown', None):
-            convertResonance.isotopeCode = commonUtil.name2IsotopeCode(name) or '?'
+            convertResonance.isotopeCode = name2IsotopeCode(name) or '?'
           handledResonances.add(resonance)
 
   # Now do unassigned resonances:
@@ -925,7 +927,7 @@ def transferAssignments(nmrProject, mainMolSystem, chainMap):
       resonance.name = name
       handledResonances.add(resonance)
       if name and resonance.isotopeCode in ('?', 'unknown', None):
-        resonance.isotopeCode = commonUtil.name2IsotopeCode(name) or '?'
+        resonance.isotopeCode = name2IsotopeCode(name) or '?'
 
   # Clean up merged ResonanceGroups
   for resonanceGroup in groupsToMerge:
