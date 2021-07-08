@@ -1448,7 +1448,7 @@ require some code modifications.
     self.writeLoadFromStreamMain()
     self.catchException()
     self.writeLoadFromStreamHandleError()
-    self.reraiseException(exceptionClass=self.exceptionClass('ApiError'))
+    # self.reraiseException(exceptionClass=self.exceptionClass('ApiError'))
     self.endTry()
     self.writeNewline()
     self.returnStatement('result')

@@ -4358,7 +4358,7 @@ def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
     else:
       print('Object stack was empty')
 
-    raise
+    # raise
 
   return result
 
