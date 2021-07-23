@@ -4,19 +4,20 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2021"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:21 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2021-07-23 17:56:01 +0100 (Fri, July 23, 2021) $"
+__version__ = "$Revision: 3.0.4 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -688,6 +689,8 @@ def compareModels(model1, model2, elementPairings=None, ignoreImplicit=True):
   # check elementPairings
   dicts = (dict1, dict2)
   if elementPairings:
+    from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, ELEMENTPAIRINGS_NOT_FOUND, ELEMENTPAIRINGS_FOUND
+
     for guids in elementPairings:
 
       # check element pairs are consistent with models
@@ -699,14 +702,16 @@ def compareModels(model1, model2, elementPairings=None, ignoreImplicit=True):
         if guid not in dicts[ii]:
           # raise MemopsError(
           #   "%s from elementPairings not found in model %s " % (guid, ii))
-          print( "WARNING from compareModels: %s from elementPairings not found in model %s "
+          if getArgument(ELEMENTPAIRINGS_NOT_FOUND):
+            print( "WARNING from compareModels: %s from elementPairings not found in model %s "
                  % (guid, ii))
           break
         if guid in dicts[jj]:
           # raise MemopsError(
           #   "%s (%s) from elementPairings found in model %s " % (
           #     guid, dicts[jj][guid], jj))
-          print( "WARNING from compareModels: %s (%s) from elementPairings found in model %s "
+          if getArgument(ELEMENTPAIRINGS_FOUND):
+            print( "WARNING from compareModels: %s (%s) from elementPairings found in model %s "
                  % (guid, dicts[jj][guid], ii))
           break
       else:
@@ -1783,7 +1788,9 @@ class AbstractDataType(ConstrainedElement, HasSupertype):
       raise MemopsError("%s is leaf but has subtypes" % self)
 
     # name style
-    if self.name[0] not in metaConstants.uppercase:
+    from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, START_WITH_UPPER_CASE
+
+    if getArgument(START_WITH_UPPER_CASE) and self.name[0] not in metaConstants.uppercase:
       print("WARNING, name of %s does not start with upper case" % self)
 
     # check two-way link
@@ -1846,7 +1853,9 @@ class AbstractValue(ConstrainedElement):
             "%s: %s must be %s for hicard==1" % (self, tag, default))
 
     # name style
-    if self.name[0] not in metaConstants.lowercase:
+    from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, START_WITH_LOWER_CASE
+
+    if getArgument(START_WITH_LOWER_CASE) and self.name[0] not in metaConstants.lowercase:
       print("WARNING, name of %s does not start with lower case" % self)
 
 
@@ -1929,7 +1938,9 @@ class ClassElement(AbstractValue):
 
     # give warning for dissimilar name and basename:
     nn = int(len(name) / 2)
-    if name[:nn] != baseName[:nn]:
+    from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, DISSIMILAR_TO_NAME
+
+    if getArgument(DISSIMILAR_TO_NAME) and name[:nn] != baseName[:nn]:
       print("WARNING, %s baseName %s dissimilar to name %s" % (
         self, self.baseName, self.name))
 
@@ -2549,7 +2560,9 @@ class MetaPackage(MetaModelElement):
         raise MemopsError("%s: branch package has shortName" % self)
 
       # name style check:
-      if (self.name[
+      from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, START_WITH_LOWER_CASE
+
+      if getArgument(START_WITH_LOWER_CASE) and (self.name[
             0] not in metaConstants.lowercase and self.container is not None):
         print("WARNING, name of %s does not start with lower case" % self)
 
@@ -2592,7 +2605,9 @@ class MetaPackage(MetaModelElement):
             "package %s does not import the Implementation package" % self)
 
       # name style check:
-      if self.name[0] not in metaConstants.uppercase:
+      from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, START_WITH_UPPER_CASE
+
+      if getArgument(START_WITH_UPPER_CASE) and self.name[0] not in metaConstants.uppercase:
         print("WARNING, name of %s does not start with upper case" % self)
 
     if self is RootPackage:
@@ -3478,7 +3493,9 @@ class MetaException(HasParameters, HasSupertype):
             supertype, self))
 
     # name style
-    if self.name[0] not in metaConstants.uppercase:
+    from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, START_WITH_UPPER_CASE
+
+    if getArgument(START_WITH_UPPER_CASE) and self.name[0] not in metaConstants.uppercase:
       print("WARNING, name of %s does not start with upper case" % self)
 
     # check two-way link
@@ -3637,7 +3654,9 @@ class MetaOperation(HasParameters):
           "%s - cannot access exception %s" % (self, exception))
 
     # name style
-    if not self.isImplicit and self.name[0] not in metaConstants.lowercase:
+    from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, START_WITH_LOWER_CASE
+
+    if getArgument(START_WITH_LOWER_CASE) and not self.isImplicit and self.name[0] not in metaConstants.lowercase:
       print("WARNING, name of %s does not start with lower case" % self)
 
     # opType dependent checks
@@ -3795,9 +3814,13 @@ class MetaOperation(HasParameters):
       if len(pars) == 1 and not pars[0].isImplicit and pars[0].name != 'value':
         if self.container.container is not implPackage:
           # warn of unusual names, but exclude implPackage to keep number down
-          print(
-            "WARNING, %s: single input parameter is not named 'value' but %s" % (
-              self, pars[0].name))
+
+          from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, SINGLE_INPUT_PARAMETER
+
+          if getArgument(SINGLE_INPUT_PARAMETER):
+            print(
+              "WARNING, %s: single input parameter is not named 'value' but %s" % (
+                self, pars[0].name))
 
       foundOptional = None
       for par in pars:
@@ -4463,7 +4486,9 @@ class MetaConstant(MetaModelElement):
         "%s - cannot access valueType %s" % (self, self.valueType))
 
     # name style
-    if self.name[0] not in metaConstants.uppercase:
+    from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import getArgument, START_WITH_UPPER_CASE
+
+    if getArgument(START_WITH_UPPER_CASE) and self.name[0] not in metaConstants.uppercase:
       print("WARNING, name of %s does not start with upper case" % self)
 
 

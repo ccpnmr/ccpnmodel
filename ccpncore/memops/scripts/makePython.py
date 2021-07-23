@@ -4,18 +4,19 @@ Module Documentation here
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2021"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:22 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2021-07-23 17:56:01 +0100 (Fri, July 23, 2021) $"
+__version__ = "$Revision: 3.0.4 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -86,7 +87,6 @@ software development. Bioinformatics 21, 1678-1684.
 
 import time
 
-
 from ccpnmodel.ccpncore.memops.metamodel import XmlModelIo
 from ccpnmodel.ccpncore.memops.metamodel.ModelPortal import ModelPortal
 
@@ -94,75 +94,78 @@ from ccpnmodel.ccpncore.memops.scripts.core import PyFileModelAdapt
 from ccpnmodel.ccpncore.memops.scripts.api import PyFileApiGen
 from ccpnmodel.ccpncore.memops.scripts.xmlio import PyXmlMapWrite
 
+from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import setMakeArguments
+
+
 defaultIgnoreModules = []
+
 
 def getModelPortal(dataModelVersion=None, includePackageNames=None,
                    excludePackageNames=None):
-  """ get adapted ModelPortal
-  
-  - dataModelVersion object of version to generate(default: current)
-  - includePackageNames: package qualified names to generate from;
-    only leaf package names should be put in includePackageNames.
-  - excludePackageNames: qualified names of packages that will be 
-    ignored together with their contents.
-  """
-  # load model
-  topPackage = XmlModelIo.readModel(dataModelVersion, includePackageNames=includePackageNames,
-                                    excludePackageNames=excludePackageNames)
-  
-  start = time.time()
-  modelPortal = ModelPortal(topPackage, dataModelVersion=dataModelVersion)
-  end = time.time()
-  print("""
+    """ get adapted ModelPortal
+
+    - dataModelVersion object of version to generate(default: current)
+    - includePackageNames: package qualified names to generate from;
+      only leaf package names should be put in includePackageNames.
+    - excludePackageNames: qualified names of packages that will be
+      ignored together with their contents.
+    """
+    # load model
+    topPackage = XmlModelIo.readModel(dataModelVersion, includePackageNames=includePackageNames,
+                                      excludePackageNames=excludePackageNames)
+
+    start = time.time()
+    modelPortal = ModelPortal(topPackage, dataModelVersion=dataModelVersion)
+    end = time.time()
+    print("""
   Memops made ModelPortal, time %s
-  """ % (end-start))
-  
-  # pre-process model
-  start = time.time()
-  PyFileModelAdapt.processModel(modelPortal)
-  end = time.time()
-  print("""
+  """ % (end - start))
+
+    # pre-process model
+    start = time.time()
+    PyFileModelAdapt.processModel(modelPortal)
+    end = time.time()
+    print("""
   Memops done FileAdapt, time %s
-  """ % (end-start))
-  
-  #
-  return modelPortal
+  """ % (end - start))
 
-def makePython(modelPortal, rootDirName=None, rootFileName=None, 
+    #
+    return modelPortal
+
+
+def makePython(modelPortal, rootDirName=None, rootFileName=None,
                releaseVersion=None, ignoreModules=None):
-  """ Generate all python relevant code for a version
-  - rootDirName: topmost directory to write to (defaults to current cvsroot)
-  - rootFileName: file/dir name for root package (defaults to 'RootPackage')
-  - releaseVersion: release version object (defaults to  'unknown')
-  """
-  
-  
-  if ignoreModules is None:
-    # modules known not to import - should not be checked
-    ignoreModules = defaultIgnoreModules
-    
-  # generate XML map
-  start = time.time()
-  PyXmlMapWrite.writeXmlIo(modelPortal, rootDirName=rootDirName,
-   rootFileName=rootFileName, releaseVersion=releaseVersion)
-  end = time.time()
-  print("""
+    """ Generate all python relevant code for a version
+    - rootDirName: topmost directory to write to (defaults to current cvsroot)
+    - rootFileName: file/dir name for root package (defaults to 'RootPackage')
+    - releaseVersion: release version object (defaults to  'unknown')
+    """
+
+    if ignoreModules is None:
+        # modules known not to import - should not be checked
+        ignoreModules = defaultIgnoreModules
+
+    # generate XML map
+    start = time.time()
+    PyXmlMapWrite.writeXmlIo(modelPortal, rootDirName=rootDirName,
+                             rootFileName=rootFileName, releaseVersion=releaseVersion)
+    end = time.time()
+    print("""
   Memops done XML map generation, time %s
-  """ % (end-start))
-  
-  # generate API
-  start = time.time()
-  PyFileApiGen.writeApi(modelPortal, rootDirName=rootDirName,
-   rootFileName=rootFileName, releaseVersion=releaseVersion)
-  end = time.time()
-  print("""
+  """ % (end - start))
+
+    # generate API
+    start = time.time()
+    PyFileApiGen.writeApi(modelPortal, rootDirName=rootDirName,
+                          rootFileName=rootFileName, releaseVersion=releaseVersion)
+    end = time.time()
+    print("""
   Memops done Api generation, time %s
-  """ % (end-start))
+  """ % (end - start))
 
-
-        
 
 if __name__ == '__main__':
-  
+    # get the arguments from the command line
+    setMakeArguments()
 
-  makePython(getModelPortal())
+    makePython(getModelPortal())

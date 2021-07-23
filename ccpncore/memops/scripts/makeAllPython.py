@@ -4,18 +4,19 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2021"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:22 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2021-07-23 17:56:01 +0100 (Fri, July 23, 2021) $"
+__version__ = "$Revision: 3.0.4 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -86,7 +87,7 @@ software development. Bioinformatics 21, 1678-1684.
 # repository tags for old version to make compatibility for
 #By default takes complete linear version list fro current oldVersionTag
 #NBNB TODO version 2.0.6 not supported yet.
-# NBNB TODO data downgrade not supported yet
+#NBNB TODO data downgrade not supported yet
 
 import importlib
 import time
@@ -95,23 +96,27 @@ from ccpnmodel.ccpncore.memops import Version
 from ccpnmodel.ccpncore.memops.scripts import makePython
 from ccpnmodel.ccpncore.memops.scripts.xmlio import CompatibilityGen
 
+from ccpnmodel.ccpncore.memops.scripts.makePythonArgs import setMakeArguments
+
+
 # Default situation - upgrade from all old versions to current one
 currentVersion = Version.currentModelVersion
 currentUpgradeModule = importlib.import_module('ccpnmodel.%s.upgrade' % currentVersion.getDirName())
 oldVersionTags = currentUpgradeModule.versionSequence
 
-        
 if __name__ == '__main__':
-  
-  # make compatibility code
-  start = time.time()
-  modelPortal = makePython.getModelPortal(currentVersion)
-  for oldTag in oldVersionTags[:-1]:
-    CompatibilityGen.makeUpgrade(Version.Version(oldTag), currentVersion, modelPortal=modelPortal)
-  end = time.time()
-  print ("""
+    # get the arguments from the command line
+    setMakeArguments()
+
+    # make compatibility code
+    start = time.time()
+    modelPortal = makePython.getModelPortal(currentVersion)
+    for oldTag in oldVersionTags[:-1]:
+        CompatibilityGen.makeUpgrade(Version.Version(oldTag), currentVersion, modelPortal=modelPortal)
+    end = time.time()
+    print("""
   Memops made Compatibility maps, time %s
-  """ % (end-start))
-  
-  # make rest of code
-  makePython.makePython(modelPortal)
+  """ % (end - start))
+
+    # make rest of code
+    makePython.makePython(modelPortal)
