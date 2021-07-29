@@ -1,0 +1,7217 @@
+ObjectDomain_Shared_Package 15
+{0_63g_i1tka8ea_-p8x 4 "Logical" objectdomain.uml.mechanisms.UmlPackage-owns "ccpnmr" objectdomain.uml.mechanisms.UmlPackage-owns "gui" objectdomain.uml.mechanisms.UmlPackage-owns "Task" objectdomain.uml.mechanisms.UmlPackage-owns
+}[objectdomain.uml.core.TypeExpression $18
+objectdomain.uml.mechanisms.UmlPackage-owns $1
+objectdomain.uml.core.Generalization-owns $13
+objectdomain.uml.core.Dependency-owns $15
+objectdomain.uml.core.Projection $16
+objectdomain.uml.core.UmlAttribute-features $7
+objectdomain.uml.core.UmlAssociationEnd-connections $12
+objectdomain.uml.view.style.BaseViewElementStyle-owns $19
+objectdomain.uml.view.ClassView-owns $3
+objectdomain.uml.core.UmlTaggedValue-taggedValues $8
+objectdomain.uml.core.UmlConstraint-constraints $14
+objectdomain.uml.core.UmlParameter-parameters $10
+objectdomain.uml.core.UmlAssociation-owns $11
+objectdomain.uml.view.Diagram-owns $2
+objectdomain.uml.core.UmlOperation-features $9
+objectdomain.uml.view.GeneralizationView-owns $5
+objectdomain.uml.core.UmlMultiplicity $17
+objectdomain.uml.core.UmlClass-owns $6
+objectdomain.uml.view.AssociationView-owns $4
+objectdomain.uml.core.Stereotype-owns $20
+]
+($1 1 > 0_63g_i1tka8ea_-p8x 4 "Logical" $1 "ccpnmr" $1 "gui" $1 "Task" $1
+(name "Task"
+)
+(uid "0_63g_i1tka8ea_-p8x"))
+($2 2 < 0_6e6_i2eonilu_-p7h "_Task-details" 1
+(name "_Task-details"
+)
+(uid "0_6e6_i2eonilu_-p7h")
+(diagramType "class"))
+($3 3 < 0_6e6_i2eonilu_-p7g "Module" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p7g")
+(bbx 500 30 190 130))
+($3 4 < 0_6e6_i2eonilu_-p7d "Axis" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p7d")
+(bbx 810 460 170 240))
+($3 5 < 0_6e6_i2eonilu_-p7c "SpectrumView" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p7c")
+(bbx 100 220 220 300))
+($3 6 < 0_6e6_i2eonilu_-p7b "PeakListView" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p7b")
+(bbx 150 750 190 130))
+($4 7 < 0_6e6_i2eonilu_-p7a "" 2
+(toMultiplicityPosition 180 730)
+(uid "0_6e6_i2eonilu_-p7a")
+(points 175 520 175 750)
+(fromMultiplicityPosition 160 525))
+($3 8 < 0_6e6_i2eonilu_-p79 "PeakView" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p79")
+(bbx 610 790 160 70))
+($4 9 < 0_6e6_i2eonilu_-p78 "" 2
+(toMultiplicityPosition 600 860)
+(uid "0_6e6_i2eonilu_-p78")
+(points 340 850 610 850)
+(fromMultiplicityPosition 345 860))
+($3 10 < 0_6e6_i2eonilu_-p77 "ResonanceGroup" 2
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_6e6_i2eonilu_-p77")
+(bbx 710 130 200 40))
+($3 11 < 0_6e6_i2eonilu_-p76 "DataSource" 2
+(showAttributeCompartment false)
+(autoSizeToFit true)
+(showOperationCompartment false)
+(uid "0_6e6_i2eonilu_-p76")
+(bbx 120 940 160 30))
+($4 12 < 0_6e6_i2eonilu_-p75 "" 2
+(toMultiplicityPosition 800 425)
+(uid "0_6e6_i2eonilu_-p75")
+(points 135 520 135 940)
+(fromMultiplicityPosition 140 525))
+($3 13 < 0_6e6_i2eonilu_-p74 "PeakList" 2
+(showAttributeCompartment false)
+(autoSizeToFit true)
+(showOperationCompartment false)
+(uid "0_6e6_i2eonilu_-p74")
+(bbx 400 940 140 30))
+($4 14 < 0_6e6_i2eonilu_-p73 "" 2
+(toMultiplicityPosition 385 960)
+(uid "0_6e6_i2eonilu_-p73")
+(points 280 955 400 955)
+(fromMultiplicityPosition 285 965))
+($3 15 < 0_6e6_i2eonilu_-p72 "Peak" 2
+(showAttributeCompartment false)
+(autoSizeToFit true)
+(showOperationCompartment false)
+(uid "0_6e6_i2eonilu_-p72")
+(bbx 640 930 120 30))
+($4 16 < 0_6e6_i2eonilu_-p71 "" 2
+(toMultiplicityPosition 630 950)
+(uid "0_6e6_i2eonilu_-p71")
+(points 540 950 640 950)
+(fromMultiplicityPosition 545 955))
+($3 17 < 0_6e6_i2eonilu_-p70 "Resonance" 2
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_6e6_i2eonilu_-p70")
+(bbx 1070 690 160 40))
+($4 18 < 0_6e6_i2eonilu_-p6z "" 2
+(toMultiplicityPosition 1115 740)
+(uid "0_6e6_i2eonilu_-p6z")
+(points 980 700 980 750 1105 750 1105 730)
+(fromRolePosition 990 700)
+(fromMultiplicityPosition 965 705))
+($4 19 < 0_6e6_i2eonilu_-p6y "" 2
+(toMultiplicityPosition 325 885)
+(uid "0_6e6_i2eonilu_-p6y")
+(points 410 940 410 905 340 905 340 880)
+(fromMultiplicityPosition 820 795))
+($4 20 < 0_6e6_i2eonilu_-p6x "" 2
+(toMultiplicityPosition 675 865)
+(uid "0_6e6_i2eonilu_-p6x")
+(points 685 930 685 860)
+(fromMultiplicityPosition 690 905))
+($3 21 < 0_6e6_i2eonilu_-p6w "GuiTask" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p6w")
+(bbx 930 30 140 100))
+($4 22 < 0_6e6_i2eonilu_-p6v "" 2
+(toMultiplicityPosition 695 40)
+(uid "0_6e6_i2eonilu_-p6v")
+(points 930 35 690 35)
+(fromMultiplicityPosition 925 50))
+($3 23 < 0_6e6_i2eonilu_-p6u "NmrProject" 2
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_6e6_i2eonilu_-p6u")
+(bbx 730 70 160 40))
+($4 24 < 0_6e6_i2eonilu_-p6t "" 2
+(uid "0_6e6_i2eonilu_-p6t")
+(points 930 85 890 85)
+(fromRolePosition 695 120)
+(fromMultiplicityPosition 920 95))
+($3 25 < 0_6e6_i2eonilu_-p6s "Window" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p6s")
+(bbx 240 10 160 100))
+($4 26 < 0_6e6_i2eonilu_-p6r "" 2
+(toMultiplicityPosition 490 50)
+(uid "0_6e6_i2eonilu_-p6r")
+(points 400 45 500 45))
+($3 27 < 0_6e6_i2eonilu_-p6q "AxisPositionGroup" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p6q")
+(bbx 940 310 110 60))
+($4 28 < 0_6e6_i2eonilu_-p6p "" 2
+(toMultiplicityPosition 1020 200)
+(uid "0_6e6_i2eonilu_-p6p")
+(points 1010 310 1010 200)
+(fromMultiplicityPosition 1015 290))
+($4 29 < 0_6e6_i2eonilu_-p6o "" 2
+(uid "0_6e6_i2eonilu_-p6o")
+(points 905 460 905 345 940 345)
+(fromRolePosition 910 435)
+(fromMultiplicityPosition 885 435))
+($3 30 < 0_6e6_i2eonilu_-p6n "AxisWidthGroup" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p6n")
+(bbx 790 200 100 60))
+($4 31 < 0_6e6_i2eonilu_-p6m "" 2
+(uid "0_6e6_i2eonilu_-p6m")
+(points 845 460 845 260)
+(fromRolePosition 790 435)
+(fromMultiplicityPosition 825 435))
+($4 32 < 0_6e6_i2eonilu_-p6l "" 2
+(toMultiplicityPosition 895 245)
+(uid "0_6e6_i2eonilu_-p6l")
+(points 930 200 930 235 890 235)
+(fromMultiplicityPosition 945 210))
+($3 33 < 0_6e6_i2eonilu_-p6k "AxisArea" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p6k")
+(bbx 370 270 100 200))
+($3 34 < 0_6e6_i2eonilu_-p6j "SpectrumDisplay" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p6j")
+(bbx 540 300 200 250))
+($3 35 < 0_6e6_i2eonilu_-p6i "Strip" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p6i")
+(bbx 390 570 120 140))
+($4 36 < 0_6e6_i2eonilu_-p6h "" 2
+(toMultiplicityPosition 460 545)
+(uid "0_6e6_i2eonilu_-p6h")
+(points 540 525 470 525 470 570)
+(fromRolePosition 675 750)
+(fromMultiplicityPosition 525 540))
+($4 37 < 0_6e6_i2eonilu_-p6g "" 2
+(toMultiplicityPosition 520 650)
+(toRolePosition 510 615)
+(uid "0_6e6_i2eonilu_-p6g")
+(points 615 550 615 640 510 640)
+(toOrderedPosition 540 645))
+($5 38 < 0_6e6_i2eonilu_-p6f "" 2
+(uid "0_6e6_i2eonilu_-p6f")
+(points 585 300 585 160))
+($3 39 < 0_6e6_i2eonilu_-p6c "StripDirection" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p6c")
+(bbx 940 850 80 60))
+($4 40 < 0_6e6_i2eonilu_-p6b "" 2
+(toMultiplicityPosition 330 495)
+(uid "0_6e6_i2eonilu_-p6b")
+(points 540 485 320 485)
+(fromMultiplicityPosition 530 500))
+($4 41 < 0_6e6_i2eonilu_-p6a "" 2
+(uid "0_6e6_i2eonilu_-p6a")
+(points 725 300 725 170)
+(fromMultiplicityPosition 730 275))
+($4 42 < 0_6e6_i2eonilu_-p69 "" 2
+(toMultiplicityPosition 795 520)
+(toRolePosition 770 490)
+(uid "0_6e6_i2eonilu_-p69")
+(points 740 515 810 515)
+(fromMultiplicityPosition 750 525))
+($4 43 < 0_6e6_i2eonilu_-p68 "" 2
+(toMultiplicityPosition 800 625)
+(toRolePosition 735 655)
+(uid "0_6e6_i2eonilu_-p68")
+(points 675 550 675 650 810 650)
+(toOrderedPosition 750 620))
+($4 44 < 0_6e6_i2eonilu_-p67 "" 2
+(toMultiplicityPosition 805 690)
+(fromOrderedPosition 520 690)
+(toRolePosition 800 705)
+(uid "0_6e6_i2eonilu_-p67")
+(points 510 700 810 700)
+(toOrderedPosition 750 700)
+(fromMultiplicityPosition 510 705))
+($5 45 < 0_6e6_i2eonilu_-p66 "" 2
+(uid "0_6e6_i2eonilu_-p66")
+(points 425 570 425 470))
+($5 46 < 0_6e6_i2eonilu_-p65 "" 2
+(uid "0_6e6_i2eonilu_-p65")
+(points 540 445 470 445))
+($3 47 < 0_6e6_i2eonilu_-p64 "Mark" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p64")
+(bbx 1090 330 120 90))
+($3 48 < 0_6e6_i2eonilu_-p63 "Ruler" 2
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-p63")
+(bbx 1100 510 110 110))
+($4 49 < 0_6e6_i2eonilu_-p62 "" 2
+(toMultiplicityPosition 1145 490)
+(uid "0_6e6_i2eonilu_-p62")
+(points 1155 420 1155 510)
+(fromMultiplicityPosition 1165 425))
+($4 50 < 0_6e6_i2eonilu_-p61 "" 2
+(toMultiplicityPosition 1155 305)
+(uid "0_6e6_i2eonilu_-p61")
+(points 1150 200 1150 330)
+(fromMultiplicityPosition 1165 210))
+($3 51 < 0_6e6_i2eonilu_-p60 "AbstractDataDim" 2
+(showAttributeCompartment false)
+(autoSizeToFit true)
+(showOperationCompartment false)
+(uid "0_6e6_i2eonilu_-p60")
+(bbx 90 1050 200 30))
+($4 52 < 0_6e6_i2eonilu_-p5z "" 2
+(toMultiplicityPosition 235 975)
+(uid "0_6e6_i2eonilu_-p5z")
+(points 250 1050 250 970)
+(fromRolePosition 255 1030)
+(fromMultiplicityPosition 240 1030))
+($4 53 < 0_6e6_i2eonilu_-p5y "" 2
+(toMultiplicityPosition 85 1025)
+(toRolePosition 85 1005)
+(uid "0_6e6_i2eonilu_-p5y")
+(points 100 520 100 1050)
+(toOrderedPosition 110 1025))
+($4 54 < 0_jd_i37kgip4_-p93 "" 2
+(toMultiplicityPosition 310 525)
+(uid "0_jd_i37kgip4_-p93")
+(points 390 585 320 585 320 520)
+(fromMultiplicityPosition 385 590))
+($3 55 < z8kq45_85r_iascddog_-p82 "StripSpectrumView" 2
+(uid "z8kq45_85r_iascddog_-p82")
+(bbx 260 670 110 50))
+($4 56 < z8kq45_85r_iascddog_-p81 "" 2
+(toMultiplicityPosition 320 640)
+(uid "z8kq45_85r_iascddog_-p81")
+(points 390 645 330 645 330 670)
+(fromMultiplicityPosition 375 650))
+($4 57 < z8kq45_85r_iascddog_-p80 "" 2
+(toMultiplicityPosition 205 525)
+(uid "z8kq45_85r_iascddog_-p80")
+(points 260 695 215 695 215 520)
+(fromMultiplicityPosition 250 705))
+($3 58 < 0_-ea7_ichmhocx_-p8u "StripPeakListView" 2
+(uid "0_-ea7_ichmhocx_-p8u")
+(bbx 410 780 110 50))
+($4 59 < 0_-ea7_ichmhocx_-p91 "" 2
+(toMultiplicityPosition 400 770)
+(uid "0_-ea7_ichmhocx_-p91")
+(points 355 720 355 795 410 795)
+(fromMultiplicityPosition 365 730))
+($4 60 < 0_-ea7_ichmhocx_-p8v "" 2
+(toMultiplicityPosition 345 825)
+(uid "0_-ea7_ichmhocx_-p8v")
+(points 410 820 340 820)
+(fromMultiplicityPosition 400 830))
+($3 61 < ajvq9s_joo_ipq2z8si_-p8n "GenericModule" 2
+(uid "ajvq9s_joo_ipq2z8si_-p8n")
+(bbx 20 70 190 100))
+($5 62 < ajvq9s_joo_ipq2z8si_-p8m "" 2
+(uid "ajvq9s_joo_ipq2z8si_-p8m")
+(points 210 140 500 140))
+($3 63 < ajvq9s_joo_ipq2z8si_-p88 "Parameter" 2
+(uid "ajvq9s_joo_ipq2z8si_-p88")
+(bbx 360 170 100 70))
+($4 64 < ajvq9s_joo_ipq2z8si_-p8e "" 2
+(toMultiplicityPosition 465 160)
+(toRolePosition 375 150)
+(uid "ajvq9s_joo_ipq2z8si_-p8e")
+(points 500 95 460 95 460 170)
+(fromMultiplicityPosition 480 110))
+($6 65 < 0_6e6_i2eonilu_-p5u "Axis" 1
+(name "Axis"
+)
+(uid "0_6e6_i2eonilu_-p5u")
+(isAbstract true))
+($7 66 < 0_6e6_i2eonilu_-p5t "code" 65
+(changeability "frozen")
+(name "code"
+)
+(uid "0_6e6_i2eonilu_-p5t")
+(multiplicity "1"))
+($8 67 < 0_6e6_i2eonilu_-p5s "documentation" 66
+(name "documentation"
+)
+(value "Axis code defining axis"
+)
+(uid "0_6e6_i2eonilu_-p5s"))
+($8 68 < 0_6e6_i2eonilu_-p5r "guid" 66
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00005"
+)
+(uid "0_6e6_i2eonilu_-p5r"))
+($8 69 < 0_6e6_i2eonilu_-p5q "isAbstract" 66
+(name "isAbstract"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-p5q"))
+($7 70 < 0_6e6_i2eonilu_-p5p "stripSerial" 65
+(initialValue "0"
+)
+(changeability "frozen")
+(name "stripSerial"
+)
+(uid "0_6e6_i2eonilu_-p5p")
+(multiplicity "1"))
+($8 71 < 0_6e6_i2eonilu_-p5o "documentation" 70
+(name "documentation"
+)
+(value "Serial of strip that Axis belongs to (Value 0 siginfies all strips)."
+)
+(uid "0_6e6_i2eonilu_-p5o"))
+($8 72 < 0_6e6_i2eonilu_-p5n "guid" 70
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00006"
+)
+(uid "0_6e6_i2eonilu_-p5n"))
+($7 73 < 0_6e6_i2eonilu_-p5m "position" 65
+(initialValue "1.0"
+)
+(name "position"
+)
+(uid "0_6e6_i2eonilu_-p5m")
+(multiplicity "1"))
+($8 74 < 0_6e6_i2eonilu_-p5l "documentation" 73
+(name "documentation"
+)
+(value "Centre position on axis in units of unit. NB for a sampled axis, the position is the float value of an integer index."
+)
+(uid "0_6e6_i2eonilu_-p5l"))
+($8 75 < 0_6e6_i2eonilu_-p5k "guid" 73
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00008"
+)
+(uid "0_6e6_i2eonilu_-p5k"))
+($7 76 < 0_6e6_i2eonilu_-p5j "width" 65
+(initialValue "10.0"
+)
+(name "width"
+)
+(uid "0_6e6_i2eonilu_-p5j")
+(multiplicity "1"))
+($8 77 < 0_6e6_i2eonilu_-p5i "documentation" 76
+(name "documentation"
+)
+(value "Display width for the axis in units of unit.NB for a sampled axis, the position is the float value of an integer width."
+)
+(uid "0_6e6_i2eonilu_-p5i"))
+($8 78 < 0_6e6_i2eonilu_-p5h "guid" 76
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00009"
+)
+(uid "0_6e6_i2eonilu_-p5h"))
+($7 79 < 0_6e6_i2eonilu_-p5g "unit" 65
+(name "unit"
+)
+(uid "0_6e6_i2eonilu_-p5g")
+(multiplicity "1"))
+($8 80 < 0_6e6_i2eonilu_-p5f "documentation" 79
+(name "documentation"
+)
+(value "unit used for display"
+)
+(uid "0_6e6_i2eonilu_-p5f"))
+($8 81 < 0_6e6_i2eonilu_-p5e "guid" 79
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00010"
+)
+(uid "0_6e6_i2eonilu_-p5e"))
+($8 82 < 0_6e6_i2eonilu_-p5d "isAbstract" 79
+(name "isAbstract"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-p5d"))
+($7 83 < 0_6e6_i2eonilu_-p5c "regions" 65
+(name "regions"
+)
+(uid "0_6e6_i2eonilu_-p5c")
+(multiplicity "*"))
+($8 84 < 0_6e6_i2eonilu_-p5b "documentation" 83
+(name "documentation"
+)
+(value "List of selected region edges in units of unit. The first point is region start, the next region stop, etc. NBNB TBD check if this is OK. "
+)
+(uid "0_6e6_i2eonilu_-p5b"))
+($8 85 < 0_6e6_i2eonilu_-p5a "guid" 83
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00011"
+)
+(uid "0_6e6_i2eonilu_-p5a"))
+($8 86 < 0_6e6_i2eonilu_-p59 "baseName" 83
+(name "baseName"
+)
+(value "region"
+)
+(uid "0_6e6_i2eonilu_-p59"))
+($9 87 < 0_6e6_i2eonilu_-p58 "setPosition" 65
+(name "setPosition"
+)
+(uid "0_6e6_i2eonilu_-p58"))
+($8 88 < 0_6e6_i2eonilu_-p57 "documentation" 87
+(name "documentation"
+)
+(value "setter for derived attribute position"
+)
+(uid "0_6e6_i2eonilu_-p57"))
+($8 89 < 0_6e6_i2eonilu_-p56 "opType" 87
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-p56"))
+($8 90 < 0_6e6_i2eonilu_-p55 "code:python" 87
+(name "code:python"
+)
+(value "group = self.axisPositionGroup"
+"if group is None:"
+"  self.__dict__['position'] = value"
+"else:"
+"  for axis in group.axes:"
+"    axis.__dict__['position'] = value"
+)
+(uid "0_6e6_i2eonilu_-p55"))
+($8 91 < 0_6e6_i2eonilu_-p54 "guid" 87
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00001"
+)
+(uid "0_6e6_i2eonilu_-p54"))
+($9 92 < 0_6e6_i2eonilu_-p53 "setWidth" 65
+(name "setWidth"
+)
+(uid "0_6e6_i2eonilu_-p53"))
+($8 93 < 0_6e6_i2eonilu_-p52 "documentation" 92
+(name "documentation"
+)
+(value "setter for derived attribute width"
+)
+(uid "0_6e6_i2eonilu_-p52"))
+($8 94 < 0_6e6_i2eonilu_-p51 "opType" 92
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-p51"))
+($8 95 < 0_6e6_i2eonilu_-p50 "code:python" 92
+(name "code:python"
+)
+(value "group = self.axisWidthGroup"
+"if group is None:"
+"  self.__dict__['width'] = value"
+"else:"
+"  for axis in group.axes:"
+"    axis.__dict__['width'] = value"
+)
+(uid "0_6e6_i2eonilu_-p50"))
+($8 96 < 0_6e6_i2eonilu_-p4z "guid" 92
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00002"
+)
+(uid "0_6e6_i2eonilu_-p4z"))
+($9 97 < 0_6e6_i2eonilu_-p4y "disconnect" 65
+(name "disconnect"
+)
+(uid "0_6e6_i2eonilu_-p4y"))
+($8 98 < 0_6e6_i2eonilu_-p4x "documentation" 97
+(name "documentation"
+)
+(value "Disconnect axis from all grouped axes."
+)
+(uid "0_6e6_i2eonilu_-p4x"))
+($8 99 < 0_6e6_i2eonilu_-p4w "opType" 97
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-p4w"))
+($8 100 < 0_6e6_i2eonilu_-p4v "code:python" 97
+(name "code:python"
+)
+(value "self.axisPositionGroup = None"
+"self.axisWidthGroup = None"
+)
+(uid "0_6e6_i2eonilu_-p4v"))
+($8 101 < 0_6e6_i2eonilu_-p4u "guid" 97
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00003"
+)
+(uid "0_6e6_i2eonilu_-p4u"))
+($9 102 < 0_6e6_i2eonilu_-p4t "connectPositionTo#Axis1" 65
+(name "connectPositionTo"
+)
+(uid "0_6e6_i2eonilu_-p4t"))
+($10 103 < 0_6e6_i2eonilu_-p4s "value" 102
+(name "value"
+)
+(uid "0_6e6_i2eonilu_-p4s"))
+($8 104 < 0_6e6_i2eonilu_-p4r "guid" 103
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00005"
+)
+(uid "0_6e6_i2eonilu_-p4r"))
+($8 105 < 0_6e6_i2eonilu_-p4q "documentation" 102
+(name "documentation"
+)
+(value "Set axis to share position with target"
+)
+(uid "0_6e6_i2eonilu_-p4q"))
+($8 106 < 0_6e6_i2eonilu_-p4p "opType" 102
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-p4p"))
+($8 107 < 0_6e6_i2eonilu_-p4o "code:python" 102
+(name "code:python"
+)
+(value "if value is None:"
+"  self.axisPositionGroup = None"
+"else:"
+"  self.position = value.position"
+"  group = value.axisPositionGroup"
+"  if group:"
+"    group.addAxis(self)"
+"  else:"
+"    self.topObject.newAxisPositionGroup(axes=(self, value))"
+)
+(uid "0_6e6_i2eonilu_-p4o"))
+($8 108 < 0_6e6_i2eonilu_-p4n "guid" 102
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00004"
+)
+(uid "0_6e6_i2eonilu_-p4n"))
+($9 109 < 0_6e6_i2eonilu_-p4m "connectWidthTo#Axis1" 65
+(name "connectWidthTo"
+)
+(uid "0_6e6_i2eonilu_-p4m"))
+($10 110 < 0_6e6_i2eonilu_-p4l "value" 109
+(name "value"
+)
+(uid "0_6e6_i2eonilu_-p4l"))
+($8 111 < 0_6e6_i2eonilu_-p4k "guid" 110
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00007"
+)
+(uid "0_6e6_i2eonilu_-p4k"))
+($8 112 < 0_6e6_i2eonilu_-p4j "opType" 109
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-p4j"))
+($8 113 < 0_6e6_i2eonilu_-p4i "code:python" 109
+(name "code:python"
+)
+(value "if value is None:"
+"  self.axisWidthGroup = None"
+"else:"
+"  self.width = value.width"
+"  group = value.axisWidthGroup"
+"  if group:"
+"    group.addAxis(self)"
+"  else:"
+"    self.topObject.newAxisWidthGroup(axes=(self, value))"
+)
+(uid "0_6e6_i2eonilu_-p4i"))
+($8 114 < 0_6e6_i2eonilu_-p4h "documentation" 109
+(name "documentation"
+)
+(value "Set axis to share position with target"
+)
+(uid "0_6e6_i2eonilu_-p4h"))
+($8 115 < 0_6e6_i2eonilu_-p4g "guid" 109
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00006"
+)
+(uid "0_6e6_i2eonilu_-p4g"))
+($9 116 < 0_6e6_i2eonilu_-p4f "connectTo#Axis1" 65
+(name "connectTo"
+)
+(uid "0_6e6_i2eonilu_-p4f"))
+($10 117 < 0_6e6_i2eonilu_-p4e "value" 116
+(name "value"
+)
+(uid "0_6e6_i2eonilu_-p4e"))
+($8 118 < 0_6e6_i2eonilu_-p4d "guid" 117
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00009"
+)
+(uid "0_6e6_i2eonilu_-p4d"))
+($8 119 < 0_6e6_i2eonilu_-p4c "documentation" 116
+(name "documentation"
+)
+(value "Set axis to share position and width with target"
+)
+(uid "0_6e6_i2eonilu_-p4c"))
+($8 120 < 0_6e6_i2eonilu_-p4b "opType" 116
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-p4b"))
+($8 121 < 0_6e6_i2eonilu_-p4a "code:python" 116
+(name "code:python"
+)
+(value "self.connectPositionTo(value)"
+"self.connectWidthTo(value)"
+)
+(uid "0_6e6_i2eonilu_-p4a"))
+($8 122 < 0_6e6_i2eonilu_-p49 "guid" 116
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00008"
+)
+(uid "0_6e6_i2eonilu_-p49"))
+($7 123 < 0_6e6_i2eonilu_-p48 "resonanceSerials" 65
+(name "resonanceSerials"
+)
+(uid "0_6e6_i2eonilu_-p48")
+(multiplicity "*"))
+($8 124 < 0_6e6_i2eonilu_-p47 "documentation" 123
+(name "documentation"
+)
+(value "Serial numbers of attached resonances - used to store resonances while task is disconnected."
+)
+(uid "0_6e6_i2eonilu_-p47"))
+($8 125 < 0_6e6_i2eonilu_-p46 "guid" 123
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:39:28_00002"
+)
+(uid "0_6e6_i2eonilu_-p46"))
+($8 126 < 0_6e6_i2eonilu_-p45 "baseName" 123
+(name "baseName"
+)
+(value "resonanceSerial"
+)
+(uid "0_6e6_i2eonilu_-p45"))
+($9 127 < 0_6e6_i3a1koxz_-p97 "getStrips" 65
+(name "getStrips"
+)
+(uid "0_6e6_i3a1koxz_-p97")
+(isQuery true))
+($8 128 < 0_6e6_i3a1koxz_-p96 "documentation" 127
+(name "documentation"
+)
+(value "gtter for derived link strips"
+)
+(uid "0_6e6_i3a1koxz_-p96"))
+($8 129 < 0_6e6_i3a1koxz_-p95 "opType" 127
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i3a1koxz_-p95"))
+($8 130 < 0_6e6_i3a1koxz_-p94 "code:python" 127
+(name "code:python"
+)
+(value "serial = self.stripSerial"
+"if serial:"
+"  result = (self.spectrumDisplay.findFirstStrip(serial=self.stripSerial),)"
+"else:"
+"  result = self.spectrumDisplay.orderedStrips"
+)
+(uid "0_6e6_i3a1koxz_-p94"))
+($8 131 < 0_6e6_i3a4wtx1_-p98 "guid" 127
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-12-04-13:20:54_00001"
+)
+(uid "0_6e6_i3a4wtx1_-p98"))
+($11 132 < 0_6e6_i2eonilu_-p44 "#<anon> (Axis, Resonance)##displayAxes," 65
+(name "")
+(uid "0_6e6_i2eonilu_-p44"))
+($12 133 < 0_6e6_i2eonilu_-p43 "displayAxes#0" 132
+(name "displayAxes"
+)
+(uid "0_6e6_i2eonilu_-p43")
+(multiplicity "*"))
+($8 134 < 0_6e6_i2eonilu_-p42 "documentation" 133
+(name "documentation"
+)
+(value "Gui display axes that have resonance attached"
+)
+(uid "0_6e6_i2eonilu_-p42"))
+($8 135 < 0_6e6_i2eonilu_-p41 "baseName" 133
+(name "baseName"
+)
+(value "displayAxis"
+)
+(uid "0_6e6_i2eonilu_-p41"))
+($8 136 < 0_6e6_i2eonilu_-p40 "guid" 133
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:39_00001"
+)
+(uid "0_6e6_i2eonilu_-p40"))
+($12 137 < 0_6e6_i2eonilu_-p3z "#1" 132
+(uid "0_6e6_i2eonilu_-p3z")
+(multiplicity "*"))
+($8 138 < 0_6e6_i2eonilu_-p3y "documentation" 137
+(name "documentation"
+)
+(value "Resonances attached to Axis"
+)
+(uid "0_6e6_i2eonilu_-p3y"))
+($8 139 < 0_6e6_i2eonilu_-p3x "guid" 137
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:39_00002"
+)
+(uid "0_6e6_i2eonilu_-p3x"))
+($13 140 < 0_6e6_i2eonilu_-p3w "#<anon> (Axis, DataObject)" 65
+(uid "0_6e6_i2eonilu_-p3w"))
+($11 141 < 0_6e6_i2eonilu_-p3v "#<anon> (Axis, AxisPositionGroup)##axes," 65
+(name "")
+(uid "0_6e6_i2eonilu_-p3v"))
+($12 142 < 0_6e6_i2eonilu_-p3u "axes#0" 141
+(name "axes"
+)
+(uid "0_6e6_i2eonilu_-p3u")
+(multiplicity "2..*"))
+($8 143 < 0_6e6_i2eonilu_-p3t "documentation" 142
+(name "documentation"
+)
+(value "Axes connected through PositionGroup"
+)
+(uid "0_6e6_i2eonilu_-p3t"))
+($8 144 < 0_6e6_i2eonilu_-p3s "baseName" 142
+(name "baseName"
+)
+(value "axis"
+)
+(uid "0_6e6_i2eonilu_-p3s"))
+($8 145 < 0_6e6_i2eonilu_-p3r "guid" 142
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00001"
+)
+(uid "0_6e6_i2eonilu_-p3r"))
+($12 146 < 0_6e6_i2eonilu_-p3q "#1" 141
+(uid "0_6e6_i2eonilu_-p3q"))
+($8 147 < 0_6e6_i2eonilu_-p3p "documentation" 146
+(name "documentation"
+)
+(value "Axis grouping for positions"
+)
+(uid "0_6e6_i2eonilu_-p3p"))
+($8 148 < 0_6e6_i2eonilu_-p3o "guid" 146
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00002"
+)
+(uid "0_6e6_i2eonilu_-p3o"))
+($11 149 < 0_6e6_i2eonilu_-p3n "#<anon> (Axis, AxisWidthGroup)##axes," 65
+(name "")
+(uid "0_6e6_i2eonilu_-p3n"))
+($12 150 < 0_6e6_i2eonilu_-p3m "axes#0" 149
+(name "axes"
+)
+(uid "0_6e6_i2eonilu_-p3m")
+(multiplicity "2..*"))
+($8 151 < 0_6e6_i2eonilu_-p3l "documentation" 150
+(name "documentation"
+)
+(value "Axes connected through WidthGroup"
+)
+(uid "0_6e6_i2eonilu_-p3l"))
+($8 152 < 0_6e6_i2eonilu_-p3k "baseName" 150
+(name "baseName"
+)
+(value "axis"
+)
+(uid "0_6e6_i2eonilu_-p3k"))
+($8 153 < 0_6e6_i2eonilu_-p3j "guid" 150
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00003"
+)
+(uid "0_6e6_i2eonilu_-p3j"))
+($12 154 < 0_6e6_i2eonilu_-p3i "#1" 149
+(uid "0_6e6_i2eonilu_-p3i"))
+($8 155 < 0_6e6_i2eonilu_-p3h "documentation" 154
+(name "documentation"
+)
+(value "Axis grouping for widths"
+)
+(uid "0_6e6_i2eonilu_-p3h"))
+($8 156 < 0_6e6_i2eonilu_-p3g "guid" 154
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:40_00004"
+)
+(uid "0_6e6_i2eonilu_-p3g"))
+($8 157 < 0_6e6_i2eonilu_-p3f "keyNames" 65
+(name "keyNames"
+)
+(value "code, stripSerial"
+)
+(uid "0_6e6_i2eonilu_-p3f"))
+($8 158 < 0_6e6_i2eonilu_-p3e "guid" 65
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:26_00005"
+)
+(uid "0_6e6_i2eonilu_-p3e"))
+($8 159 < 0_6e6_i2eonilu_-p3d "documentation" 65
+(name "documentation"
+)
+(value "Axis. Key is axisCode and (optional) stripSerial. stripSerial==0 means 'for all strips'."
+"NB The four axis types (frequency, value (e.g. FID), intensity and sampled use the same position and width fields. For sampled axes these are float represntations of Int values."
+)
+(uid "0_6e6_i2eonilu_-p3d"))
+($6 160 < 0_-m68_i1awny29_-p7i "Module" 1
+(name "Module"
+)
+(uid "0_-m68_i1awny29_-p7i")
+(isAbstract true))
+($7 161 < 0_6e6_i2eonilu_-p3b "name" 160
+(changeability "frozen")
+(name "name"
+)
+(uid "0_6e6_i2eonilu_-p3b")
+(multiplicity "1"))
+($8 162 < 0_6e6_i2eonilu_-p3a "guid" 161
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00023"
+)
+(uid "0_6e6_i2eonilu_-p3a"))
+($7 163 < 0_6e6_i2eonilu_-p31 "windowId" 160
+(name "windowId"
+)
+(uid "0_6e6_i2eonilu_-p31"))
+($8 164 < 0_6e6_i2eonilu_-p30 "documentation" 163
+(name "documentation"
+)
+(value "Serial of connected window. Serves as group identifier when task is disconnected - modules with same windowId end up in same window, but not necessarily with the same serial."
+)
+(uid "0_6e6_i2eonilu_-p30"))
+($8 165 < 0_6e6_i2eonilu_-p2z "guid" 163
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00026"
+)
+(uid "0_6e6_i2eonilu_-p2z"))
+($7 166 < 0_6e6_i2eonilu_-p2y "details" 160
+(name "details"
+)
+(uid "0_6e6_i2eonilu_-p2y"))
+($8 167 < 0_6e6_i2eonilu_-p2x "guid" 166
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00027"
+)
+(uid "0_6e6_i2eonilu_-p2x"))
+($9 168 < 0_6e6_i2eonilu_-p2w "disconnect" 160
+(name "disconnect"
+)
+(uid "0_6e6_i2eonilu_-p2w")
+(isAbstract true))
+($8 169 < 0_6e6_i2eonilu_-p2v "guid" 168
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:48:28_00005"
+)
+(uid "0_6e6_i2eonilu_-p2v"))
+($8 170 < 0_6e6_i2eonilu_-p2u "opType" 168
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-p2u"))
+($9 171 < 0_6e6_i2eonilu_-p2t "reconnect#Window" 160
+(name "reconnect"
+)
+(uid "0_6e6_i2eonilu_-p2t")
+(isAbstract true))
+($10 172 < 0_6e6_i2eonilu_-p2s "window" 171
+(name "window"
+)
+(uid "0_6e6_i2eonilu_-p2s"))
+($8 173 < 0_6e6_i2eonilu_-p2r "guid" 172
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:49:17_00002"
+)
+(uid "0_6e6_i2eonilu_-p2r"))
+($8 174 < 0_6e6_i2eonilu_-p2q "documentation" 171
+(name "documentation"
+)
+(value "reconnect module, disambiguating links. window parameter is mandatory"
+)
+(uid "0_6e6_i2eonilu_-p2q"))
+($8 175 < 0_6e6_i2eonilu_-p2p "opType" 171
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-p2p"))
+($8 176 < 0_6e6_i2eonilu_-p2o "guid" 171
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:49:17_00001"
+)
+(uid "0_6e6_i2eonilu_-p2o"))
+($9 177 < 0_6e6_i2eonilu_-p2n "copyToTask#GuiTask#NmrProject" 160
+(name "copyToTask"
+)
+(uid "0_6e6_i2eonilu_-p2n")
+(isAbstract true))
+($10 178 < 0_6e6_i2eonilu_-p2m "newTask" 177
+(name "newTask"
+)
+(uid "0_6e6_i2eonilu_-p2m"))
+($8 179 < 0_6e6_i2eonilu_-p2l "guid" 178
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:49:17_00004"
+)
+(uid "0_6e6_i2eonilu_-p2l"))
+($10 180 < 0_6e6_i2eonilu_-p2k "nmrProject" 177
+(name "nmrProject"
+)
+(uid "0_6e6_i2eonilu_-p2k"))
+($8 181 < 0_6e6_i2eonilu_-p2j "guid" 180
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-12-13:06:08_00001"
+)
+(uid "0_6e6_i2eonilu_-p2j"))
+($8 182 < 0_6e6_i2eonilu_-p2i "documentation" 177
+(name "documentation"
+)
+(value "Export copy to new task. guiTask and window parameters are mandatory."
+)
+(uid "0_6e6_i2eonilu_-p2i"))
+($8 183 < 0_6e6_i2eonilu_-p2h "opType" 177
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-p2h"))
+($8 184 < 0_6e6_i2eonilu_-p2g "guid" 177
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:49:17_00003"
+)
+(uid "0_6e6_i2eonilu_-p2g"))
+($13 185 < 0_6e6_i2eonilu_-p2f "#<anon> (Module, DataObject)" 160
+(uid "0_6e6_i2eonilu_-p2f"))
+($11 186 < ajvq9s_joo_ipq2z8si_-p8f "#<anon> (Module, Parameter)##," 160
+(name "")
+(uid "ajvq9s_joo_ipq2z8si_-p8f"))
+($12 187 < ajvq9s_joo_ipq2z8si_-p8d "#0" 186
+(changeability "frozen")
+(aggregation "composite")
+(uid "ajvq9s_joo_ipq2z8si_-p8d")
+(multiplicity "1"))
+($8 188 < ajvq9s_joo_ipq2z8si_-p86 "guid" 187
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00008"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p86"))
+($12 189 < ajvq9s_joo_ipq2z8si_-p8c "#1" 186
+(uid "ajvq9s_joo_ipq2z8si_-p8c")
+(multiplicity "*"))
+($8 190 < ajvq9s_joo_ipq2z8si_-p85 "guid" 189
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00009"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p85"))
+($8 191 < 0_6e6_i2eonilu_-p2e "keyNames" 160
+(name "keyNames"
+)
+(value "name"
+)
+(uid "0_6e6_i2eonilu_-p2e"))
+($8 192 < 0_6e6_i2eonilu_-p2d "documentation" 160
+(name "documentation"
+)
+(value "Module, displaying data or actions"
+)
+(uid "0_6e6_i2eonilu_-p2d"))
+($8 193 < 0_6e6_i2eonilu_-p2c "guid" 160
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:26_00006"
+)
+(uid "0_6e6_i2eonilu_-p2c"))
+($6 194 < 0_-m68_i1awny29_-p6u "PeakListView" 1
+(name "PeakListView"
+)
+(uid "0_-m68_i1awny29_-p6u"))
+($7 195 < 0_6e6_i2eonilu_-p2a "peakListSerial" 194
+(changeability "frozen")
+(name "peakListSerial"
+)
+(uid "0_6e6_i2eonilu_-p2a")
+(multiplicity "1"))
+($8 196 < 0_6e6_i2eonilu_-p29 "documentation" 195
+(name "documentation"
+)
+(value "Serial of attached peakList - key attribute"
+)
+(uid "0_6e6_i2eonilu_-p29"))
+($8 197 < 0_6e6_i2eonilu_-p28 "guid" 195
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00030"
+)
+(uid "0_6e6_i2eonilu_-p28"))
+($7 198 < 0_6e6_i2eonilu_-p27 "symbolStyle" 194
+(initialValue "cross"
+)
+(name "symbolStyle"
+)
+(uid "0_6e6_i2eonilu_-p27")
+(multiplicity "1"))
+($8 199 < 0_6e6_i2eonilu_-p26 "documentation" 198
+(name "documentation"
+)
+(value "Peak marker symbol style identifier - only set if you want to override the PeakList settings"
+)
+(uid "0_6e6_i2eonilu_-p26"))
+($8 200 < 0_6e6_i2eonilu_-p25 "guid" 198
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00031"
+)
+(uid "0_6e6_i2eonilu_-p25"))
+($7 201 < 0_6e6_i2eonilu_-p24 "symbolColour" 194
+(initialValue "#"
+)
+(name "symbolColour"
+)
+(uid "0_6e6_i2eonilu_-p24")
+(multiplicity "1"))
+($8 202 < 0_6e6_i2eonilu_-p23 "documentation" 201
+(name "documentation"
+)
+(value "Peak marker symbol colour string - only set if you want to override the PeakList settings"
+)
+(uid "0_6e6_i2eonilu_-p23"))
+($8 203 < 0_6e6_i2eonilu_-p22 "guid" 201
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00032"
+)
+(uid "0_6e6_i2eonilu_-p22"))
+($7 204 < 0_6e6_i2eonilu_-p21 "textColour" 194
+(initialValue "#"
+)
+(name "textColour"
+)
+(uid "0_6e6_i2eonilu_-p21")
+(multiplicity "1"))
+($8 205 < 0_6e6_i2eonilu_-p20 "guid" 204
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00033"
+)
+(uid "0_6e6_i2eonilu_-p20"))
+($8 206 < 0_6e6_i2eonilu_-p1z "documentation" 204
+(name "documentation"
+)
+(value "text colour - only set if you want to override the PeakList settings"
+)
+(uid "0_6e6_i2eonilu_-p1z"))
+($7 207 < 0_6e6_i2eonilu_-p1y "isSymbolDisplayed" 194
+(initialValue "True"
+)
+(name "isSymbolDisplayed"
+)
+(uid "0_6e6_i2eonilu_-p1y")
+(multiplicity "1"))
+($8 208 < 0_6e6_i2eonilu_-p1x "guid" 207
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:47:47_00001"
+)
+(uid "0_6e6_i2eonilu_-p1x"))
+($8 209 < 0_6e6_i2eonilu_-p1w "documentation" 207
+(name "documentation"
+)
+(value "Is symbol displayed "
+)
+(uid "0_6e6_i2eonilu_-p1w"))
+($7 210 < 0_6e6_i2eonilu_-p1v "isTextDisplayed" 194
+(initialValue "True"
+)
+(name "isTextDisplayed"
+)
+(uid "0_6e6_i2eonilu_-p1v")
+(multiplicity "1"))
+($8 211 < 0_6e6_i2eonilu_-p1u "documentation" 210
+(name "documentation"
+)
+(value "Is text annotation displayed "
+)
+(uid "0_6e6_i2eonilu_-p1u"))
+($8 212 < 0_6e6_i2eonilu_-p1t "guid" 210
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:18_00001"
+)
+(uid "0_6e6_i2eonilu_-p1t"))
+($11 213 < 0_6e6_i2eonilu_-p1s "#<anon> (PeakListView, PeakView)##," 194
+(name "")
+(uid "0_6e6_i2eonilu_-p1s"))
+($12 214 < 0_6e6_i2eonilu_-p1r "#0" 213
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-p1r")
+(multiplicity "1"))
+($8 215 < 0_6e6_i2eonilu_-p1q "guid" 214
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00028"
+)
+(uid "0_6e6_i2eonilu_-p1q"))
+($12 216 < 0_6e6_i2eonilu_-p1p "#1" 213
+(uid "0_6e6_i2eonilu_-p1p")
+(multiplicity "*"))
+($8 217 < 0_6e6_i2eonilu_-p1o "guid" 216
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00029"
+)
+(uid "0_6e6_i2eonilu_-p1o"))
+($13 218 < 0_6e6_i2eonilu_-p1n "#<anon> (PeakListView, DataObject)" 194
+(uid "0_6e6_i2eonilu_-p1n"))
+($8 219 < 0_6e6_i2eonilu_-p1m "keyNames" 194
+(name "keyNames"
+)
+(value "peakListSerial"
+)
+(uid "0_6e6_i2eonilu_-p1m"))
+($8 220 < 0_6e6_i2eonilu_-p1l "guid" 194
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:26_00007"
+)
+(uid "0_6e6_i2eonilu_-p1l"))
+($8 221 < 0_6e6_i2eonilu_-p1k "postConstructorCode:python" 194
+(name "postConstructorCode:python"
+)
+(value "peakList = self.peakList"
+"if peakList:"
+"  self.peakListSerial = peakList.serial"
+"else:"
+"  dataSource = self.spectrumView.dataSource"
+"  if dataSource is not None:"
+"    dataDict['peakList'] = dataSource.findFirstPeakList(serial=self.peakListSerial)"
+""
+"_undo = root._undo"
+"if _undo is not None:"
+"  _undo.increaseBlocking()"
+"try:"
+"  for stripSpectrumView in self.spectrumView.stripSpectrumViews:"
+"    plv = stripSpectrumView.newStripPeakListView(peakListView=self)"
+"    objectsCreated.add(plv)"
+"finally:"
+"  if _undo is not None:"
+"    _undo.decreaseBlocking()"
+)
+(uid "0_6e6_i2eonilu_-p1k"))
+($6 222 < 0_-m68_i1awny29_-p5c "PeakView" 1
+(name "PeakView"
+)
+(uid "0_-m68_i1awny29_-p5c"))
+($7 223 < 0_6e6_i2eonilu_-p1i "peakSerial" 222
+(changeability "frozen")
+(name "peakSerial"
+)
+(uid "0_6e6_i2eonilu_-p1i")
+(multiplicity "1"))
+($8 224 < 0_6e6_i2eonilu_-p1h "documentation" 223
+(name "documentation"
+)
+(value "serial for connected peak - key attribute"
+)
+(uid "0_6e6_i2eonilu_-p1h"))
+($8 225 < 0_6e6_i2eonilu_-p1g "guid" 223
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:18_00004"
+)
+(uid "0_6e6_i2eonilu_-p1g"))
+($7 226 < 0_6e6_i2eonilu_-p1f "textOffset" 222
+(initialValue "(0.0, 0.0)"
+)
+(name "textOffset"
+)
+(uid "0_6e6_i2eonilu_-p1f")
+(multiplicity "2"))
+($8 227 < 0_6e6_i2eonilu_-p1e "documentation" 226
+(name "documentation"
+)
+(value "Text annotation offset. NBNB we need to decide which unit to use."
+)
+(uid "0_6e6_i2eonilu_-p1e"))
+($8 228 < 0_6e6_i2eonilu_-p1d "guid" 226
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:18_00005"
+)
+(uid "0_6e6_i2eonilu_-p1d"))
+($8 229 < 0_6e6_i2eonilu_-p1c "baseName" 226
+(name "baseName"
+)
+(value "textOffsetCoordinate"
+)
+(uid "0_6e6_i2eonilu_-p1c"))
+($13 230 < 0_6e6_i2eonilu_-p1b "#<anon> (PeakView, DataObject)" 222
+(uid "0_6e6_i2eonilu_-p1b"))
+($8 231 < 0_6e6_i2eonilu_-p1a "guid" 222
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:26_00008"
+)
+(uid "0_6e6_i2eonilu_-p1a"))
+($8 232 < 0_6e6_i2eonilu_-p19 "keyNames" 222
+(name "keyNames"
+)
+(value "peak"
+)
+(uid "0_6e6_i2eonilu_-p19"))
+($6 233 < 0_6e6_i2eonilu_-p17 "SpectrumView" 1
+(name "SpectrumView"
+)
+(uid "0_6e6_i2eonilu_-p17"))
+($7 234 < 0_6e6_i2eonilu_-p16 "spectrumName" 233
+(changeability "frozen")
+(name "spectrumName"
+)
+(uid "0_6e6_i2eonilu_-p16")
+(multiplicity "1"))
+($8 235 < 0_6e6_i2eonilu_-p15 "documentation" 234
+(name "documentation"
+)
+(value "Name of experiment being viewed. Part of key. "
+)
+(uid "0_6e6_i2eonilu_-p15"))
+($8 236 < 0_6e6_i2eonilu_-p14 "guid" 234
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00011"
+)
+(uid "0_6e6_i2eonilu_-p14"))
+($7 237 < 0_6e6_i2eonilu_-p10 "stripSerial" 233
+(initialValue "0"
+)
+(changeability "frozen")
+(name "stripSerial"
+)
+(uid "0_6e6_i2eonilu_-p10")
+(multiplicity "1"))
+($8 238 < 0_6e6_i2eonilu_-p0z "documentation" 237
+(name "documentation"
+)
+(value "Serial of attached strip - value 0 means  all strips"
+)
+(uid "0_6e6_i2eonilu_-p0z"))
+($8 239 < 0_6e6_i2eonilu_-p0y "guid" 237
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00013"
+)
+(uid "0_6e6_i2eonilu_-p0y"))
+($14 240 < 0_6e6_i2eonilu_-p0x "only_free_strip_displays_have_individual_spectrum_views" 237
+(name "only_free_strip_displays_have_individual_spectrum_views"
+)
+(uid "0_6e6_i2eonilu_-p0x")
+(body "code:python"
+"_"
+"(value == 0) == (self.spectrumDisplay.stripType != 'Free')"
+))
+($8 241 < 0_6e6_i2eonilu_-p0w "guid" 240
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00014"
+)
+(uid "0_6e6_i2eonilu_-p0w"))
+($7 242 < 0_ndo_i31ft3yn_-p98 "experimentType" 233
+(name "experimentType"
+)
+(uid "0_ndo_i31ft3yn_-p98"))
+($8 243 < 0_ndo_i31ft3yn_-p97 "documentation" 242
+(name "documentation"
+)
+(value "Systematic name of experiment. Stored when disconnected to facilitate finding a suitable experiment when sharing the Task,"
+)
+(uid "0_ndo_i31ft3yn_-p97"))
+($8 244 < 0_jd_i32229zh_-p96 "guid" 242
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-28-21:31:23_00002"
+)
+(uid "0_jd_i32229zh_-p96"))
+($7 245 < 0_6e6_i2eonilu_-p0r "dimensionOrdering" 233
+(changeability "frozen")
+(name "dimensionOrdering"
+)
+(uid "0_6e6_i2eonilu_-p0r")
+(multiplicity "2..*"))
+($8 246 < 0_6e6_i2eonilu_-p0q "documentation" 245
+(name "documentation"
+)
+(value "Dimension number ordering matching original axis ordering and SpectrumDiplay.axisCodes. NB values where no dataDim matches should have 0 as a sentinel. If e.g. an HSQC-NOESY (dim 1 Hn, dim 2 Nh, dim 3 H) is displayed on a 4D Hn,Hc,Ch,Nh window. we would have:"
+"SpectrumDisplay.axisCodes: 'Hn','Hc','Ch','Nh'"
+"dimensionOrdering: 1,3,0,2"
+)
+(uid "0_6e6_i2eonilu_-p0q"))
+($8 247 < 0_6e6_i2eonilu_-p0p "guid" 245
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-11-18:29:24_00003"
+)
+(uid "0_6e6_i2eonilu_-p0p"))
+($8 248 < 0_6e6_i4wovspf_-p98 "baseName" 245
+(name "baseName"
+)
+(value "dimensionInOrder"
+)
+(uid "0_6e6_i4wovspf_-p98"))
+($7 249 < 0_6e6_i2eonilu_-p0o "isDisplayed" 233
+(initialValue "True"
+)
+(name "isDisplayed"
+)
+(uid "0_6e6_i2eonilu_-p0o")
+(multiplicity "1"))
+($8 250 < 0_6e6_i2eonilu_-p0n "documentation" 249
+(name "documentation"
+)
+(value "Is spectrum displayed?"
+)
+(uid "0_6e6_i2eonilu_-p0n"))
+($8 251 < 0_6e6_i2eonilu_-p0m "guid" 249
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00001"
+)
+(uid "0_6e6_i2eonilu_-p0m"))
+($7 252 < 0_6e6_i2eonilu_-p0l "positiveContourColour" 233
+(name "positiveContourColour"
+)
+(uid "0_6e6_i2eonilu_-p0l"))
+($8 253 < 0_6e6_i2eonilu_-p0k "documentation" 252
+(name "documentation"
+)
+(value "Positive contour colour or colour scheme string. Could be a colour name or colour specification."
+)
+(uid "0_6e6_i2eonilu_-p0k"))
+($8 254 < 0_6e6_i2eonilu_-p0j "guid" 252
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00002"
+)
+(uid "0_6e6_i2eonilu_-p0j"))
+($7 255 < 0_6e6_i2eonilu_-p0i "positiveContourCount" 233
+(name "positiveContourCount"
+)
+(uid "0_6e6_i2eonilu_-p0i"))
+($8 256 < 0_6e6_i2eonilu_-p0h "documentation" 255
+(name "documentation"
+)
+(value "Number of positive contours to display"
+)
+(uid "0_6e6_i2eonilu_-p0h"))
+($8 257 < 0_6e6_i2eonilu_-p0g "guid" 255
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00003"
+)
+(uid "0_6e6_i2eonilu_-p0g"))
+($7 258 < 0_6e6_i2eonilu_-p0f "positiveContourBase" 233
+(name "positiveContourBase"
+)
+(uid "0_6e6_i2eonilu_-p0f"))
+($8 259 < 0_6e6_i2eonilu_-p0e "documentation" 258
+(name "documentation"
+)
+(value "base level for positive contours"
+)
+(uid "0_6e6_i2eonilu_-p0e"))
+($8 260 < 0_6e6_i2eonilu_-p0d "guid" 258
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00004"
+)
+(uid "0_6e6_i2eonilu_-p0d"))
+($7 261 < 0_6e6_i2eonilu_-p0c "positiveContourFactor" 233
+(name "positiveContourFactor"
+)
+(uid "0_6e6_i2eonilu_-p0c"))
+($8 262 < 0_6e6_i2eonilu_-p0b "documentation" 261
+(name "documentation"
+)
+(value "Positive contour level multiplier (defaults to sqrt(2))"
+)
+(uid "0_6e6_i2eonilu_-p0b"))
+($8 263 < 0_6e6_i2eonilu_-p0a "guid" 261
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00005"
+)
+(uid "0_6e6_i2eonilu_-p0a"))
+($7 264 < 0_jd_i37kgip4_-p98 "displayPositiveContours" 233
+(initialValue "True"
+)
+(name "displayPositiveContours"
+)
+(uid "0_jd_i37kgip4_-p98")
+(multiplicity "1"))
+($8 265 < 0_jd_i37kgip4_-p97 "documentation" 264
+(name "documentation"
+)
+(value "Toggle display of positive contours on/off"
+)
+(uid "0_jd_i37kgip4_-p97"))
+($8 266 < 0_jd_i37kgip4_-p8j "guid" 264
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-12-02-18:39:42_00001"
+)
+(uid "0_jd_i37kgip4_-p8j"))
+($7 267 < 0_6e6_i2eonilu_-p09 "negativeContourCount" 233
+(name "negativeContourCount"
+)
+(uid "0_6e6_i2eonilu_-p09"))
+($8 268 < 0_6e6_i2eonilu_-p08 "documentation" 267
+(name "documentation"
+)
+(value "Number of negative contours to display"
+)
+(uid "0_6e6_i2eonilu_-p08"))
+($8 269 < 0_6e6_i2eonilu_-p07 "guid" 267
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00006"
+)
+(uid "0_6e6_i2eonilu_-p07"))
+($7 270 < 0_6e6_i2eonilu_-p06 "negativeContourColour" 233
+(name "negativeContourColour"
+)
+(uid "0_6e6_i2eonilu_-p06"))
+($8 271 < 0_6e6_i2eonilu_-p05 "documentation" 270
+(name "documentation"
+)
+(value "Negative contour colour or colour scheme string. Could be a colour name or colour specification."
+)
+(uid "0_6e6_i2eonilu_-p05"))
+($8 272 < 0_6e6_i2eonilu_-p04 "guid" 270
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00007"
+)
+(uid "0_6e6_i2eonilu_-p04"))
+($7 273 < 0_6e6_i2eonilu_-p03 "negativeContourBase" 233
+(name "negativeContourBase"
+)
+(uid "0_6e6_i2eonilu_-p03"))
+($8 274 < 0_6e6_i2eonilu_-p02 "documentation" 273
+(name "documentation"
+)
+(value "base level for positive contours"
+)
+(uid "0_6e6_i2eonilu_-p02"))
+($8 275 < 0_6e6_i2eonilu_-p01 "guid" 273
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00008"
+)
+(uid "0_6e6_i2eonilu_-p01"))
+($7 276 < 0_6e6_i2eonilu_-p00 "negativeContourFactor" 233
+(name "negativeContourFactor"
+)
+(uid "0_6e6_i2eonilu_-p00"))
+($8 277 < 0_6e6_i2eonilu_-ozz "documentation" 276
+(name "documentation"
+)
+(value "Negative contour level multiplier (defaults to sqrt(2))"
+)
+(uid "0_6e6_i2eonilu_-ozz"))
+($8 278 < 0_6e6_i2eonilu_-ozy "guid" 276
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00009"
+)
+(uid "0_6e6_i2eonilu_-ozy"))
+($7 279 < 0_jd_i37kgip4_-p96 "displayNegativeContours" 233
+(initialValue "True"
+)
+(name "displayNegativeContours"
+)
+(uid "0_jd_i37kgip4_-p96")
+(multiplicity "1"))
+($8 280 < 0_jd_i37kgip4_-p95 "documentation" 279
+(name "documentation"
+)
+(value "Toggle display of negative contours on/off"
+)
+(uid "0_jd_i37kgip4_-p95"))
+($8 281 < 0_jd_i37kgip4_-p8i "guid" 279
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-12-02-18:39:42_00002"
+)
+(uid "0_jd_i37kgip4_-p8i"))
+($7 282 < 0_6e6_i2eonilu_-ozx "sliceColour" 233
+(name "sliceColour"
+)
+(uid "0_6e6_i2eonilu_-ozx"))
+($8 283 < 0_6e6_i2eonilu_-ozw "documentation" 282
+(name "documentation"
+)
+(value "Slice or 1D colour or colour scheme string. Could be a colour name or colour specification."
+)
+(uid "0_6e6_i2eonilu_-ozw"))
+($8 284 < 0_6e6_i2eonilu_-ozv "guid" 282
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00010"
+)
+(uid "0_6e6_i2eonilu_-ozv"))
+($9 285 < 0_6e6_i2eonilu_-ozu "getStrips" 233
+(name "getStrips"
+)
+(uid "0_6e6_i2eonilu_-ozu")
+(isQuery true))
+($8 286 < 0_6e6_i2eonilu_-ozt "documentation" 285
+(name "documentation"
+)
+(value "getter for derived link strips"
+)
+(uid "0_6e6_i2eonilu_-ozt"))
+($8 287 < 0_6e6_i2eonilu_-ozs "opType" 285
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-ozs"))
+($8 288 < 0_6e6_i2eonilu_-ozr "code:python" 285
+(name "code:python"
+)
+(value "if self.stripSerial:"
+"  result = (self.findFirstStripSpectrumView().strip,)"
+"else:"
+"  result = self.spectrumDisplay.orderedStrips"
+)
+(uid "0_6e6_i2eonilu_-ozr"))
+($8 289 < 0_6e6_i2eonilu_-ozq "guid" 285
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00013"
+)
+(uid "0_6e6_i2eonilu_-ozq"))
+($9 290 < 0_6e6_i2eonilu_-ozp "getOrderedDataDims" 233
+(name "getOrderedDataDims"
+)
+(uid "0_6e6_i2eonilu_-ozp")
+(isQuery true))
+($8 291 < 0_6e6_i2eonilu_-ozo "documentation" 290
+(name "documentation"
+)
+(value "getter for derived link orderedDataDims. NB return value may contain None."
+)
+(uid "0_6e6_i2eonilu_-ozo"))
+($8 292 < 0_6e6_i2eonilu_-ozn "opType" 290
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-ozn"))
+($8 293 < 0_6e6_i2eonilu_-ozm "code:python" 290
+(name "code:python"
+)
+(value "serial = self.stripSerial"
+"sourceObj = self.spectrumDisplay"
+"if serial:"
+"  sourceObj = sourceObj.findFirstStrip(serial=serial)"
+"  if sourceObj is None:"
+"    raise ValueError(\"SpectrumView %s for non-existent strip\" % self)"
+"axisCodes = sourceObj.axisCodes"
+"dimensionOrdering = self.dimensionOrdering"
+"ff = self.dataSource.findFirstDataDim"
+"result =tuple(ff(dim=dimensionOrdering[axisCodes.index(x)]) for x in sourceObj.axisOrder)"
+)
+(uid "0_6e6_i2eonilu_-ozm"))
+($8 294 < 0_6e6_i2eonilu_-ozl "guid" 290
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-11-18:29:24_00004"
+)
+(uid "0_6e6_i2eonilu_-ozl"))
+($11 295 < 0_6e6_i2eonilu_-ozk "#<anon> (SpectrumView, PeakListView)##," 233
+(name "")
+(uid "0_6e6_i2eonilu_-ozk"))
+($12 296 < 0_6e6_i2eonilu_-ozj "#0" 295
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-ozj")
+(multiplicity "1"))
+($8 297 < 0_6e6_i2eonilu_-ozi "guid" 296
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00007"
+)
+(uid "0_6e6_i2eonilu_-ozi"))
+($12 298 < 0_6e6_i2eonilu_-ozh "#1" 295
+(uid "0_6e6_i2eonilu_-ozh")
+(multiplicity "*"))
+($8 299 < 0_6e6_i2eonilu_-ozg "guid" 298
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00008"
+)
+(uid "0_6e6_i2eonilu_-ozg"))
+($11 300 < 0_6e6_i2eonilu_-ozf "#<anon> (SpectrumView, DataSource)##," 233
+(name "")
+(uid "0_6e6_i2eonilu_-ozf"))
+($12 301 < 0_6e6_i2eonilu_-oze "#0" 300
+(uid "0_6e6_i2eonilu_-oze")
+(multiplicity "*"))
+($8 302 < 0_6e6_i2eonilu_-ozd "documentation" 301
+(name "documentation"
+)
+(value "SpectrumViews that refer to DataSource"
+)
+(uid "0_6e6_i2eonilu_-ozd"))
+($8 303 < 0_6e6_i2eonilu_-ozc "guid" 301
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00009"
+)
+(uid "0_6e6_i2eonilu_-ozc"))
+($12 304 < 0_6e6_i2eonilu_-ozb "#1" 300
+(changeability "frozen")
+(uid "0_6e6_i2eonilu_-ozb"))
+($8 305 < 0_6e6_i2eonilu_-oza "documentation" 304
+(name "documentation"
+)
+(value "DataSource that SpectrumView pertains to"
+)
+(uid "0_6e6_i2eonilu_-oza"))
+($8 306 < 0_6e6_i2eonilu_-oz9 "guid" 304
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00010"
+)
+(uid "0_6e6_i2eonilu_-oz9"))
+($8 307 < 0_6e6_i2eonilu_-oz8 "partitionsChildren" 300
+(name "partitionsChildren"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-oz8"))
+($13 308 < 0_6e6_i2eonilu_-oz7 "#<anon> (SpectrumView, DataObject)" 233
+(uid "0_6e6_i2eonilu_-oz7"))
+($11 309 < 0_6e6_i2eonilu_-oz6 "#<anon> (SpectrumView, AbstractDataDim)##,orderedDataDims" 233
+(name "")
+(uid "0_6e6_i2eonilu_-oz6"))
+($12 310 < 0_6e6_i2eonilu_-oz5 "#0" 309
+(uid "0_6e6_i2eonilu_-oz5")
+(isNavigable false))
+($12 311 < 0_6e6_i2eonilu_-oz4 "orderedDataDims#1" 309
+(isOrdered true)
+(changeability "frozen")
+(name "orderedDataDims"
+)
+(uid "0_6e6_i2eonilu_-oz4")
+(multiplicity "*"))
+($8 312 < 0_6e6_i2eonilu_-oz3 "baseName" 311
+(name "baseName"
+)
+(value "orderedDataDim"
+)
+(uid "0_6e6_i2eonilu_-oz3"))
+($8 313 < 0_6e6_i2eonilu_-oz2 "documentation" 311
+(name "documentation"
+)
+(value "dataDims in order of current axis settings"
+)
+(uid "0_6e6_i2eonilu_-oz2"))
+($8 314 < 0_6e6_i2eonilu_-oz1 "guid" 311
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-11-18:29:24_00002"
+)
+(uid "0_6e6_i2eonilu_-oz1"))
+($8 315 < 0_6e6_i2eonilu_-oz0 "isDerived" 309
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-oz0"))
+($11 316 < 0_-pn_jg9tforj_-p7y "#<anon> (SpectrumView, MultipletListView)##," 233
+(name "")
+(uid "0_-pn_jg9tforj_-p7y"))
+($12 317 < 0_-pn_jg9tforj_-p7x "#0" 316
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-pn_jg9tforj_-p7x")
+(multiplicity "1"))
+($8 318 < 0_-pn_jg9tforj_-p5x "guid" 317
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00011"
+)
+(uid "0_-pn_jg9tforj_-p5x"))
+($12 319 < 0_-pn_jg9tforj_-p7w "#1" 316
+(uid "0_-pn_jg9tforj_-p7w")
+(multiplicity "*"))
+($8 320 < 0_-pn_jg9tforj_-p5w "guid" 319
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00012"
+)
+(uid "0_-pn_jg9tforj_-p5w"))
+($11 321 < 0_-pn_jg9tforj_-p3m "#<anon> (SpectrumView, IntegralListView)##," 233
+(name "")
+(uid "0_-pn_jg9tforj_-p3m"))
+($12 322 < 0_-pn_jg9tforj_-p3l "#0" 321
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-pn_jg9tforj_-p3l")
+(multiplicity "1"))
+($8 323 < 0_-pn_jg9tforj_-p3d "guid" 322
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:35:52_00001"
+)
+(uid "0_-pn_jg9tforj_-p3d"))
+($12 324 < 0_-pn_jg9tforj_-p3k "#1" 321
+(uid "0_-pn_jg9tforj_-p3k")
+(multiplicity "*"))
+($8 325 < 0_-pn_jg9tforj_-p3j "guid" 324
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:35:52_00002"
+)
+(uid "0_-pn_jg9tforj_-p3j"))
+($8 326 < 0_6e6_i2eonilu_-oyz "keyNames" 233
+(name "keyNames"
+)
+(value "spectrumName,stripSerial"
+)
+(uid "0_6e6_i2eonilu_-oyz"))
+($8 327 < 0_6e6_i2eonilu_-oyy "documentation" 233
+(name "documentation"
+)
+(value "View of spectrum in DisplayModule, holding module-specific spectrum display parameters. May be attached to a specific strip (if stripSerial > 0) or to all strips (stripSerial == 0). Either a dataSource or an experimentName and dataSourceSerial can be passed in at object creation."
+)
+(uid "0_6e6_i2eonilu_-oyy"))
+($8 328 < 0_6e6_i2eonilu_-oyx "guid" 233
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:26_00010"
+)
+(uid "0_6e6_i2eonilu_-oyx"))
+($8 329 < 0_6e6_i2eonilu_-oyw "postConstructorCode:python" 233
+(name "postConstructorCode:python"
+)
+(value "dataSource = self.dataSource"
+"if dataSource is None:"
+"  nmrProject = self.topObject.nmrProject"
+"  if nmrProject is not None:"
+"    for experiment in nmrProject.sortedExperiments():"
+"      dataSources = experiment.findAllDataSources(name=self.spectrumName)"
+"      if dataSources:"
+"        dataDict['dataSource'] = list(dataSources)[0]"
+"        break"
+""
+"_undo = root._undo"
+"if _undo is not None:"
+"  _undo.increaseBlocking()"
+"try:"
+"  stripSerial = self.stripSerial"
+"  if stripSerial:"
+"    strip = self.spectrumDisplay.findFirstStrip(serial=stripSerial)"
+"    if strip is None:"
+"      raise ValueError(\"%s has no Strip with serial %s\" % (self.spectrumDisplay, stripSerial))"
+"    else:"
+"      ssv = strip.newStripSpectrumView(spectrumView=self)"
+"      objectsCreated.add(ssv)"
+"  else:"
+"    for strip in self.spectrumDisplay.sortedStrips():"
+"      ssv = strip.newStripSpectrumView(spectrumView=self)"
+"      objectsCreated.add(ssv)"
+"finally:"
+"  if _undo is not None:"
+"    _undo.decreaseBlocking()"
+)
+(uid "0_6e6_i2eonilu_-oyw"))
+($6 330 < 0_6e6_i2eonilu_-oyq "GuiTask" 1
+(name "GuiTask"
+)
+(uid "0_6e6_i2eonilu_-oyq"))
+($7 331 < 0_6e6_i2eonilu_-oyp "nameSpace" 330
+(initialValue "user"
+)
+(changeability "frozen")
+(name "nameSpace"
+)
+(uid "0_6e6_i2eonilu_-oyp")
+(multiplicity "1"))
+($8 332 < 0_6e6_i2eonilu_-oyo "documentation" 331
+(name "documentation"
+)
+(value "Name space of Task.Groups tasks by origin. Only tasks in namespace 'user' are modifiable, and can be connected to actual data."
+)
+(uid "0_6e6_i2eonilu_-oyo"))
+($8 333 < 0_6e6_i2eonilu_-oyn "guid" 331
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00013"
+)
+(uid "0_6e6_i2eonilu_-oyn"))
+($7 334 < 0_6e6_i2eonilu_-oym "name" 330
+(changeability "frozen")
+(name "name"
+)
+(uid "0_6e6_i2eonilu_-oym")
+(multiplicity "1"))
+($8 335 < 0_6e6_i2eonilu_-oyl "documentation" 334
+(name "documentation"
+)
+(value "Name of Task - Together with namespace identifies Task."
+)
+(uid "0_6e6_i2eonilu_-oyl"))
+($8 336 < 0_6e6_i2eonilu_-oyk "guid" 334
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00014"
+)
+(uid "0_6e6_i2eonilu_-oyk"))
+($7 337 < 0_6e6_i2eonilu_-oyj "nmrProjectName" 330
+(changeability "frozen")
+(name "nmrProjectName"
+)
+(uid "0_6e6_i2eonilu_-oyj")
+(multiplicity "1"))
+($8 338 < 0_6e6_i2eonilu_-oyi "documentation" 337
+(name "documentation"
+)
+(value "NmrProject name. Serves to store link to NmrProject while task is disconnected."
+)
+(uid "0_6e6_i2eonilu_-oyi"))
+($8 339 < 0_6e6_i2eonilu_-oyh "guid" 337
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00016"
+)
+(uid "0_6e6_i2eonilu_-oyh"))
+($7 340 < 0_6e6_i2eonilu_-oyg "details" 330
+(name "details"
+)
+(uid "0_6e6_i2eonilu_-oyg"))
+($8 341 < 0_6e6_i2eonilu_-oyf "guid" 340
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00017"
+)
+(uid "0_6e6_i2eonilu_-oyf"))
+($13 342 < 0_6e6_i2eonilu_-oxf "#<anon> (GuiTask, TopObject)" 330
+(uid "0_6e6_i2eonilu_-oxf"))
+($11 343 < 0_6e6_i2eonilu_-oxe "#<anon> (GuiTask, Module)##," 330
+(name "")
+(uid "0_6e6_i2eonilu_-oxe"))
+($12 344 < 0_6e6_i2eonilu_-oxd "#0" 343
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-oxd")
+(multiplicity "1"))
+($8 345 < 0_6e6_i2eonilu_-oxc "guid" 344
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00007"
+)
+(uid "0_6e6_i2eonilu_-oxc"))
+($12 346 < 0_6e6_i2eonilu_-oxb "#1" 343
+(uid "0_6e6_i2eonilu_-oxb")
+(multiplicity "*"))
+($8 347 < 0_6e6_i2eonilu_-oxa "guid" 346
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00008"
+)
+(uid "0_6e6_i2eonilu_-oxa"))
+($11 348 < 0_6e6_i2eonilu_-ox9 "#<anon> (GuiTask, NmrProject)##," 330
+(name "")
+(uid "0_6e6_i2eonilu_-ox9"))
+($12 349 < 0_6e6_i2eonilu_-ox8 "#0" 348
+(uid "0_6e6_i2eonilu_-ox8")
+(multiplicity "*"))
+($8 350 < 0_6e6_i2eonilu_-ox7 "documentation" 349
+(name "documentation"
+)
+(value "Gui Tasks active on NmrProject"
+)
+(uid "0_6e6_i2eonilu_-ox7"))
+($8 351 < 0_6e6_i2eonilu_-ox6 "guid" 349
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00009"
+)
+(uid "0_6e6_i2eonilu_-ox6"))
+($12 352 < 0_6e6_i2eonilu_-ox5 "#1" 348
+(changeability "frozen")
+(uid "0_6e6_i2eonilu_-ox5"))
+($8 353 < 0_6e6_i2eonilu_-ox4 "documentation" 352
+(name "documentation"
+)
+(value "NmrProject that task is active in. Tasks with no NmrProject attached are not active."
+)
+(uid "0_6e6_i2eonilu_-ox4"))
+($8 354 < 0_6e6_i2eonilu_-ox3 "guid" 352
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00010"
+)
+(uid "0_6e6_i2eonilu_-ox3"))
+($8 355 < 0_6e6_i2eonilu_-ox2 "partitionsChildren" 348
+(name "partitionsChildren"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ox2"))
+($11 356 < 0_6e6_i2eonilu_-ox1 "#<anon> (GuiTask, AxisWidthGroup)##," 330
+(name "")
+(uid "0_6e6_i2eonilu_-ox1"))
+($12 357 < 0_6e6_i2eonilu_-ox0 "#0" 356
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-ox0")
+(multiplicity "1"))
+($8 358 < 0_6e6_i2eonilu_-owz "guid" 357
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00011"
+)
+(uid "0_6e6_i2eonilu_-owz"))
+($12 359 < 0_6e6_i2eonilu_-owy "#1" 356
+(uid "0_6e6_i2eonilu_-owy")
+(multiplicity "*"))
+($8 360 < 0_6e6_i2eonilu_-owx "guid" 359
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00012"
+)
+(uid "0_6e6_i2eonilu_-owx"))
+($11 361 < 0_6e6_i2eonilu_-oww "#<anon> (GuiTask, Mark)##," 330
+(name "")
+(uid "0_6e6_i2eonilu_-oww"))
+($12 362 < 0_6e6_i2eonilu_-owv "#0" 361
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-owv")
+(multiplicity "1"))
+($8 363 < 0_6e6_i2eonilu_-owu "guid" 362
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-11-18:25:59_00001"
+)
+(uid "0_6e6_i2eonilu_-owu"))
+($12 364 < 0_6e6_i2eonilu_-owt "#1" 361
+(uid "0_6e6_i2eonilu_-owt")
+(multiplicity "*"))
+($8 365 < 0_6e6_i2eonilu_-ows "guid" 364
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-11-18:25:59_00002"
+)
+(uid "0_6e6_i2eonilu_-ows"))
+($11 366 < 0_6e6_i5z82i6b_-p98 "#<anon> (GuiTask, Window)##," 330
+(name "")
+(uid "0_6e6_i5z82i6b_-p98"))
+($12 367 < 0_6e6_i5z82i6b_-p96 "#0" 366
+(uid "0_6e6_i5z82i6b_-p96"))
+($8 368 < 0_6e6_i5z82i6b_-p94 "documentation" 367
+(name "documentation"
+)
+(value "GuiTask diaplayed in a window "
+)
+(uid "0_6e6_i5z82i6b_-p94"))
+($8 369 < 0_6e6_i5z82i6b_-p90 "guid" 367
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-02-10-12:18:02_00001"
+)
+(uid "0_6e6_i5z82i6b_-p90"))
+($12 370 < 0_6e6_i5z82i6b_-p95 "#1" 366
+(uid "0_6e6_i5z82i6b_-p95")
+(multiplicity "*"))
+($8 371 < 0_6e6_i5z82i6b_-p93 "documentation" 370
+(name "documentation"
+)
+(value "Wndows displaying GuiTAsk"
+)
+(uid "0_6e6_i5z82i6b_-p93"))
+($8 372 < 0_6e6_i5z82i6b_-p91 "guid" 370
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-02-10-12:18:02_00002"
+)
+(uid "0_6e6_i5z82i6b_-p91"))
+($8 373 < 0_6e6_i5z82i6b_-p92 "partitionsChildren" 366
+(name "partitionsChildren"
+)
+(value "True"
+)
+(uid "0_6e6_i5z82i6b_-p92"))
+($8 374 < 0_6e6_i2eonilu_-owr "documentation" 330
+(name "documentation"
+)
+(value "Task - group of modules that together accomplish a task. Serves both to store working activities, and as shareable template desciptions. You must pass in either an nmrProject or an nmrProjectName."
+)
+(uid "0_6e6_i2eonilu_-owr"))
+($8 375 < 0_6e6_i2eonilu_-owq "keyNames" 330
+(name "keyNames"
+)
+(value "nameSpace, name"
+)
+(uid "0_6e6_i2eonilu_-owq"))
+($8 376 < 0_6e6_i2eonilu_-owp "guid" 330
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:26_00013"
+)
+(uid "0_6e6_i2eonilu_-owp"))
+($8 377 < 0_6e6_i2eonilu_-owo "constructorCode:python" 330
+(name "constructorCode:python"
+)
+(value "if self.nmrProject is None:"
+"  self.root.override = True"
+"  try:"
+"    self.nmrProject = self.root.findFirstNmrProject(name=self.nmrProjectName)"
+"  finally:"
+"    self.root.override = False"
+"else:"
+"  dataDict['nmrProjectName'] = self.nmrProject.name"
+""
+"if self.nmrProject is not None:"
+"  if not self.windows:"
+"    windowStore = self.nmrProject.windowStore"
+"    if windowStore is not None:"
+"      windows = windowStore.sortedWindows()"
+"      for window in windows:"
+"        if window.guiTask is None:"
+"          break"
+"      else:"
+"        # There will always be at least one window - the Main one."
+"        nextSerial = windows[-1].serial + 1"
+"        window = windowStore.newWindow(title='W%s' % nextSerial)"
+"        objectsCreated.add(window)"
+"      window.guiTask = self"
+)
+(uid "0_6e6_i2eonilu_-owo"))
+($6 378 < 0_6e6_i2eonilu_-own "AxisPositionGroup" 1
+(name "AxisPositionGroup"
+)
+(uid "0_6e6_i2eonilu_-own"))
+($7 379 < 0_6e6_i2eonilu_-owm "serial" 378
+(changeability "frozen")
+(name "serial"
+)
+(uid "0_6e6_i2eonilu_-owm")
+(multiplicity "1"))
+($8 380 < 0_6e6_i2eonilu_-owl "isAutomatic" 379
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-owl"))
+($8 381 < 0_6e6_i2eonilu_-owk "guid" 379
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:42:29_00009"
+)
+(uid "0_6e6_i2eonilu_-owk"))
+($13 382 < 0_6e6_i2eonilu_-owj "#<anon> (AxisPositionGroup, DataObject)" 378
+(uid "0_6e6_i2eonilu_-owj"))
+($11 383 < 0_6e6_i2eonilu_-owi "#<anon> (AxisPositionGroup, GuiTask)##," 378
+(name "")
+(uid "0_6e6_i2eonilu_-owi"))
+($12 384 < 0_6e6_i2eonilu_-owh "#0" 383
+(uid "0_6e6_i2eonilu_-owh")
+(multiplicity "*"))
+($8 385 < 0_6e6_i2eonilu_-owg "guid" 384
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:42:29_00007"
+)
+(uid "0_6e6_i2eonilu_-owg"))
+($12 386 < 0_6e6_i2eonilu_-owf "#1" 383
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-owf")
+(multiplicity "1"))
+($8 387 < 0_6e6_i2eonilu_-owe "guid" 386
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:42:29_00008"
+)
+(uid "0_6e6_i2eonilu_-owe"))
+($8 388 < 0_6e6_i2eonilu_-owd "documentation" 378
+(name "documentation"
+)
+(value "Connecting class for Axis positions. NB. should NOT be coded to directly - all handing through Axis connect and disconnect functions."
+)
+(uid "0_6e6_i2eonilu_-owd"))
+($8 389 < 0_6e6_i2eonilu_-owc "keyNames" 378
+(name "keyNames"
+)
+(value "serial"
+)
+(uid "0_6e6_i2eonilu_-owc"))
+($8 390 < 0_6e6_i2eonilu_-owb "guid" 378
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00002"
+)
+(uid "0_6e6_i2eonilu_-owb"))
+($6 391 < 0_6e6_i2eonilu_-owa "AxisWidthGroup" 1
+(name "AxisWidthGroup"
+)
+(uid "0_6e6_i2eonilu_-owa"))
+($7 392 < 0_6e6_i2eonilu_-ow9 "serial" 391
+(changeability "frozen")
+(name "serial"
+)
+(uid "0_6e6_i2eonilu_-ow9")
+(multiplicity "1"))
+($8 393 < 0_6e6_i2eonilu_-ow8 "guid" 392
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:42:29_00010"
+)
+(uid "0_6e6_i2eonilu_-ow8"))
+($8 394 < 0_6e6_i2eonilu_-ow7 "isAutomatic" 392
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ow7"))
+($13 395 < 0_6e6_i2eonilu_-ow6 "#<anon> (AxisWidthGroup, DataObject)" 391
+(uid "0_6e6_i2eonilu_-ow6"))
+($8 396 < 0_6e6_i2eonilu_-ow5 "keyNames" 391
+(name "keyNames"
+)
+(value "serial"
+)
+(uid "0_6e6_i2eonilu_-ow5"))
+($8 397 < 0_6e6_i2eonilu_-ow4 "documentation" 391
+(name "documentation"
+)
+(value "Connecting class for Axis widths. NB. should NOT be coded to directly - all handing through Axis connect and disconnect functions."
+)
+(uid "0_6e6_i2eonilu_-ow4"))
+($8 398 < 0_6e6_i2eonilu_-ow3 "guid" 391
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00003"
+)
+(uid "0_6e6_i2eonilu_-ow3"))
+($6 399 < 0_6e6_i2eonilu_-ow2 "AxisArea" 1
+(name "AxisArea"
+)
+(uid "0_6e6_i2eonilu_-ow2")
+(isAbstract true))
+($7 400 < 0_6e6_i2eonilu_-ow1 "positions" 399
+(name "positions"
+)
+(uid "0_6e6_i2eonilu_-ow1")
+(multiplicity "2..*"))
+($8 401 < 0_6e6_i2eonilu_-ow0 "documentation" 400
+(name "documentation"
+)
+(value "Axis positions in axis order"
+)
+(uid "0_6e6_i2eonilu_-ow0"))
+($8 402 < 0_6e6_i2eonilu_-ovz "isDerived" 400
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ovz"))
+($8 403 < 0_6e6_i2eonilu_-ovy "guid" 400
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:40:19_00011"
+)
+(uid "0_6e6_i2eonilu_-ovy"))
+($8 404 < 0_6e6_i2eonilu_-ovx "baseName" 400
+(name "baseName"
+)
+(value "position"
+)
+(uid "0_6e6_i2eonilu_-ovx"))
+($7 405 < 0_6e6_i2eonilu_-ovw "widths" 399
+(name "widths"
+)
+(uid "0_6e6_i2eonilu_-ovw")
+(multiplicity "2..*"))
+($8 406 < 0_6e6_i2eonilu_-ovv "documentation" 405
+(name "documentation"
+)
+(value "Axis widths in axis order"
+)
+(uid "0_6e6_i2eonilu_-ovv"))
+($8 407 < 0_6e6_i2eonilu_-ovu "isDerived" 405
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ovu"))
+($8 408 < 0_6e6_i2eonilu_-ovt "baseName" 405
+(name "baseName"
+)
+(value "width"
+)
+(uid "0_6e6_i2eonilu_-ovt"))
+($8 409 < 0_6e6_i2eonilu_-ovs "guid" 405
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:41:36_00001"
+)
+(uid "0_6e6_i2eonilu_-ovs"))
+($7 410 < 0_6e6_i2eonilu_-ovr "units" 399
+(name "units"
+)
+(uid "0_6e6_i2eonilu_-ovr")
+(multiplicity "2..*"))
+($8 411 < 0_6e6_i2eonilu_-ovq "documentation" 410
+(name "documentation"
+)
+(value "Axis units in axis order"
+)
+(uid "0_6e6_i2eonilu_-ovq"))
+($8 412 < 0_6e6_i2eonilu_-ovp "isDerived" 410
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ovp"))
+($8 413 < 0_6e6_i2eonilu_-ovo "baseName" 410
+(name "baseName"
+)
+(value "unit"
+)
+(uid "0_6e6_i2eonilu_-ovo"))
+($8 414 < 0_6e6_i2eonilu_-ovn "guid" 410
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:41:36_00002"
+)
+(uid "0_6e6_i2eonilu_-ovn"))
+($9 415 < 0_6e6_i2eonilu_-ovm "getPositions" 399
+(name "getPositions"
+)
+(uid "0_6e6_i2eonilu_-ovm")
+(isQuery true))
+($8 416 < 0_6e6_i2eonilu_-ovl "documentation" 415
+(name "documentation"
+)
+(value "getter for derived attribute positions"
+)
+(uid "0_6e6_i2eonilu_-ovl"))
+($8 417 < 0_6e6_i2eonilu_-ovk "opType" 415
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-ovk"))
+($8 418 < 0_6e6_i2eonilu_-ovj "code:python" 415
+(name "code:python"
+)
+(value "result = tuple(x.position for x in self.orderedAxes)"
+)
+(uid "0_6e6_i2eonilu_-ovj"))
+($8 419 < 0_6e6_i2eonilu_-ovi "guid" 415
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-13:05:01_00001"
+)
+(uid "0_6e6_i2eonilu_-ovi"))
+($9 420 < 0_6e6_i2eonilu_-ovh "setPositions" 399
+(name "setPositions"
+)
+(uid "0_6e6_i2eonilu_-ovh"))
+($8 421 < 0_6e6_i2eonilu_-ovg "documentation" 420
+(name "documentation"
+)
+(value "setter for derived attribute positions"
+)
+(uid "0_6e6_i2eonilu_-ovg"))
+($8 422 < 0_6e6_i2eonilu_-ovf "opType" 420
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-ovf"))
+($8 423 < 0_6e6_i2eonilu_-ove "code:python" 420
+(name "code:python"
+)
+(value "for ii,axis in enumerate(self.orderedAxes):"
+"  axis.position = values[ii]"
+)
+(uid "0_6e6_i2eonilu_-ove"))
+($8 424 < 0_6e6_i2eonilu_-ovd "guid" 420
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-13:05:02_00001"
+)
+(uid "0_6e6_i2eonilu_-ovd"))
+($9 425 < 0_6e6_i2eonilu_-ovc "getWidths" 399
+(name "getWidths"
+)
+(uid "0_6e6_i2eonilu_-ovc")
+(isQuery true))
+($8 426 < 0_6e6_i2eonilu_-ovb "documentation" 425
+(name "documentation"
+)
+(value "getter for derived attribute widths"
+)
+(uid "0_6e6_i2eonilu_-ovb"))
+($8 427 < 0_6e6_i2eonilu_-ova "opType" 425
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-ova"))
+($8 428 < 0_6e6_i2eonilu_-ov9 "code:python" 425
+(name "code:python"
+)
+(value "result = tuple(x.width for x in self.orderedAxes)"
+)
+(uid "0_6e6_i2eonilu_-ov9"))
+($8 429 < 0_6e6_i2eonilu_-ov8 "guid" 425
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-13:05:02_00002"
+)
+(uid "0_6e6_i2eonilu_-ov8"))
+($9 430 < 0_6e6_i2eonilu_-ov7 "setWidths" 399
+(name "setWidths"
+)
+(uid "0_6e6_i2eonilu_-ov7"))
+($8 431 < 0_6e6_i2eonilu_-ov6 "documentation" 430
+(name "documentation"
+)
+(value "setter for derived attribute widths"
+)
+(uid "0_6e6_i2eonilu_-ov6"))
+($8 432 < 0_6e6_i2eonilu_-ov5 "opType" 430
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-ov5"))
+($8 433 < 0_6e6_i2eonilu_-ov4 "code:python" 430
+(name "code:python"
+)
+(value "for ii,axis in enumerate(self.orderedAxes):"
+"  axis.width = values[ii]"
+)
+(uid "0_6e6_i2eonilu_-ov4"))
+($8 434 < 0_6e6_i2eonilu_-ov3 "guid" 430
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-13:05:02_00003"
+)
+(uid "0_6e6_i2eonilu_-ov3"))
+($9 435 < 0_6e6_i2eonilu_-ov2 "getUnits" 399
+(name "getUnits"
+)
+(uid "0_6e6_i2eonilu_-ov2")
+(isQuery true))
+($8 436 < 0_6e6_i2eonilu_-ov1 "documentation" 435
+(name "documentation"
+)
+(value "getter for derived attribute units"
+)
+(uid "0_6e6_i2eonilu_-ov1"))
+($8 437 < 0_6e6_i2eonilu_-ov0 "opType" 435
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-ov0"))
+($8 438 < 0_6e6_i2eonilu_-ouz "code:python" 435
+(name "code:python"
+)
+(value "result = tuple(x.unit for x in self.orderedAxes)"
+)
+(uid "0_6e6_i2eonilu_-ouz"))
+($8 439 < 0_6e6_i2eonilu_-ouy "guid" 435
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-13:05:02_00004"
+)
+(uid "0_6e6_i2eonilu_-ouy"))
+($9 440 < 0_6e6_i2eonilu_-oux "setUnits" 399
+(name "setUnits"
+)
+(uid "0_6e6_i2eonilu_-oux"))
+($8 441 < 0_6e6_i2eonilu_-ouw "documentation" 440
+(name "documentation"
+)
+(value "setter for derived link units"
+)
+(uid "0_6e6_i2eonilu_-ouw"))
+($8 442 < 0_6e6_i2eonilu_-ouv "opType" 440
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-ouv"))
+($8 443 < 0_6e6_i2eonilu_-ouu "code:python" 440
+(name "code:python"
+)
+(value "for ii,axis in enumerate(self.orderedAxes):"
+"  axis.unit = values[ii]"
+)
+(uid "0_6e6_i2eonilu_-ouu"))
+($8 444 < 0_6e6_i2eonilu_-out "guid" 440
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-13:05:02_00005"
+)
+(uid "0_6e6_i2eonilu_-out"))
+($9 445 < 0_6e6_i2eonilu_-ous "resetAxisOrder" 399
+(name "resetAxisOrder"
+)
+(uid "0_6e6_i2eonilu_-ous"))
+($8 446 < 0_6e6_i2eonilu_-our "documentation" 445
+(name "documentation"
+)
+(value "Reset axisOrder to original value"
+)
+(uid "0_6e6_i2eonilu_-our"))
+($8 447 < 0_6e6_i2eonilu_-ouq "opType" 445
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-ouq"))
+($8 448 < 0_6e6_i2eonilu_-oup "code:python" 445
+(name "code:python"
+)
+(value "self.axisOrder = self.axisCodes"
+)
+(uid "0_6e6_i2eonilu_-oup"))
+($8 449 < 0_6e6_i2eonilu_-ouo "guid" 445
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:52:36_00001"
+)
+(uid "0_6e6_i2eonilu_-ouo"))
+($9 450 < 0_6e6_i2eonilu_-oun "findAxis#Word1" 399
+(name "findAxis"
+)
+(uid "0_6e6_i2eonilu_-oun")
+(isQuery true))
+($10 451 < 0_6e6_i2eonilu_-oum "value" 450
+(name "value"
+)
+(uid "0_6e6_i2eonilu_-oum"))
+($8 452 < 0_6e6_i2eonilu_-oul "guid" 451
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:47:47_00001"
+)
+(uid "0_6e6_i2eonilu_-oul"))
+($8 453 < 0_6e6_i2eonilu_-ouk "documentation" 450
+(name "documentation"
+)
+(value "Find connected axis that has exactly the input axis code."
+)
+(uid "0_6e6_i2eonilu_-ouk"))
+($8 454 < 0_6e6_i2eonilu_-ouj "opType" 450
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-ouj"))
+($8 455 < 0_6e6_i2eonilu_-oui "code:python" 450
+(name "code:python"
+)
+(value "try:"
+"  index = self.axisOrder.index(value)"
+"  result = self.orderedAxes[index]"
+"except ValueError:"
+"  result = None"
+"return result"
+)
+(uid "0_6e6_i2eonilu_-oui"))
+($8 456 < 0_6e6_i2eonilu_-ouh "guid" 450
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:42:29_00006"
+)
+(uid "0_6e6_i2eonilu_-ouh"))
+($8 457 < 0_6e6_i2eonilu_-oug "documentation" 399
+(name "documentation"
+)
+(value "Abstract superclass for DIsplays and Strips"
+)
+(uid "0_6e6_i2eonilu_-oug"))
+($8 458 < 0_6e6_i2eonilu_-ouf "guid" 399
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00004"
+)
+(uid "0_6e6_i2eonilu_-ouf"))
+($6 459 < 0_6e6_i2eonilu_-oue "SpectrumDisplay" 1
+(name "SpectrumDisplay"
+)
+(uid "0_6e6_i2eonilu_-oue")
+(isAbstract true))
+($7 460 < 0_6e6_i2eonilu_-oua "stripDirection" 459
+(initialValue "Y"
+)
+(changeability "frozen")
+(name "stripDirection"
+)
+(uid "0_6e6_i2eonilu_-oua")
+(multiplicity "1"))
+($8 461 < 0_6e6_i2eonilu_-ou9 "documentation" 460
+(name "documentation"
+)
+(value "Strip Direction (if value is 'X' strips are wide and low, if value is 'Y', strips are tall and thin.). Value must be either 'X', 'Y'."
+)
+(uid "0_6e6_i2eonilu_-ou9"))
+($8 462 < 0_6e6_i2eonilu_-ou8 "guid" 460
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00001"
+)
+(uid "0_6e6_i2eonilu_-ou8"))
+($7 463 < 0_6e6_i2eonilu_-ou7 "stripCount" 459
+(changeability "frozen")
+(name "stripCount"
+)
+(uid "0_6e6_i2eonilu_-ou7")
+(multiplicity "1"))
+($8 464 < 0_6e6_i2eonilu_-ou6 "documentation" 463
+(name "documentation"
+)
+(value "Numbre of current strips"
+)
+(uid "0_6e6_i2eonilu_-ou6"))
+($8 465 < 0_6e6_i2eonilu_-ou5 "isDerived" 463
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ou5"))
+($8 466 < 0_6e6_i2eonilu_-ou4 "guid" 463
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00002"
+)
+(uid "0_6e6_i2eonilu_-ou4"))
+($9 467 < 0_6e6_i2eonilu_-ou3 "getStripCount" 459
+(name "getStripCount"
+)
+(uid "0_6e6_i2eonilu_-ou3")
+(isQuery true))
+($8 468 < 0_6e6_i2eonilu_-ou2 "documentation" 467
+(name "documentation"
+)
+(value "getter for derived attribute stripCount"
+)
+(uid "0_6e6_i2eonilu_-ou2"))
+($8 469 < 0_6e6_i2eonilu_-ou1 "opType" 467
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-ou1"))
+($8 470 < 0_6e6_i2eonilu_-ou0 "code:python" 467
+(name "code:python"
+)
+(value "result = len(self.strips)"
+)
+(uid "0_6e6_i2eonilu_-ou0"))
+($8 471 < 0_6e6_i2eonilu_-otz "guid" 467
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00003"
+)
+(uid "0_6e6_i2eonilu_-otz"))
+($9 472 < 0_6e6_i2eonilu_-oty "getOrderedAxes" 459
+(name "getOrderedAxes"
+)
+(uid "0_6e6_i2eonilu_-oty")
+(isQuery true))
+($8 473 < 0_6e6_i2eonilu_-otx "opType" 472
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-otx"))
+($8 474 < 0_6e6_i2eonilu_-otw "code:python" 472
+(name "code:python"
+)
+(value "axisOrder = self.axisOrder"
+"stripDirection = self.stripDirection"
+"if stripDirection is None:"
+"  result = tuple(self.findFirstAxis(code=x) for x in axisOrder)"
+"else:"
+"  result = []"
+"  stripSerial = self.findFirstStrip(index=0).serial"
+"  index = 'ZZZXY'.index(stripDirection)"
+"  for ii,code in enumerate(axisOrder):"
+"    if ii == index and index in (0, 1):"
+"      result.append(self.findFirstAxis(code=code))"
+"    else:"
+"      axis = self.findFirstAxis(code=code, stripSerial=stripSerial)"
+"      if axis is not None:"
+"        result.append(axis)"
+"      else:"
+"        # get this first axis if stripSerial axis not found"
+"        result.append(self.findFirstAxis(code=code))"
+"  result = tuple(result)"
+)
+(uid "0_6e6_i2eonilu_-otw"))
+($8 475 < 0_6e6_i2eonilu_-otv "guid" 472
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00006"
+)
+(uid "0_6e6_i2eonilu_-otv"))
+($9 476 < 0_6e6_i2eonilu_-otu "setOrderedAxes" 459
+(name "setOrderedAxes"
+)
+(uid "0_6e6_i2eonilu_-otu"))
+($8 477 < 0_6e6_i2eonilu_-ott "documentation" 476
+(name "documentation"
+)
+(value "setter for derived link orderedAxes"
+)
+(uid "0_6e6_i2eonilu_-ott"))
+($8 478 < 0_6e6_i2eonilu_-ots "opType" 476
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-ots"))
+($8 479 < 0_6e6_i2eonilu_-otr "code:python" 476
+(name "code:python"
+)
+(value "erroneous = list(x for x in values if x.spectrumDisplay is not self)"
+"if erroneous:"
+"  raise ValueError(\"Axes %s do not belong to %s\" % (erroneous, self))"
+"else:"
+"  self.axisOrder = [x.code for x in values]"
+)
+(uid "0_6e6_i2eonilu_-otr"))
+($8 480 < 0_6e6_i2eonilu_-otq "guid" 476
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-11:09:17_00001"
+)
+(uid "0_6e6_i2eonilu_-otq"))
+($9 481 < 0_6e6_i2eonilu_-otp "getOrderedStrips" 459
+(name "getOrderedStrips"
+)
+(uid "0_6e6_i2eonilu_-otp")
+(isQuery true))
+($8 482 < 0_6e6_i2eonilu_-oto "documentation" 481
+(name "documentation"
+)
+(value "getter for derived link orderedStrips"
+)
+(uid "0_6e6_i2eonilu_-oto"))
+($8 483 < 0_6e6_i2eonilu_-otn "opType" 481
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-otn"))
+($8 484 < 0_6e6_i2eonilu_-otm "code:python" 481
+(name "code:python"
+)
+(value "dd = dict((x.index, x) for x in self.strips)"
+"result = tuple(dd[x] for x in sorted(dd))"
+)
+(uid "0_6e6_i2eonilu_-otm"))
+($8 485 < 0_6e6_i2eonilu_-otl "guid" 481
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00004"
+)
+(uid "0_6e6_i2eonilu_-otl"))
+($9 486 < 0_6e6_i2eonilu_-otk "setOrderedStrips" 459
+(name "setOrderedStrips"
+)
+(uid "0_6e6_i2eonilu_-otk"))
+($8 487 < 0_6e6_i2eonilu_-otj "opType" 486
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-otj"))
+($8 488 < 0_6e6_i2eonilu_-oti "documentation" 486
+(name "documentation"
+)
+(value "setter for derived link orderedStrips"
+)
+(uid "0_6e6_i2eonilu_-oti"))
+($8 489 < 0_6e6_i2eonilu_-oth "code:python" 486
+(name "code:python"
+)
+(value "stripCount = self.stripCount"
+"if len(value) != stripCount or len(set(value)) != stripCount:"
+"  raise ValueError(\"Number of orderedStrips %s differs from number of strips %s\" % (len(value), stripCount))"
+"for ii, strip in enumerate(value):"
+"  strip.__dict__['index'] = ii"
+)
+(uid "0_6e6_i2eonilu_-oth"))
+($8 490 < 0_6e6_i2eonilu_-otg "guid" 486
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:52:44_00005"
+)
+(uid "0_6e6_i2eonilu_-otg"))
+($9 491 < z8kq45_85r_iascddog_-p93 "getIs1d" 459
+(name "getIs1d"
+)
+(uid "z8kq45_85r_iascddog_-p93")
+(isQuery true))
+($8 492 < z8kq45_85r_iascddog_-p92 "documentation" 491
+(name "documentation"
+)
+(value "getter for derived attribute is1d"
+)
+(uid "z8kq45_85r_iascddog_-p92"))
+($8 493 < z8kq45_85r_iascddog_-p91 "opType" 491
+(name "opType"
+)
+(value "get"
+)
+(uid "z8kq45_85r_iascddog_-p91"))
+($8 494 < z8kq45_85r_iascddog_-p90 "code:python" 491
+(name "code:python"
+)
+(value "result = (self.axisCodes and self.axisCodes[1] == 'intensity')"
+)
+(uid "z8kq45_85r_iascddog_-p90"))
+($8 495 < z8kq45_85r_iascddog_-p7d "guid" 491
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:26:36_00001"
+)
+(uid "z8kq45_85r_iascddog_-p7d"))
+($9 496 < 0_6e6_i2eonilu_-otf "disconnect" 459
+(name "disconnect"
+)
+(uid "0_6e6_i2eonilu_-otf"))
+($8 497 < 0_6e6_i2eonilu_-ote "documentation" 496
+(name "documentation"
+)
+(value "Disconnect module from NmrProject and windows, for inactivation, storage, and exchange. NOT IN USE"
+)
+(uid "0_6e6_i2eonilu_-ote"))
+($8 498 < 0_6e6_i2eonilu_-otd "opType" 496
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-otd"))
+($8 499 < 0_6e6_i2eonilu_-otc "code:python" 496
+(name "code:python"
+)
+(value "# disconnect windows"
+"window = self.window"
+"if window is not None:"
+"  self.windowId= window.serial"
+"  self.window = None"
+""
+"# disconnect resonanceGroup"
+"resonanceGroup = self.resonanceGroup"
+"if resonanceGroup is not None:"
+"  self.resonanceGroupSerial = resonanceGroup.serial"
+"self.resonanceGroup = None"
+""
+"# disconnect Axis.resonances"
+"for axis in self.axes:"
+"  axis.resonanceSerials = [x.serial for x in axis.resonances]"
+"  axis.resonances = ()"
+""
+"# Disconnect SpectrumView and descendants"
+"for spectrumView in self.spectrumViews:"
+"  dataSource = spectrumView.dataSource"
+"  spectrumView.__dict__['dataSource'] = None"
+"  if dataSource is not None:"
+"    spectrumView.experimentType = dataSource.experiment.experimentType"
+"  "
+"  for peakListView in spectrumView.peakListViews:"
+"    peakListView.peakList = None"
+"    for peakView in peakListView.peakViews:"
+"      peakView.delete()"
+""
+"undo = self.root._undo"
+"if undo is not None:"
+"   undo.newItem(self.reconnect, self.disconnect, undoArgs=(window,))"
+)
+(uid "0_6e6_i2eonilu_-otc"))
+($8 500 < 0_6e6_i2eonilu_-otb "guid" 496
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:49:17_00007"
+)
+(uid "0_6e6_i2eonilu_-otb"))
+($7 501 < 0_6e6_i2eonilu_-ota "resonanceGroupSerial" 459
+(name "resonanceGroupSerial"
+)
+(uid "0_6e6_i2eonilu_-ota"))
+($8 502 < 0_6e6_i2eonilu_-ot9 "documentation" 501
+(name "documentation"
+)
+(value "Serial number of attached resonanceGroup. Used to store resonanceGroup liink while the task is detached."
+)
+(uid "0_6e6_i2eonilu_-ot9"))
+($8 503 < 0_6e6_i2eonilu_-ot8 "guid" 501
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:49:17_00006"
+)
+(uid "0_6e6_i2eonilu_-ot8"))
+($9 504 < 0_6e6_i2eonilu_-ot7 "reconnect#Window1" 459
+(name "reconnect"
+)
+(uid "0_6e6_i2eonilu_-ot7"))
+($10 505 < 0_6e6_i2eonilu_-ot6 "window" 504
+(name "window"
+)
+(uid "0_6e6_i2eonilu_-ot6"))
+($8 506 < 0_6e6_i2eonilu_-ot5 "guid" 505
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:49:17_00009"
+)
+(uid "0_6e6_i2eonilu_-ot5"))
+($8 507 < 0_6e6_i2eonilu_-ot4 "documentation" 504
+(name "documentation"
+)
+(value "Reconnect Module to Nmr data and window, assuming that the NmrProject data fit. Data that do not fit are removed (except for SpectrumViews)  NOT IN USE"
+)
+(uid "0_6e6_i2eonilu_-ot4"))
+($8 508 < 0_6e6_i2eonilu_-ot3 "opType" 504
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-ot3"))
+($8 509 < 0_6e6_i2eonilu_-ot2 "code:python" 504
+(name "code:python"
+)
+(value "# Reset window ID."
+"self.windowId = window.serial"
+""
+"# Reconnect NMR data"
+"nmrProject = self.task.nmrProject"
+""
+"resonanceGroup = nmrProject.findFirstResonanceGroup(serial=self.resonanceGroupSerial)"
+"if resonanceGroup is None:"
+"  self.resonanceGroupSerial = None"
+""
+"for axis in self.axes:"
+"  ll = [nmrProject.findFirstResonance(serial=x) for x in axis.resonanceSerials]"
+"  resonances = [x for x in ll if x is not None]"
+"  axis.resonances = resonances"
+"  axis.resonanceSerials = [x.serial for x in resonances]"
+""
+"for spectrumView in self.spectrumViews:"
+"  for experiment in nmrProject.sortedExperiments():"
+"    dataSources = experiment.findAllDataSources(name=spectrumView.spectrumName)"
+"    if dataSources:"
+"      dataSource = list(dataSources)[0]"
+"      spectrumView.dataSource = dataSource"
+"      break"
+"  else:"
+"    experiment = nmrProject.findFirstExperiment(experimentType=spectrumView.experimentType)"
+"    if experiment is not None:"
+"      dataSource = experiment.findFirstDataSource()"
+"      spectrumView.__dict__['dataSource'] = dataSource"
+""
+"      # NBNB TBD We must remap dimensionOrdering, "
+"      # in case dimensions are ordered differnetly in the dataSource"
+""
+"  for peakListView in spectrumView.peakListViews:"
+"    peakList = dataSource.findFirstPeakList(serial=peakListView.peakListSerial)"
+"    if peakList is None:"
+"      peakListView.delete()"
+"    else:"
+"      peakListView.peakList = peakList"
+""
+"undo = self.root._undo"
+"if undo is not None:"
+"   undo.newItem(self.disconnect, self.reconnect, redoArgs=(window,))"
+)
+(uid "0_6e6_i2eonilu_-ot2"))
+($8 510 < 0_6e6_i2eonilu_-ot1 "guid" 504
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-10-13:49:17_00008"
+)
+(uid "0_6e6_i2eonilu_-ot1"))
+($9 511 < 0_6e6_i2eonilu_-ot0 "copyToTask#GuiTask#NmrProject" 459
+(name "copyToTask"
+)
+(uid "0_6e6_i2eonilu_-ot0"))
+($10 512 < 0_6e6_i2eonilu_-osz "newTask" 511
+(name "newTask"
+)
+(uid "0_6e6_i2eonilu_-osz"))
+($8 513 < 0_6e6_i2eonilu_-osy "guid" 512
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-11-18:25:59_00006"
+)
+(uid "0_6e6_i2eonilu_-osy"))
+($10 514 < 0_6e6_i2eonilu_-osx "nmrProject" 511
+(name "nmrProject"
+)
+(uid "0_6e6_i2eonilu_-osx"))
+($8 515 < 0_6e6_i2eonilu_-osw "guid" 514
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-11-18:29:24_00001"
+)
+(uid "0_6e6_i2eonilu_-osw"))
+($8 516 < 0_6e6_i2eonilu_-osv "opType" 511
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-osv"))
+($8 517 < 0_6e6_i2eonilu_-osu "code:python" 511
+(name "code:python"
+)
+(value "from ccpnmodel.ccpncore.lib import CopyData"
+"# "
+"newModule = CopyData.copySubTree(self, newTask)"
+""
+"# remove links that cannot be fixed"
+"newModule.resonanceGroupSerial = 0"
+"for axis in newModule.axes:"
+"  axis.resonanceSerials = ()"
+"for spectrumView in newModule.spectrumViews:"
+"  for peakListView in spectrumView.peakListViews:"
+"    for peakView in peakListView.peakViews:"
+"      peakView.delete()"
+""
+"# reconnect where possible"
+"for spectrumView in newModule.sortedSpectrumViews:"
+"  newExperiment = nmrProject.findFirstExperiment(name=spectrumView.experimentName)"
+"  if newExperiment is not None:"
+"    newDataSource = newExperiment.findFirstDataSource(serial=self.dataSourceSerial)"
+"    if newDataSource is None:"
+"      # Assume that the serials are different, and take the first DataSource you find"
+"      # NBNB TBD Heuristic, will break for multiple DataSources"
+"      newDataSource = newExperiment.findFirstDataSource()"
+"      if newDataSource is not None:"
+"        oldSpectrumView = spectrumView"
+"        spectrumView = CopyData.copySubTree(spectrumView, newTask, topObjectParameters={'dataSourceSerial':newDataSource.serial})"
+"        oldSpectrumView.delete()"
+"        peakListViews = spectrumView.sortedPeakListViews()"
+"        peakLists = newDataSource.sortedPeakLists()"
+"        if any(x for x in peakListViews if newDataSource.findFirstPeakList(x.peakListSerial) is None):"
+"          # Peak list serials do not match "
+"          if peakLists and len(peakListViews) == 1:"
+"            # This is the only case we want to deal with for now"
+"            newPeakListView = CopyData.copySubTree(peakListViews[0], spectrumView, topObjectParameters={'peakListSerial':peakLists[0].serial})"
+)
+(uid "0_6e6_i2eonilu_-osu"))
+($8 518 < 0_6e6_i2eonilu_-ost "guid" 511
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-11-18:25:59_00005"
+)
+(uid "0_6e6_i2eonilu_-ost"))
+($8 519 < ajvq9s_joo_ipq2z8si_-p91 "documentation" 511
+(name "documentation"
+)
+(value "Copy Module to target task.  NOT IN USE"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p91"))
+($7 520 < z8kq45_85r_iascddog_-p96 "is1d" 459
+(changeability "frozen")
+(name "is1d"
+)
+(uid "z8kq45_85r_iascddog_-p96")
+(multiplicity "1"))
+($8 521 < z8kq45_85r_iascddog_-p95 "documentation" 520
+(name "documentation"
+)
+(value "Is this a 1D display?"
+)
+(uid "z8kq45_85r_iascddog_-p95"))
+($8 522 < z8kq45_85r_iascddog_-p94 "isDerived" 520
+(name "isDerived"
+)
+(value "True"
+)
+(uid "z8kq45_85r_iascddog_-p94"))
+($8 523 < z8kq45_85r_iascddog_-p7l "guid" 520
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:53_00005"
+)
+(uid "z8kq45_85r_iascddog_-p7l"))
+($7 524 < z8kq45_85r_iascddog_-p8z "stripType" 459
+(changeability "frozen")
+(name "stripType"
+)
+(uid "z8kq45_85r_iascddog_-p8z")
+(multiplicity "1"))
+($8 525 < z8kq45_85r_iascddog_-p8y "documentation" 524
+(name "documentation"
+)
+(value "Strip type ('Free', or 'Bound')"
+)
+(uid "z8kq45_85r_iascddog_-p8y"))
+($8 526 < z8kq45_85r_iascddog_-p8x "isAutomatic" 524
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "z8kq45_85r_iascddog_-p8x"))
+($8 527 < z8kq45_85r_iascddog_-p7m "guid" 524
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:53_00006"
+)
+(uid "z8kq45_85r_iascddog_-p7m"))
+($7 528 < ajvq9s_joo_ipq2z8si_-p8a "moduleType" 459
+(initialValue "SpectrumDisplay"
+)
+(changeability "frozen")
+(name "moduleType"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8a")
+(multiplicity "1"))
+($8 529 < ajvq9s_joo_ipq2z8si_-p84 "guid" 528
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:58_00001"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p84"))
+($11 530 < 0_6e6_i2eonilu_-oss "#<anon> (SpectrumDisplay, Strip)##," 459
+(name "")
+(uid "0_6e6_i2eonilu_-oss")
+(isAbstract true))
+($12 531 < 0_6e6_i2eonilu_-osr "#0" 530
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-osr")
+(multiplicity "1"))
+($8 532 < 0_6e6_i2eonilu_-osq "guid" 531
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00003"
+)
+(uid "0_6e6_i2eonilu_-osq"))
+($12 533 < 0_6e6_i2eonilu_-osp "#1" 530
+(uid "0_6e6_i2eonilu_-osp")
+(multiplicity "*"))
+($8 534 < 0_6e6_i2eonilu_-oso "guid" 533
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00004"
+)
+(uid "0_6e6_i2eonilu_-oso"))
+($11 535 < 0_6e6_i2eonilu_-osn "#<anon> (SpectrumDisplay, Strip)##,orderedStrips" 459
+(name "")
+(uid "0_6e6_i2eonilu_-osn"))
+($12 536 < 0_6e6_i2eonilu_-osm "#0" 535
+(uid "0_6e6_i2eonilu_-osm")
+(isNavigable false))
+($12 537 < 0_6e6_i2eonilu_-osl "orderedStrips#1" 535
+(isOrdered true)
+(name "orderedStrips"
+)
+(uid "0_6e6_i2eonilu_-osl")
+(multiplicity "*"))
+($8 538 < 0_6e6_i2eonilu_-osk "documentation" 537
+(name "documentation"
+)
+(value "Strips in current display order"
+)
+(uid "0_6e6_i2eonilu_-osk"))
+($8 539 < 0_6e6_i2eonilu_-osj "baseName" 537
+(name "baseName"
+)
+(value "orderedStrip"
+)
+(uid "0_6e6_i2eonilu_-osj"))
+($8 540 < 0_6e6_i2eonilu_-osi "guid" 537
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00005"
+)
+(uid "0_6e6_i2eonilu_-osi"))
+($8 541 < 0_6e6_i2eonilu_-osh "isDerived" 535
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-osh"))
+($13 542 < 0_6e6_i2eonilu_-osg "#<anon> (SpectrumDisplay, Module)" 459
+(uid "0_6e6_i2eonilu_-osg"))
+($11 543 < 0_6e6_i2eonilu_-osf "#<anon> (SpectrumDisplay, SpectrumView)##," 459
+(name "")
+(uid "0_6e6_i2eonilu_-osf"))
+($12 544 < 0_6e6_i2eonilu_-ose "#0" 543
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-ose")
+(multiplicity "1"))
+($8 545 < 0_6e6_i2eonilu_-osd "guid" 544
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00006"
+)
+(uid "0_6e6_i2eonilu_-osd"))
+($12 546 < 0_6e6_i2eonilu_-osc "#1" 543
+(uid "0_6e6_i2eonilu_-osc")
+(multiplicity "*"))
+($8 547 < 0_6e6_i2eonilu_-osb "guid" 546
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00007"
+)
+(uid "0_6e6_i2eonilu_-osb"))
+($11 548 < 0_6e6_i2eonilu_-osa "#<anon> (SpectrumDisplay, ResonanceGroup)##," 459
+(name "")
+(uid "0_6e6_i2eonilu_-osa"))
+($12 549 < 0_6e6_i2eonilu_-os9 "#0" 548
+(uid "0_6e6_i2eonilu_-os9")
+(multiplicity "*"))
+($8 550 < 0_6e6_i2eonilu_-os8 "documentation" 549
+(name "documentation"
+)
+(value "Spectrum displays where ResonanceGroup is attached"
+)
+(uid "0_6e6_i2eonilu_-os8"))
+($8 551 < 0_6e6_i2eonilu_-os7 "guid" 549
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00008"
+)
+(uid "0_6e6_i2eonilu_-os7"))
+($12 552 < 0_6e6_i2eonilu_-os6 "#1" 548
+(uid "0_6e6_i2eonilu_-os6"))
+($8 553 < 0_6e6_i2eonilu_-os5 "documentation" 552
+(name "documentation"
+)
+(value "ResonanceGroup attached to SpectrumDisplay"
+)
+(uid "0_6e6_i2eonilu_-os5"))
+($8 554 < 0_6e6_i2eonilu_-os4 "guid" 552
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00009"
+)
+(uid "0_6e6_i2eonilu_-os4"))
+($11 555 < 0_6e6_i2eonilu_-os3 "#<anon> (SpectrumDisplay, Axis)##,axes" 459
+(name "")
+(uid "0_6e6_i2eonilu_-os3"))
+($12 556 < 0_6e6_i2eonilu_-os2 "#0" 555
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-os2")
+(multiplicity "1"))
+($8 557 < 0_6e6_i2eonilu_-os1 "guid" 556
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00010"
+)
+(uid "0_6e6_i2eonilu_-os1"))
+($12 558 < 0_6e6_i2eonilu_-os0 "axes#1" 555
+(name "axes"
+)
+(uid "0_6e6_i2eonilu_-os0")
+(multiplicity "*"))
+($8 559 < 0_6e6_i2eonilu_-orz "baseName" 558
+(name "baseName"
+)
+(value "axis"
+)
+(uid "0_6e6_i2eonilu_-orz"))
+($8 560 < 0_6e6_i2eonilu_-ory "guid" 558
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00011"
+)
+(uid "0_6e6_i2eonilu_-ory"))
+($11 561 < 0_6e6_i2eonilu_-orx "#<anon> (SpectrumDisplay, Axis)##,orderedAxes" 459
+(name "")
+(uid "0_6e6_i2eonilu_-orx"))
+($12 562 < 0_6e6_i2eonilu_-orw "#0" 561
+(uid "0_6e6_i2eonilu_-orw")
+(isNavigable false))
+($12 563 < 0_6e6_i2eonilu_-orv "orderedAxes#1" 561
+(isOrdered true)
+(name "orderedAxes"
+)
+(uid "0_6e6_i2eonilu_-orv")
+(multiplicity "*"))
+($8 564 < 0_6e6_i2eonilu_-oru "baseName" 563
+(name "baseName"
+)
+(value "orderedAxis"
+)
+(uid "0_6e6_i2eonilu_-oru"))
+($8 565 < 0_6e6_i2eonilu_-ort "guid" 563
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-13:11:24_00001"
+)
+(uid "0_6e6_i2eonilu_-ort"))
+($8 566 < 0_6e6_i2eonilu_-ors "isDerived" 561
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ors"))
+($13 567 < 0_6e6_i2eonilu_-orr "#<anon> (SpectrumDisplay, AxisArea)" 459
+(uid "0_6e6_i2eonilu_-orr"))
+($8 568 < 0_6e6_i2eonilu_-orq "documentation" 459
+(name "documentation"
+)
+(value "Abstract superclass for All SpectrumDisplay."
+"Either resonancGroup or resonanceGroupSerial can be passed in at creation time"
+)
+(uid "0_6e6_i2eonilu_-orq"))
+($8 569 < 0_6e6_i2eonilu_-orp "guid" 459
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00005"
+)
+(uid "0_6e6_i2eonilu_-orp"))
+($14 570 < z8kq45_85r_iascddog_-p97 "only_Y_axis_can_be_intensity" 459
+(name "only_Y_axis_can_be_intensity"
+)
+(uid "z8kq45_85r_iascddog_-p97")
+(body "code:python"
+"_"
+"axisCodes = self.axisCodes"
+"isValid = ('intensity' not in axisCodes[:1] and 'intensity' not in axisCodes[2:])"
+))
+($8 571 < z8kq45_85r_iascddog_-p7k "guid" 570
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:49_00001"
+)
+(uid "z8kq45_85r_iascddog_-p7k"))
+($6 572 < 0_6e6_i2eonilu_-oro "Strip" 1
+(name "Strip"
+)
+(uid "0_6e6_i2eonilu_-oro")
+(isAbstract true))
+($7 573 < 0_6e6_i2eonilu_-orn "serial" 572
+(changeability "frozen")
+(name "serial"
+)
+(uid "0_6e6_i2eonilu_-orn")
+(multiplicity "1"))
+($8 574 < 0_6e6_i2eonilu_-orm "isAutomatic" 573
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-orm"))
+($8 575 < 0_6e6_i2eonilu_-orl "guid" 573
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-12:31:24_00002"
+)
+(uid "0_6e6_i2eonilu_-orl"))
+($7 576 < 0_6e6_i2eonilu_-ork "index" 572
+(changeability "frozen")
+(name "index"
+)
+(uid "0_6e6_i2eonilu_-ork")
+(multiplicity "1"))
+($8 577 < 0_6e6_i2eonilu_-orj "documentation" 576
+(name "documentation"
+)
+(value "Index of strip in strip ordering, starting at zero, set automatically on object creation. New strips are added at the end of the list. Indices are reset when strips are deleted, by the Strip.moveTo(newIndex) command, and when the orderedStrips link is set."
+)
+(uid "0_6e6_i2eonilu_-orj"))
+($8 578 < 0_6e6_i2eonilu_-ori "isAutomatic" 576
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ori"))
+($8 579 < 0_6e6_i2eonilu_-orh "guid" 576
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00016"
+)
+(uid "0_6e6_i2eonilu_-orh"))
+($9 580 < 0_6e6_i2eonilu_-org "getOrderedAxes" 572
+(name "getOrderedAxes"
+)
+(uid "0_6e6_i2eonilu_-org")
+(isQuery true))
+($8 581 < 0_6e6_i2eonilu_-orf "opType" 580
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-orf"))
+($8 582 < 0_6e6_i2eonilu_-ore "code:python" 580
+(name "code:python"
+)
+(value "display = self.spectrumDisplay"
+"axisOrder = self.axisOrder"
+"stripDirection = display.stripDirection"
+"if stripDirection is None:"
+"  result = tuple(display.findFirstAxis(code=x) for x in axisOrder)"
+"else:"
+"  result = []"
+"  stripSerial = self.serial"
+"  index = 'ZZZXY'.index(stripDirection)"
+"  for ii,code in enumerate(axisOrder):"
+"    if ii == index and index in (0, 1):"
+"      result.append(display.findFirstAxis(code=code))"
+"    else:"
+"      axis = display.findFirstAxis(code=code, stripSerial=stripSerial)"
+"      if axis is not None:"
+"        result.append(axis)"
+"      else:"
+"        # get this first axis if stripSerial axis not found"
+"        result.append(display.findFirstAxis(code=code))"
+"  result = tuple(result)"
+)
+(uid "0_6e6_i2eonilu_-ore"))
+($8 583 < 0_6e6_i2eonilu_-ord "guid" 580
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00020"
+)
+(uid "0_6e6_i2eonilu_-ord"))
+($9 584 < 0_6e6_i2eonilu_-orc "setOrderedAxes" 572
+(name "setOrderedAxes"
+)
+(uid "0_6e6_i2eonilu_-orc"))
+($8 585 < 0_6e6_i2eonilu_-orb "documentation" 584
+(name "documentation"
+)
+(value "setter for derived link orderedAxes"
+)
+(uid "0_6e6_i2eonilu_-orb"))
+($8 586 < 0_6e6_i2eonilu_-ora "opType" 584
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-ora"))
+($8 587 < 0_6e6_i2eonilu_-or9 "code:python" 584
+(name "code:python"
+)
+(value "self.axisOrder = [(x and x.code) for x in values]"
+"# The (x and x.code) trick gives None if x is None, x.code otherwise."
+)
+(uid "0_6e6_i2eonilu_-or9"))
+($8 588 < 0_6e6_i2eonilu_-or8 "guid" 584
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-11:09:17_00002"
+)
+(uid "0_6e6_i2eonilu_-or8"))
+($9 589 < 0_6e6_i2eonilu_-or2 "clone##Strip" 572
+(name "clone"
+)
+(uid "0_6e6_i2eonilu_-or2"))
+($10 590 < 0_6e6_i2eonilu_-or1 "result" 589
+(name "result"
+)
+(kind "return")
+(uid "0_6e6_i2eonilu_-or1"))
+($8 591 < 0_6e6_i2eonilu_-or0 "guid" 590
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-12:31:24_00003"
+)
+(uid "0_6e6_i2eonilu_-or0"))
+($8 592 < 0_6e6_i2eonilu_-oqz "documentation" 589
+(name "documentation"
+)
+(value "Make duplicate of strip and place it as the last ordered strip."
+)
+(uid "0_6e6_i2eonilu_-oqz"))
+($8 593 < 0_6e6_i2eonilu_-oqy "opType" 589
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-oqy"))
+($8 594 < 0_6e6_i2eonilu_-oqx "code:python" 589
+(name "code:python"
+)
+(value "from ccpnmodel.ccpncore.lib import CopyData"
+"spectrumDisplay = self.spectrumDisplay"
+""
+"stripSerial = spectrumDisplay.__dict__['_serialDict']['strips'] + 1"
+"for axis in spectrumDisplay.findAllAxes(stripSerial=self.serial):"
+"  CopyData.copySubTree(axis, spectrumDisplay, maySkipCrosslinks=True, topObjectParameters={'stripSerial': stripSerial})"
+"for view in spectrumDisplay.findAllSpectrumViews(stripSerial=self.serial):"
+"  CopyData.copySubTree(view, spectrumDisplay, maySkipCrosslinks=True, topObjectParameters={'stripSerial': stripSerial})"
+""
+"makeStrip = getattr(spectrumDisplay, 'new'+self.className)"
+"if 'Free' in self.className:"
+"  result = makeStrip(axisCodes=self.axisCodes, axisOrder=self.axisOrder)"
+"else:"
+"  result = makeStrip(axisOrder=self.axisOrder)"
+""
+"undo = self.root._undo"
+"if undo is not None:"
+"   undo.newItem(result.delete, self.clone)"
+)
+(uid "0_6e6_i2eonilu_-oqx"))
+($8 595 < 0_6e6_i2eonilu_-oqw "guid" 589
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:53:34_00019"
+)
+(uid "0_6e6_i2eonilu_-oqw"))
+($9 596 < 0_6e6_i2eonilu_-oqv "moveTo#Int1" 572
+(name "moveTo"
+)
+(uid "0_6e6_i2eonilu_-oqv"))
+($10 597 < 0_6e6_i2eonilu_-oqu "newIndex" 596
+(name "newIndex"
+)
+(uid "0_6e6_i2eonilu_-oqu"))
+($8 598 < 0_6e6_i2eonilu_-oqt "guid" 597
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-12:31:24_00005"
+)
+(uid "0_6e6_i2eonilu_-oqt"))
+($8 599 < 0_6e6_i2eonilu_-oqs "documentation" 596
+(name "documentation"
+)
+(value "Move strip in stripOrder to position determined by newIndex"
+)
+(uid "0_6e6_i2eonilu_-oqs"))
+($8 600 < 0_6e6_i2eonilu_-oqr "opType" 596
+(name "opType"
+)
+(value "other"
+)
+(uid "0_6e6_i2eonilu_-oqr"))
+($8 601 < 0_6e6_i2eonilu_-oqq "code:python" 596
+(name "code:python"
+)
+(value "if not isinstance(newIndex, int) or newIndex < 0:"
+"  raise ApiError(\"Parameter to moveTo function is not a non-negative integer: %s\" % newIndex)"
+""
+"ii = 0"
+"oldIndex = self.index"
+"for strip in self.spectrumDisplay.orderedStrips:"
+"  if strip is self:"
+"    strip.__dict__['index'] = newIndex"
+"    continue"
+"  else:"
+"    if ii == newIndex:"
+"      ii += 1"
+"    strip.__dict__['index'] = ii"
+"    ii += 1"
+""
+"undo = self.root._undo"
+"if undo is not None:"
+"  undo.newItem(self.moveTo, self.moveTo, undoArgs=(oldIndex,), redoArgs=("
+"newIndex,))  "
+)
+(uid "0_6e6_i2eonilu_-oqq"))
+($8 602 < 0_6e6_i2eonilu_-oqp "guid" 596
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-12:31:24_00004"
+)
+(uid "0_6e6_i2eonilu_-oqp"))
+($9 603 < 0_jd_i37kgip4_-p8x "getSpectrumViews" 572
+(name "getSpectrumViews"
+)
+(uid "0_jd_i37kgip4_-p8x")
+(isQuery true))
+($8 604 < 0_jd_i37kgip4_-p8w "documentation" 603
+(name "documentation"
+)
+(value "getter for derived link spectrumViews"
+)
+(uid "0_jd_i37kgip4_-p8w"))
+($8 605 < 0_jd_i37kgip4_-p8v "opType" 603
+(name "opType"
+)
+(value "get"
+)
+(uid "0_jd_i37kgip4_-p8v"))
+($8 606 < 0_jd_i37kgip4_-p8l "code:python" 603
+(name "code:python"
+)
+(value "result = tuple(x.spectrumView for x in self.sortedStripSpectrumViews() )"
+)
+(uid "0_jd_i37kgip4_-p8l"))
+($8 607 < 0_jd_i37kgip4_-p8k "guid" 603
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-12-02-18:39:42_00005"
+)
+(uid "0_jd_i37kgip4_-p8k"))
+($11 608 < 0_6e6_i2eonilu_-oqj "#<anon> (Strip, Axis)##,orderedAxes" 572
+(name "")
+(uid "0_6e6_i2eonilu_-oqj"))
+($12 609 < 0_6e6_i2eonilu_-oqi "#0" 608
+(isOrdered true)
+(changeability "frozen")
+(uid "0_6e6_i2eonilu_-oqi")
+(multiplicity "*"))
+($8 610 < 0_6e6_i3a1koxz_-p98 "documentation" 609
+(name "documentation"
+)
+(value "Strips that use Axis, in strip display order"
+)
+(uid "0_6e6_i3a1koxz_-p98"))
+($8 611 < 0_6e6_i3a4wtx1_-p97 "guid" 609
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-12-04-13:20:54_00002"
+)
+(uid "0_6e6_i3a4wtx1_-p97"))
+($12 612 < 0_6e6_i2eonilu_-oqh "orderedAxes#1" 608
+(isOrdered true)
+(name "orderedAxes"
+)
+(uid "0_6e6_i2eonilu_-oqh")
+(multiplicity "*"))
+($8 613 < 0_6e6_i2eonilu_-oqg "baseName" 612
+(name "baseName"
+)
+(value "orderedAxis"
+)
+(uid "0_6e6_i2eonilu_-oqg"))
+($8 614 < 0_6e6_i2eonilu_-oqf "guid" 612
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-05-13:11:24_00002"
+)
+(uid "0_6e6_i2eonilu_-oqf"))
+($8 615 < 0_6e6_i2eonilu_-oqe "isDerived" 608
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-oqe"))
+($13 616 < 0_6e6_i2eonilu_-oqd "#<anon> (Strip, DataObject)" 572
+(uid "0_6e6_i2eonilu_-oqd"))
+($13 617 < 0_6e6_i2eonilu_-oqc "#<anon> (Strip, AxisArea)" 572
+(uid "0_6e6_i2eonilu_-oqc"))
+($11 618 < 0_jd_i37kgip4_-p94 "#<anon> (Strip, SpectrumView)##," 572
+(name "")
+(uid "0_jd_i37kgip4_-p94"))
+($12 619 < 0_jd_i37kgip4_-p92 "#0" 618
+(changeability "frozen")
+(uid "0_jd_i37kgip4_-p92")
+(multiplicity "*"))
+($8 620 < 0_jd_i37kgip4_-p8y "documentation" 619
+(name "documentation"
+)
+(value "Strips that SpectrumView applies to"
+)
+(uid "0_jd_i37kgip4_-p8y"))
+($8 621 < 0_jd_i37kgip4_-p8h "guid" 619
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-12-02-18:39:42_00003"
+)
+(uid "0_jd_i37kgip4_-p8h"))
+($12 622 < 0_jd_i37kgip4_-p91 "#1" 618
+(changeability "frozen")
+(uid "0_jd_i37kgip4_-p91")
+(multiplicity "*"))
+($8 623 < 0_jd_i37kgip4_-p90 "documentation" 622
+(name "documentation"
+)
+(value "SpectrumViews showing spectra viewed in this strip"
+)
+(uid "0_jd_i37kgip4_-p90"))
+($8 624 < 0_jd_i37kgip4_-p8g "guid" 622
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-12-02-18:39:42_00004"
+)
+(uid "0_jd_i37kgip4_-p8g"))
+($8 625 < 0_jd_i37kgip4_-p8z "isDerived" 618
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_jd_i37kgip4_-p8z"))
+($11 626 < z8kq45_85r_iascddog_-p8d "#<anon> (Strip, StripSpectrumView)##," 572
+(name "")
+(uid "z8kq45_85r_iascddog_-p8d"))
+($12 627 < z8kq45_85r_iascddog_-p8b "#0" 626
+(changeability "frozen")
+(aggregation "composite")
+(uid "z8kq45_85r_iascddog_-p8b")
+(multiplicity "1"))
+($8 628 < z8kq45_85r_iascddog_-p7b "guid" 627
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:27:54_00001"
+)
+(uid "z8kq45_85r_iascddog_-p7b"))
+($12 629 < z8kq45_85r_iascddog_-p8a "#1" 626
+(uid "z8kq45_85r_iascddog_-p8a")
+(multiplicity "*"))
+($8 630 < z8kq45_85r_iascddog_-p7a "guid" 629
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:27:54_00002"
+)
+(uid "z8kq45_85r_iascddog_-p7a"))
+($11 631 < z8kq45_85r_iascddog_-p7y "#<anon> (Strip, StripAxis)##,stripAxes" 572
+(name "")
+(uid "z8kq45_85r_iascddog_-p7y"))
+($12 632 < z8kq45_85r_iascddog_-p7w "#0" 631
+(changeability "frozen")
+(aggregation "composite")
+(uid "z8kq45_85r_iascddog_-p7w")
+(multiplicity "1"))
+($8 633 < z8kq45_85r_iascddog_-p79 "guid" 632
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:27:54_00003"
+)
+(uid "z8kq45_85r_iascddog_-p79"))
+($12 634 < z8kq45_85r_iascddog_-p7v "stripAxes#1" 631
+(name "stripAxes"
+)
+(uid "z8kq45_85r_iascddog_-p7v")
+(multiplicity "*"))
+($8 635 < z8kq45_85r_iascddog_-p78 "guid" 634
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:27:54_00004"
+)
+(uid "z8kq45_85r_iascddog_-p78"))
+($8 636 < 0_6e6_ibm7lpuo_-p98 "baseName" 634
+(name "baseName"
+)
+(value "stripAxis"
+)
+(uid "0_6e6_ibm7lpuo_-p98"))
+($8 637 < 0_6e6_i2eonilu_-oqb "documentation" 572
+(name "documentation"
+)
+(value "Abstract superclass for display strips"
+)
+(uid "0_6e6_i2eonilu_-oqb"))
+($8 638 < 0_6e6_i2eonilu_-oqa "guid" 572
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00006"
+)
+(uid "0_6e6_i2eonilu_-oqa"))
+($8 639 < 0_6e6_i2eonilu_-oq9 "keyNames" 572
+(name "keyNames"
+)
+(value "serial"
+)
+(uid "0_6e6_i2eonilu_-oq9"))
+($14 640 < 0_6e6_i2eonilu_-oq8 "only_one_strip_in_non_strip_displays" 572
+(name "only_one_strip_in_non_strip_displays"
+)
+(uid "0_6e6_i2eonilu_-oq8")
+(body "code:python"
+"_"
+"not (self.index and self.spectrumDisplay.stripDirection is None)"
+))
+($8 641 < 0_6e6_i2eonilu_-oq7 "guid" 640
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00007"
+)
+(uid "0_6e6_i2eonilu_-oq7"))
+($6 642 < 0_6e6_i2eonilu_-opd "BoundDisplay" 1
+(name "BoundDisplay"
+)
+(uid "0_6e6_i2eonilu_-opd"))
+($7 643 < 0_jd_i5gruzzt_-p8v "axisCodes" 642
+(changeability "frozen")
+(name "axisCodes"
+)
+(uid "0_jd_i5gruzzt_-p8v")
+(multiplicity "2..*"))
+($8 644 < 0_jd_i5gruzzt_-p8u "baseName" 643
+(name "baseName"
+)
+(value "axisCode"
+)
+(uid "0_jd_i5gruzzt_-p8u"))
+($8 645 < 0_jd_i5gruzzt_-p8t "documentation" 643
+(name "documentation"
+)
+(value "Axis codes for display, in original (frozen) order"
+)
+(uid "0_jd_i5gruzzt_-p8t"))
+($8 646 < 0_jd_i5gruzzt_-p8h "guid" 643
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-01-28-15:29:03_00001"
+)
+(uid "0_jd_i5gruzzt_-p8h"))
+($7 647 < 0_6e6_i2eonilu_-opc "axisOrder" 642
+(name "axisOrder"
+)
+(uid "0_6e6_i2eonilu_-opc")
+(multiplicity "2..*"))
+($8 648 < 0_6e6_i2eonilu_-opb "guid" 647
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:42:29_00011"
+)
+(uid "0_6e6_i2eonilu_-opb"))
+($8 649 < 0_6e6_i2eonilu_-opa "baseName" 647
+(name "baseName"
+)
+(value "axisOrderItem"
+)
+(uid "0_6e6_i2eonilu_-opa"))
+($8 650 < 0_jd_i5gruzzt_-p8s "documentation" 647
+(name "documentation"
+)
+(value "Axis codes for display in current display order"
+)
+(uid "0_jd_i5gruzzt_-p8s"))
+($14 651 < 0_6e6_i2eonilu_-op9 "bound_axis_order_is_contained_in_axis_codes" 647
+(name "bound_axis_order_is_contained_in_axis_codes"
+)
+(uid "0_6e6_i2eonilu_-op9")
+(body "code:python"
+"_"
+"value in self.axisCodes"
+))
+($8 652 < 0_6e6_i2eonilu_-op8 "guid" 651
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:43:15_00001"
+)
+(uid "0_6e6_i2eonilu_-op8"))
+($9 653 < 0_63g_ijfjfa98_-p98 "setAxisOrder" 642
+(name "setAxisOrder"
+)
+(uid "0_63g_ijfjfa98_-p98"))
+($8 654 < 0_63g_ijfjfa98_-p97 "documentation" 653
+(name "documentation"
+)
+(value "Custom setter for axisOrder, to ensure strip axis is not changed for multistrip plots"
+)
+(uid "0_63g_ijfjfa98_-p97"))
+($8 655 < 0_63g_ijfjfa98_-p96 "opType" 653
+(name "opType"
+)
+(value "set"
+)
+(uid "0_63g_ijfjfa98_-p96"))
+($8 656 < 0_63g_ijfjfa98_-p95 "code:python" 653
+(name "code:python"
+)
+(value "if len(self.strips) > 1:"
+"  index = 'ZZZXY'.index(self.stripDirection)"
+"  if index in (0, 1) and values[index] != self.axisCodes[index]:"
+"    raise ValueError(\"Cannot change strip axis for multistrip display while reordering axes\")"
+"dataDict['axisOrder'] = values"
+)
+(uid "0_63g_ijfjfa98_-p95"))
+($8 657 < 0_63g_ijfjfa98_-p8z "guid" 653
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-01-15-11:25:46_00001"
+)
+(uid "0_63g_ijfjfa98_-p8z"))
+($13 658 < 0_6e6_i2eonilu_-op7 "#<anon> (BoundDisplay, SpectrumDisplay)" 642
+(uid "0_6e6_i2eonilu_-op7"))
+($11 659 < z8kq45_85r_iascddog_-p8q "#<anon> (BoundDisplay, BoundStrip)##spectrumDisplay,strips" 642
+(name "")
+(uid "z8kq45_85r_iascddog_-p8q"))
+($12 660 < z8kq45_85r_iascddog_-p8p "spectrumDisplay#0" 659
+(changeability "frozen")
+(aggregation "composite")
+(name "spectrumDisplay"
+)
+(uid "z8kq45_85r_iascddog_-p8p")
+(multiplicity "1"))
+($8 661 < z8kq45_85r_iascddog_-p7j "guid" 660
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:53_00001"
+)
+(uid "z8kq45_85r_iascddog_-p7j"))
+($12 662 < z8kq45_85r_iascddog_-p8o "strips#1" 659
+(name "strips"
+)
+(uid "z8kq45_85r_iascddog_-p8o")
+(multiplicity "*"))
+($8 663 < z8kq45_85r_iascddog_-p7i "guid" 662
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:53_00002"
+)
+(uid "z8kq45_85r_iascddog_-p7i"))
+($8 664 < z8kq45_85r_iascddog_-p74 "baseName" 662
+(name "baseName"
+)
+(value "strip"
+)
+(uid "z8kq45_85r_iascddog_-p74"))
+($8 665 < 0_6e6_i2eonilu_-op6 "documentation" 642
+(name "documentation"
+)
+(value "Superclass for non-free contour displays"
+)
+(uid "0_6e6_i2eonilu_-op6"))
+($8 666 < 0_6e6_i2eonilu_-op5 "guid" 642
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00009"
+)
+(uid "0_6e6_i2eonilu_-op5"))
+($8 667 < z8kq45_85r_iascddog_-p8w "constructorCode:python" 642
+(name "constructorCode:python"
+)
+(value "dataDict['stripType'] = 'Bound'"
+"if self.resonanceGroup is None:"
+"  nmrProject = self.topObject.nmrProject"
+"  if nmrProject is not None:"
+"    self.resonanceGroup = nmrProject.findFirstResonanceGroup(serial=self.resonanceGroupSerial)"
+"else:"
+"  self.resonanceGroupSerial = self.resonanceGroup.serial"
+)
+(uid "z8kq45_85r_iascddog_-p8w"))
+($6 668 < 0_6e6_i2eonilu_-oo4 "StripDirection" 1
+(name "StripDirection"
+)
+(uid "0_6e6_i2eonilu_-oo4"))
+($13 669 < 0_6e6_i2eonilu_-oo3 "#<anon> (StripDirection, Word)" 668
+(uid "0_6e6_i2eonilu_-oo3"))
+($8 670 < 0_6e6_i2eonilu_-oo2 "documentation" 668
+(name "documentation"
+)
+(value "Strip direction indicator: 'X' or 'Y'"
+)
+(uid "0_6e6_i2eonilu_-oo2"))
+($8 671 < 0_6e6_i2eonilu_-oo1 "isOpen" 668
+(name "isOpen"
+)
+(value "False"
+)
+(uid "0_6e6_i2eonilu_-oo1"))
+($8 672 < 0_6e6_i2eonilu_-oo0 "enumeration" 668
+(name "enumeration"
+)
+(value "('X', 'Y')"
+)
+(uid "0_6e6_i2eonilu_-oo0"))
+($8 673 < 0_6e6_i2eonilu_-onz "guid" 668
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00017"
+)
+(uid "0_6e6_i2eonilu_-onz"))
+($6 674 < 0_6e6_i2eonilu_-ony "BoundStrip" 1
+(name "BoundStrip"
+)
+(uid "0_6e6_i2eonilu_-ony"))
+($7 675 < 0_6e6_i2eonilu_-onx "axisCodes" 674
+(changeability "frozen")
+(name "axisCodes"
+)
+(uid "0_6e6_i2eonilu_-onx")
+(multiplicity "2..*"))
+($8 676 < 0_6e6_i2eonilu_-onw "isDerived" 675
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-onw"))
+($8 677 < 0_6e6_i2eonilu_-onv "guid" 675
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:43:15_00006"
+)
+(uid "0_6e6_i2eonilu_-onv"))
+($8 678 < 0_6e6_i2eonilu_-onu "baseName" 675
+(name "baseName"
+)
+(value "axisCode"
+)
+(uid "0_6e6_i2eonilu_-onu"))
+($7 679 < 0_6e6_i2eonilu_-ont "axisOrder" 674
+(name "axisOrder"
+)
+(uid "0_6e6_i2eonilu_-ont")
+(multiplicity "2..*"))
+($8 680 < 0_6e6_i2eonilu_-ons "isDerived" 679
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ons"))
+($8 681 < 0_6e6_i2eonilu_-onr "baseName" 679
+(name "baseName"
+)
+(value "axisOrderItem"
+)
+(uid "0_6e6_i2eonilu_-onr"))
+($8 682 < 0_6e6_i2eonilu_-onq "guid" 679
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:44:00_00001"
+)
+(uid "0_6e6_i2eonilu_-onq"))
+($9 683 < 0_6e6_i2eonilu_-onp "getAxisCodes" 674
+(name "getAxisCodes"
+)
+(uid "0_6e6_i2eonilu_-onp")
+(isQuery true))
+($8 684 < 0_6e6_i2eonilu_-ono "opType" 683
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-ono"))
+($8 685 < 0_6e6_i2eonilu_-onn "code:python" 683
+(name "code:python"
+)
+(value "result = self.spectrumDisplay.axisCodes"
+)
+(uid "0_6e6_i2eonilu_-onn"))
+($8 686 < 0_6e6_i2eonilu_-onm "guid" 683
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:44:00_00002"
+)
+(uid "0_6e6_i2eonilu_-onm"))
+($9 687 < 0_6e6_i2eonilu_-onl "getAxisOrder" 674
+(name "getAxisOrder"
+)
+(uid "0_6e6_i2eonilu_-onl")
+(isQuery true))
+($8 688 < 0_6e6_i2eonilu_-onk "opType" 687
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-onk"))
+($8 689 < 0_6e6_i2eonilu_-onj "documentation" 687
+(name "documentation"
+)
+(value "getter for derived attribute axisOrder"
+)
+(uid "0_6e6_i2eonilu_-onj"))
+($8 690 < 0_6e6_i2eonilu_-oni "code:python" 687
+(name "code:python"
+)
+(value "result = self.spectrumDisplay.axisOrder"
+)
+(uid "0_6e6_i2eonilu_-oni"))
+($8 691 < 0_6e6_i2eonilu_-onh "guid" 687
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:44:00_00003"
+)
+(uid "0_6e6_i2eonilu_-onh"))
+($9 692 < 0_6e6_i2eonilu_-ong "setAxisOrder" 674
+(name "setAxisOrder"
+)
+(uid "0_6e6_i2eonilu_-ong"))
+($8 693 < 0_6e6_i2eonilu_-onf "documentation" 692
+(name "documentation"
+)
+(value "setter for derived attribute axisOrder"
+)
+(uid "0_6e6_i2eonilu_-onf"))
+($8 694 < 0_6e6_i2eonilu_-one "opType" 692
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-one"))
+($8 695 < 0_6e6_i2eonilu_-ond "code:python" 692
+(name "code:python"
+)
+(value "self.spectrumDisplay.axisOrder = values"
+)
+(uid "0_6e6_i2eonilu_-ond"))
+($8 696 < 0_6e6_i2eonilu_-onc "guid" 692
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:44:00_00004"
+)
+(uid "0_6e6_i2eonilu_-onc"))
+($13 697 < 0_6e6_i2eonilu_-onb "#<anon> (BoundStrip, Strip)" 674
+(uid "0_6e6_i2eonilu_-onb"))
+($8 698 < 0_6e6_i2eonilu_-ona "documentation" 674
+(name "documentation"
+)
+(value "Bound strip for display"
+)
+(uid "0_6e6_i2eonilu_-ona"))
+($8 699 < 0_6e6_i2eonilu_-on9 "guid" 674
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00018"
+)
+(uid "0_6e6_i2eonilu_-on9"))
+($8 700 < z8kq45_85r_iascddog_-p8u "constructorCode:python" 674
+(name "constructorCode:python"
+)
+(value "# NB, len(parent.strips) is the number INCLUDING the present one at the poinit the code is executed."
+"dataDict['index'] = len(parent.strips) - 1"
+)
+(uid "z8kq45_85r_iascddog_-p8u"))
+($8 701 < z8kq45_85r_iascddog_-p8r "destructorCode:python" 674
+(name "destructorCode:python"
+)
+(value "spectrumDisplay = self.spectrumDisplay"
+"if len(spectrumDisplay.strips) <= 1 and spectrumDisplay not in objsToBeDeleted:"
+"  raise ApiError(\"Cannot delete last strip from a Display\")"
+"else:"
+"  # reset strip indices"
+"  index = self.index"
+"  ii = 0"
+"  for strip in self.spectrumDisplay.orderedStrips:"
+"    if strip is not self:"
+"      strip.__dict__['index'] = ii"
+"      ii += 1"
+""
+"  # delete strip-specific objects"
+"  for axis in spectrumDisplay.findAllAxes(stripSerial=self.serial):"
+"    objsToBeChecked.append(axis)"
+"  for view in spectrumDisplay.findAllSpectrumViews(stripSerial=self.serial):"
+"    objsToBeChecked.append(view)"
+)
+(uid "z8kq45_85r_iascddog_-p8r"))
+($8 702 < z8kq45_85r_iath4r22_-p98 "postConstructorCode:python" 674
+(name "postConstructorCode:python"
+)
+(value "_undo = root._undo"
+"if _undo is not None:"
+"  _undo.increaseBlocking()"
+"try:"
+"  for axis in self.spectrumDisplay.axes:"
+"    if axis.stripSerial in (0, self.serial):"
+"      sa = self.newStripAxis(axis=axis)"
+"      objectsCreated.add(sa)"
+"  for view in self.spectrumDisplay.spectrumViews:"
+"    if view.stripSerial in (0, self.serial):"
+"      ssv = self.newStripSpectrumView(spectrumView=view)"
+"      objectsCreated.add(ssv)"
+"finally:"
+"  if _undo is not None:"
+"    _undo.decreaseBlocking()"
+)
+(uid "z8kq45_85r_iath4r22_-p98"))
+($14 703 < 0_6e6_i2eonilu_-on8 "axiscodes_same_as_parent_display" 674
+(name "axiscodes_same_as_parent_display"
+)
+(uid "0_6e6_i2eonilu_-on8")
+(body "code:python"
+"_"
+"self.axisCodes == self.spectrumDisplay.axisCodes"
+))
+($8 704 < 0_6e6_i2eonilu_-on7 "guid" 703
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00019"
+)
+(uid "0_6e6_i2eonilu_-on7"))
+($6 705 < 0_6e6_i2eonilu_-om3 "FreeDisplay" 1
+(name "FreeDisplay"
+)
+(uid "0_6e6_i2eonilu_-om3"))
+($7 706 < 0_jd_i5gruzzt_-p8r "axisCodes" 705
+(changeability "frozen")
+(name "axisCodes"
+)
+(uid "0_jd_i5gruzzt_-p8r")
+(multiplicity "*"))
+($8 707 < 0_jd_i5gruzzt_-p8q "documentation" 706
+(name "documentation"
+)
+(value "Axis codes for display in original (frozen) order. Derived from values for first strip"
+)
+(uid "0_jd_i5gruzzt_-p8q"))
+($8 708 < 0_jd_i5gruzzt_-p8p "isDerived" 706
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_jd_i5gruzzt_-p8p"))
+($8 709 < 0_jd_i5gruzzt_-p8n "baseName" 706
+(name "baseName"
+)
+(value "axisCode"
+)
+(uid "0_jd_i5gruzzt_-p8n"))
+($8 710 < 0_jd_i5gruzzt_-p8i "guid" 706
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-01-28-15:29:03_00002"
+)
+(uid "0_jd_i5gruzzt_-p8i"))
+($7 711 < 0_6e6_i2eonilu_-om2 "axisOrder" 705
+(name "axisOrder"
+)
+(uid "0_6e6_i2eonilu_-om2")
+(multiplicity "*"))
+($8 712 < 0_6e6_i2eonilu_-om1 "isDerived" 711
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-om1"))
+($8 713 < 0_6e6_i2eonilu_-om0 "guid" 711
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:06_00003"
+)
+(uid "0_6e6_i2eonilu_-om0"))
+($8 714 < 0_6e6_i2eonilu_-olz "baseName" 711
+(name "baseName"
+)
+(value "axisOrderItem"
+)
+(uid "0_6e6_i2eonilu_-olz"))
+($8 715 < 0_jd_i5gruzzt_-p8o "documentation" 711
+(name "documentation"
+)
+(value "Axis codes for display in current display order. Derived from values for first strip"
+)
+(uid "0_jd_i5gruzzt_-p8o"))
+($9 716 < 0_6e6_i2eonilu_-oly "getAxisOrder" 705
+(name "getAxisOrder"
+)
+(uid "0_6e6_i2eonilu_-oly")
+(isQuery true))
+($8 717 < 0_6e6_i2eonilu_-olx "documentation" 716
+(name "documentation"
+)
+(value "getter for derived attribute axisOrder"
+)
+(uid "0_6e6_i2eonilu_-olx"))
+($8 718 < 0_6e6_i2eonilu_-olw "opType" 716
+(name "opType"
+)
+(value "get"
+)
+(uid "0_6e6_i2eonilu_-olw"))
+($8 719 < 0_6e6_i2eonilu_-olv "code:python" 716
+(name "code:python"
+)
+(value "result = self.findFirstStrip(index=0).axisOrder"
+)
+(uid "0_6e6_i2eonilu_-olv"))
+($8 720 < 0_6e6_i2eonilu_-olu "guid" 716
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00001"
+)
+(uid "0_6e6_i2eonilu_-olu"))
+($9 721 < 0_6e6_i2eonilu_-olt "setAxisOrder" 705
+(name "setAxisOrder"
+)
+(uid "0_6e6_i2eonilu_-olt"))
+($8 722 < 0_6e6_i2eonilu_-ols "documentation" 721
+(name "documentation"
+)
+(value "setter for derived attribute axisOrder"
+)
+(uid "0_6e6_i2eonilu_-ols"))
+($8 723 < 0_6e6_i2eonilu_-olr "opType" 721
+(name "opType"
+)
+(value "set"
+)
+(uid "0_6e6_i2eonilu_-olr"))
+($8 724 < 0_6e6_i2eonilu_-olq "code:python" 721
+(name "code:python"
+)
+(value "self.findFirstStrip(index=0).axisOrder = values"
+)
+(uid "0_6e6_i2eonilu_-olq"))
+($8 725 < 0_6e6_i2eonilu_-olp "guid" 721
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:55_00002"
+)
+(uid "0_6e6_i2eonilu_-olp"))
+($9 726 < 0_jd_i5gruzzt_-p8m "getAxisCodes" 705
+(name "getAxisCodes"
+)
+(uid "0_jd_i5gruzzt_-p8m")
+(isQuery true))
+($8 727 < 0_jd_i5gruzzt_-p8l "documentation" 726
+(name "documentation"
+)
+(value "getter for derived attribute axisCodes."
+)
+(uid "0_jd_i5gruzzt_-p8l"))
+($8 728 < 0_jd_i5gruzzt_-p8k "opType" 726
+(name "opType"
+)
+(value "get"
+)
+(uid "0_jd_i5gruzzt_-p8k"))
+($8 729 < 0_jd_i5gruzzt_-p8j "code:python" 726
+(name "code:python"
+)
+(value "strip = self.findFirstStrip(index=0)"
+"result = () if strip is None else strip.axisCodes"
+)
+(uid "0_jd_i5gruzzt_-p8j"))
+($8 730 < 0_jd_i5gruzzt_-p8e "guid" 726
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-01-28-15:30:01_00001"
+)
+(uid "0_jd_i5gruzzt_-p8e"))
+($13 731 < 0_6e6_i2eonilu_-olo "#<anon> (FreeDisplay, SpectrumDisplay)" 705
+(uid "0_6e6_i2eonilu_-olo"))
+($11 732 < z8kq45_85r_iascddog_-p8k "#<anon> (FreeDisplay, FreeStrip)##spectrumDisplay,strips" 705
+(name "")
+(uid "z8kq45_85r_iascddog_-p8k"))
+($12 733 < z8kq45_85r_iascddog_-p8j "spectrumDisplay#0" 732
+(changeability "frozen")
+(aggregation "composite")
+(name "spectrumDisplay"
+)
+(uid "z8kq45_85r_iascddog_-p8j")
+(multiplicity "1"))
+($8 734 < z8kq45_85r_iascddog_-p7h "guid" 733
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:53_00003"
+)
+(uid "z8kq45_85r_iascddog_-p7h"))
+($12 735 < z8kq45_85r_iascddog_-p8i "strips#1" 732
+(name "strips"
+)
+(uid "z8kq45_85r_iascddog_-p8i")
+(multiplicity "*"))
+($8 736 < z8kq45_85r_iascddog_-p7g "guid" 735
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:53_00004"
+)
+(uid "z8kq45_85r_iascddog_-p7g"))
+($8 737 < z8kq45_85r_iascddog_-p73 "baseName" 735
+(name "baseName"
+)
+(value "strip"
+)
+(uid "z8kq45_85r_iascddog_-p73"))
+($8 738 < 0_6e6_i2eonilu_-oln "documentation" 705
+(name "documentation"
+)
+(value "Abstract strip display with independent spectrum display and axis settings for each strip"
+)
+(uid "0_6e6_i2eonilu_-oln"))
+($8 739 < 0_6e6_i2eonilu_-olm "guid" 705
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00029"
+)
+(uid "0_6e6_i2eonilu_-olm"))
+($8 740 < z8kq45_85r_iascddog_-p8v "constructorCode:python" 705
+(name "constructorCode:python"
+)
+(value "dataDict['stripType']  = 'Free'"
+""
+"if self.resonanceGroup is None:"
+"  nmrProject = self.topObject.nmrProject"
+"  if nmrProject is not None:"
+"    self.resonanceGroup = nmrProject.findFirstResonanceGroup(serial=self.resonanceGroupSerial)"
+"else:"
+"  self.resonanceGroupSerial = self.resonanceGroup.serial"
+)
+(uid "z8kq45_85r_iascddog_-p8v"))
+($6 741 < 0_6e6_i2eonilu_-oll "FreeStrip" 1
+(name "FreeStrip"
+)
+(uid "0_6e6_i2eonilu_-oll"))
+($7 742 < 0_6e6_i2eonilu_-olk "axisCodes" 741
+(changeability "frozen")
+(name "axisCodes"
+)
+(uid "0_6e6_i2eonilu_-olk")
+(multiplicity "2..*"))
+($8 743 < 0_6e6_i2eonilu_-olj "baseName" 742
+(name "baseName"
+)
+(value "axisCode"
+)
+(uid "0_6e6_i2eonilu_-olj"))
+($8 744 < 0_6e6_i2eonilu_-oli "guid" 742
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:44:49_00001"
+)
+(uid "0_6e6_i2eonilu_-oli"))
+($7 745 < 0_6e6_i2eonilu_-olf "axisOrder" 741
+(name "axisOrder"
+)
+(uid "0_6e6_i2eonilu_-olf")
+(multiplicity "2..*"))
+($8 746 < 0_6e6_i2eonilu_-ole "guid" 745
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:44:00_00007"
+)
+(uid "0_6e6_i2eonilu_-ole"))
+($8 747 < 0_6e6_i2eonilu_-old "baseName" 745
+(name "baseName"
+)
+(value "axisOrderItem"
+)
+(uid "0_6e6_i2eonilu_-old"))
+($14 748 < 0_6e6_i2eonilu_-olc "free_axis_order_codes_contained_in_axis_codes" 745
+(name "free_axis_order_codes_contained_in_axis_codes"
+)
+(uid "0_6e6_i2eonilu_-olc")
+(body "code:python"
+"_"
+"value in self.axisCodes"
+))
+($8 749 < 0_6e6_i2eonilu_-olb "guid" 748
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:46:06_00001"
+)
+(uid "0_6e6_i2eonilu_-olb"))
+($9 750 < 0_63g_ijfjfa98_-p94 "setAxisOrder" 741
+(name "setAxisOrder"
+)
+(uid "0_63g_ijfjfa98_-p94"))
+($8 751 < 0_63g_ijfjfa98_-p93 "code:python" 750
+(name "code:python"
+)
+(value "if len(self.strips) > 1:"
+"  index = 'ZZZXY'.index(self.spectrumDisplay.stripDirection)"
+"  if index in (0, 1) and values[index] != self.axisCodes[index]:"
+"    raise ValueError(\"Cannot change strip axis for multistrip display while reordering axes\")"
+"dataDict['axisOrder'] = values"
+)
+(uid "0_63g_ijfjfa98_-p93"))
+($8 752 < 0_63g_ijfjfa98_-p92 "documentation" 750
+(name "documentation"
+)
+(value "Custom setter for axisOrder, to ensure strip axis is not changed for multistrip plots"
+)
+(uid "0_63g_ijfjfa98_-p92"))
+($8 753 < 0_63g_ijfjfa98_-p91 "opType" 750
+(name "opType"
+)
+(value "set"
+)
+(uid "0_63g_ijfjfa98_-p91"))
+($8 754 < 0_63g_ijfjfa98_-p90 "guid" 750
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-01-15-11:25:46_00002"
+)
+(uid "0_63g_ijfjfa98_-p90"))
+($13 755 < 0_6e6_i2eonilu_-ol5 "#<anon> (FreeStrip, Strip)" 741
+(uid "0_6e6_i2eonilu_-ol5"))
+($8 756 < 0_6e6_i2eonilu_-okw "documentation" 741
+(name "documentation"
+)
+(value "Abstract superclass of FreeStrip1d and FreeStripNd"
+)
+(uid "0_6e6_i2eonilu_-okw"))
+($8 757 < 0_6e6_i2eonilu_-okv "guid" 741
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00030"
+)
+(uid "0_6e6_i2eonilu_-okv"))
+($8 758 < z8kq45_85r_iascddog_-p8s "constructorCode:python" 741
+(name "constructorCode:python"
+)
+(value "# NB, len(parent.strips) is the number INCLUDING the present one at the poinit the code is executed."
+"dataDict['index'] = len(parent.strips) - 1"
+)
+(uid "z8kq45_85r_iascddog_-p8s"))
+($8 759 < z8kq45_85r_iascddog_-p8m "destructorCode:python" 741
+(name "destructorCode:python"
+)
+(value "spectrumDisplay = self.spectrumDisplay"
+"if len(spectrumDisplay.strips) <= 1 and spectrumDisplay not in objsToBeDeleted:"
+"  raise ApiError(\"Cannot delete last strip from a Display\")"
+"else:"
+"  # reset strip indices"
+"  index = self.index"
+"  ii = 0"
+"  for strip in self.spectrumDisplay.orderedStrips:"
+"    if strip is not self:"
+"      strip.__dict__['index'] = ii"
+"      ii += 1"
+""
+"  # delete strip-specific objects"
+"  for axis in spectrumDisplay.findAllAxes(stripSerial=self.serial):"
+"    objsToBeChecked.append(axis)"
+"  for view in spectrumDisplay.findAllSpectrumViews(stripSerial=self.serial):"
+"    objsToBeChecked.append(view)"
+)
+(uid "z8kq45_85r_iascddog_-p8m"))
+($8 760 < z8kq45_85r_iath4r22_-p97 "postConstructorCode:python" 741
+(name "postConstructorCode:python"
+)
+(value "_undo = root._undo"
+"if _undo is not None:"
+"  _undo.increaseBlocking()"
+"try:"
+"  for axis in self.spectrumDisplay.axes:"
+"    if axis.stripSerial in (0, self.serial):"
+"      sa = self.newStripAxis(axis=axis)"
+"      objectsCreated.add(sa)"
+"finally:"
+"  if _undo is not None:"
+"    _undo.decreaseBlocking()"
+)
+(uid "z8kq45_85r_iath4r22_-p97"))
+($15 761 < 0_6e6_i2eonilu_-ok1 "#<anon> (Task, Nmr)" 1
+(uid "0_6e6_i2eonilu_-ok1"))
+($6 762 < 0_6e6_i2eonilu_-ok0 "IntensityAxis" 1
+(name "IntensityAxis"
+)
+(uid "0_6e6_i2eonilu_-ok0"))
+($7 763 < 0_6e6_i2eonilu_-ojz "code" 762
+(initialValue "intensity"
+)
+(changeability "frozen")
+(name "code"
+)
+(uid "0_6e6_i2eonilu_-ojz")
+(multiplicity "1"))
+($8 764 < 0_6e6_i2eonilu_-ojy "guid" 763
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00002"
+)
+(uid "0_6e6_i2eonilu_-ojy"))
+($14 765 < 0_6e6_i2eonilu_-ojx "intensity_axis_code_is_intensity" 763
+(name "intensity_axis_code_is_intensity"
+)
+(uid "0_6e6_i2eonilu_-ojx")
+(body "code:python"
+"_"
+"value == 'intensity'"
+))
+($8 766 < 0_6e6_i2eonilu_-ojw "guid" 765
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00003"
+)
+(uid "0_6e6_i2eonilu_-ojw"))
+($7 767 < 0_6e6_i2eonilu_-ojv "unit" 762
+(initialValue "number"
+)
+(name "unit"
+)
+(uid "0_6e6_i2eonilu_-ojv")
+(multiplicity "1"))
+($8 768 < 0_6e6_i2eonilu_-oju "guid" 767
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00004"
+)
+(uid "0_6e6_i2eonilu_-oju"))
+($14 769 < 0_6e6_i2eonilu_-ojt "inteisyty_unit_is_number" 767
+(name "inteisyty_unit_is_number"
+)
+(uid "0_6e6_i2eonilu_-ojt")
+(body "code:python"
+"_"
+"value == 'number'"
+))
+($8 770 < 0_6e6_i2eonilu_-ojs "guid" 769
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00005"
+)
+(uid "0_6e6_i2eonilu_-ojs"))
+($13 771 < 0_6e6_i2eonilu_-ojr "#<anon> (IntensityAxis, Axis)" 762
+(uid "0_6e6_i2eonilu_-ojr"))
+($8 772 < 0_6e6_i2eonilu_-ojq "guid" 762
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:52:33_00001"
+)
+(uid "0_6e6_i2eonilu_-ojq"))
+($8 773 < 0_6e6_i2eonilu_-ojp "constructorCode:python" 762
+(name "constructorCode:python"
+)
+(value "if self.resonances:"
+"  self.resonanceSerials = [x.serial for x in self.resonances]"
+"else:"
+"  nmrProject = self.topObject.nmrProject"
+"  if nmrProject is not None:"
+"    ll = [nmrProject.findFirstResonance(serial=x) for x in self.resonanceSerials]"
+"    self.resonances = [x for x in ll if x is not None]"
+)
+(uid "0_6e6_i2eonilu_-ojp"))
+($8 774 < 0_6e6_i2eonilu_-ojo "destructorCode:python" 762
+(name "destructorCode:python"
+)
+(value "spectrumDisplay = self.spectrumDisplay"
+"strip = spectrumDisplay.findFirstStrip(serial=self.stripSerial)"
+"if not (spectrumDisplay in objsToBeDeleted or (strip and strip in objsToBeDeleted)):"
+"  raise ApiError(\"Axes cannot be deleted independently\")"
+)
+(uid "0_6e6_i2eonilu_-ojo"))
+($8 775 < z8kq45_85r_iath4r22_-p91 "postConstructorCode:python" 762
+(name "postConstructorCode:python"
+)
+(value "stripSerial = self.stripSerial"
+"if stripSerial:"
+"  strip = self.spectrumDisplay.findFirstStrip(serial=stripSerial)"
+"  if strip:"
+"    sa = strip.newStripAxis(axis=self)"
+"    objectsCreated.add(sa)"
+"else:"
+"  for strip in self.spectrumDisplay.strips:"
+"    sa = strip.newStripAxis(axis=self)"
+"    objectsCreated.add(sa)"
+)
+(uid "z8kq45_85r_iath4r22_-p91"))
+($6 776 < 0_6e6_i2eonilu_-ojn "FrequencyAxis" 1
+(name "FrequencyAxis"
+)
+(uid "0_6e6_i2eonilu_-ojn"))
+($7 777 < 0_6e6_i2eonilu_-ojm "code" 776
+(changeability "frozen")
+(name "code"
+)
+(uid "0_6e6_i2eonilu_-ojm")
+(multiplicity "1"))
+($8 778 < 0_6e6_i2eonilu_-ojl "guid" 777
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:52:36_00002"
+)
+(uid "0_6e6_i2eonilu_-ojl"))
+($14 779 < 0_6e6_i2eonilu_-ojk "frequency_axis_code_starts_with_upper_case" 777
+(name "frequency_axis_code_starts_with_upper_case"
+)
+(uid "0_6e6_i2eonilu_-ojk")
+(body "code:python"
+"_"
+"value[0].isupper()"
+))
+($8 780 < 0_6e6_i2eonilu_-ojj "guid" 779
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:52:36_00003"
+)
+(uid "0_6e6_i2eonilu_-ojj"))
+($7 781 < 0_6e6_i2eonilu_-oji "unit" 776
+(initialValue "ppm"
+)
+(name "unit"
+)
+(uid "0_6e6_i2eonilu_-oji")
+(multiplicity "1"))
+($8 782 < 0_6e6_i2eonilu_-ojh "guid" 781
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:52:36_00004"
+)
+(uid "0_6e6_i2eonilu_-ojh"))
+($14 783 < 0_6e6_i2eonilu_-ojg "frequency_unit_is_ppm_or_Hz_or_point" 781
+(name "frequency_unit_is_ppm_or_Hz_or_point"
+)
+(uid "0_6e6_i2eonilu_-ojg")
+(body "code:python"
+"_"
+"value in ('ppm', 'Hz', 'point')"
+))
+($8 784 < 0_6e6_i2eonilu_-ojf "guid" 783
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00001"
+)
+(uid "0_6e6_i2eonilu_-ojf"))
+($13 785 < 0_6e6_i2eonilu_-oje "#<anon> (FrequencyAxis, Axis)" 776
+(uid "0_6e6_i2eonilu_-oje"))
+($8 786 < 0_6e6_i2eonilu_-ojd "documentation" 776
+(name "documentation"
+)
+(value "Nmr frequency axis, with ppm (increasing to teh left), Hz, and point values"
+)
+(uid "0_6e6_i2eonilu_-ojd"))
+($8 787 < 0_6e6_i2eonilu_-ojc "guid" 776
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:52:33_00002"
+)
+(uid "0_6e6_i2eonilu_-ojc"))
+($8 788 < 0_6e6_i2eonilu_-ojb "constructorCode:python" 776
+(name "constructorCode:python"
+)
+(value "if self.resonances:"
+"  self.resonanceSerials = [x.serial for x in self.resonances]"
+"else:"
+"  nmrProject = self.topObject.nmrProject"
+"  if nmrProject is not None:"
+"    ll = [nmrProject.findFirstResonance(serial=x) for x in self.resonanceSerials]"
+"    self.resonances = [x for x in ll if x is not None]"
+)
+(uid "0_6e6_i2eonilu_-ojb"))
+($8 789 < 0_6e6_i2eonilu_-oja "destructorCode:python" 776
+(name "destructorCode:python"
+)
+(value "spectrumDisplay = self.spectrumDisplay"
+"strip = spectrumDisplay.findFirstStrip(serial=self.stripSerial)"
+"if not (spectrumDisplay in objsToBeDeleted or (strip and strip in objsToBeDeleted)):"
+"  raise ApiError(\"Axes cannot be deleted independently\")"
+""
+"  "
+)
+(uid "0_6e6_i2eonilu_-oja"))
+($8 790 < z8kq45_85r_iath4r22_-p93 "postConstructorCode:python" 776
+(name "postConstructorCode:python"
+)
+(value "stripSerial = self.stripSerial"
+"if stripSerial:"
+"  strip = self.spectrumDisplay.findFirstStrip(serial=stripSerial)"
+"  if strip:"
+"    sa = strip.newStripAxis(axis=self)"
+"    objectsCreated.add(sa)"
+"else:"
+"  for strip in self.spectrumDisplay.strips:"
+"    sa = strip.newStripAxis(axis=self)"
+"    objectsCreated.add(sa)"
+)
+(uid "z8kq45_85r_iath4r22_-p93"))
+($6 791 < 0_6e6_i2eonilu_-oj9 "FidAxis" 1
+(name "FidAxis"
+)
+(uid "0_6e6_i2eonilu_-oj9"))
+($7 792 < 0_6e6_i2eonilu_-oj8 "code" 791
+(changeability "frozen")
+(name "code"
+)
+(uid "0_6e6_i2eonilu_-oj8")
+(multiplicity "1"))
+($8 793 < 0_6e6_i2eonilu_-oj7 "guid" 792
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00009"
+)
+(uid "0_6e6_i2eonilu_-oj7"))
+($14 794 < z8kq45_85r_iath4r22_-p94 "value_axis_code_starts_with_fid" 792
+(name "value_axis_code_starts_with_fid"
+)
+(uid "z8kq45_85r_iath4r22_-p94")
+(body "code:python"
+"_"
+"value.startswith('fid')"
+))
+($8 795 < z8kq45_85r_iath4r22_-p8z "guid" 794
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-12-14:56:55_00001"
+)
+(uid "z8kq45_85r_iath4r22_-p8z"))
+($7 796 < 0_6e6_i2eonilu_-oj4 "unit" 791
+(name "unit"
+)
+(uid "0_6e6_i2eonilu_-oj4")
+(multiplicity "1"))
+($8 797 < 0_6e6_i2eonilu_-oj3 "guid" 796
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00011"
+)
+(uid "0_6e6_i2eonilu_-oj3"))
+($13 798 < 0_6e6_i2eonilu_-oj2 "#<anon> (FidAxis, Axis)" 791
+(uid "0_6e6_i2eonilu_-oj2"))
+($8 799 < 0_6e6_i2eonilu_-oj1 "documentation" 791
+(name "documentation"
+)
+(value "Axis for FID - pre Fourier transformation"
+)
+(uid "0_6e6_i2eonilu_-oj1"))
+($8 800 < 0_6e6_i2eonilu_-oj0 "guid" 791
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:52:33_00003"
+)
+(uid "0_6e6_i2eonilu_-oj0"))
+($8 801 < 0_6e6_i2eonilu_-oiz "constructorCode:python" 791
+(name "constructorCode:python"
+)
+(value "if self.resonances:"
+"  self.resonanceSerials = [x.serial for x in self.resonances]"
+"else:"
+"  nmrProject = self.topObject.nmrProject"
+"  if nmrProject is not None:"
+"    ll = [nmrProject.findFirstResonance(serial=x) for x in self.resonanceSerials]"
+"    self.resonances = [x for x in ll if x is not None]"
+)
+(uid "0_6e6_i2eonilu_-oiz"))
+($8 802 < 0_6e6_i2eonilu_-oiy "destructorCode:python" 791
+(name "destructorCode:python"
+)
+(value "spectrumDisplay = self.spectrumDisplay"
+"strip = spectrumDisplay.findFirstStrip(serial=self.stripSerial)"
+"if not (spectrumDisplay in objsToBeDeleted or (strip and strip in objsToBeDeleted)):"
+"  raise ApiError(\"Axes cannot be deleted independently\")"
+)
+(uid "0_6e6_i2eonilu_-oiy"))
+($8 803 < z8kq45_85r_iath4r22_-p92 "postConstructorCode:python" 791
+(name "postConstructorCode:python"
+)
+(value "stripSerial = self.stripSerial"
+"if stripSerial:"
+"  strip = self.spectrumDisplay.findFirstStrip(serial=stripSerial)"
+"  if strip:"
+"    sa = strip.newStripAxis(axis=self)"
+"    objectsCreated.add(sa)"
+"else:"
+"  for strip in self.spectrumDisplay.strips:"
+"    sa = strip.newStripAxis(axis=self)"
+"    objectsCreated.add(sa)"
+)
+(uid "z8kq45_85r_iath4r22_-p92"))
+($6 804 < 0_6e6_i2eonilu_-oix "SampledAxis" 1
+(name "SampledAxis"
+)
+(uid "0_6e6_i2eonilu_-oix"))
+($7 805 < 0_6e6_i2eonilu_-oiw "code" 804
+(changeability "frozen")
+(name "code"
+)
+(uid "0_6e6_i2eonilu_-oiw")
+(multiplicity "1"))
+($8 806 < 0_6e6_i2eonilu_-oiv "guid" 805
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00006"
+)
+(uid "0_6e6_i2eonilu_-oiv"))
+($14 807 < 0_6e6_i2eonilu_-oiu "value_axis_code_starts_with_lower_case" 805
+(name "value_axis_code_starts_with_lower_case"
+)
+(uid "0_6e6_i2eonilu_-oiu")
+(body "code:python"
+"_"
+"value[0].islower()"
+))
+($8 808 < 0_6e6_i2eonilu_-oit "guid" 807
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00007"
+)
+(uid "0_6e6_i2eonilu_-oit"))
+($7 809 < 0_6e6_i2eonilu_-ois "unit" 804
+(name "unit"
+)
+(uid "0_6e6_i2eonilu_-ois")
+(multiplicity "1"))
+($8 810 < 0_6e6_i2eonilu_-oir "guid" 809
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:53:15_00008"
+)
+(uid "0_6e6_i2eonilu_-oir"))
+($13 811 < 0_6e6_i2eonilu_-oiq "#<anon> (SampledAxis, Axis)" 804
+(uid "0_6e6_i2eonilu_-oiq"))
+($8 812 < 0_6e6_i2eonilu_-oip "guid" 804
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-11-06-10:52:33_00004"
+)
+(uid "0_6e6_i2eonilu_-oip"))
+($8 813 < 0_6e6_i2eonilu_-oio "constructorCode:python" 804
+(name "constructorCode:python"
+)
+(value "if self.resonances:"
+"  self.resonanceSerials = [x.serial for x in self.resonances]"
+"else:"
+"  nmrProject = self.topObject.nmrProject"
+"  if nmrProject is not None:"
+"    ll = [nmrProject.findFirstResonance(serial=x) for x in self.resonanceSerials]"
+"    self.resonances = [x for x in ll if x is not None]"
+)
+(uid "0_6e6_i2eonilu_-oio"))
+($8 814 < 0_6e6_i2eonilu_-oin "destructorCode:python" 804
+(name "destructorCode:python"
+)
+(value "spectrumDisplay = self.spectrumDisplay"
+"strip = spectrumDisplay.findFirstStrip(serial=self.stripSerial)"
+"if not (spectrumDisplay in objsToBeDeleted or (strip and strip in objsToBeDeleted)):"
+"  raise ApiError(\"Axes cannot be deleted independently\")"
+)
+(uid "0_6e6_i2eonilu_-oin"))
+($8 815 < z8kq45_85r_iath4r22_-p90 "postConstructorCode:python" 804
+(name "postConstructorCode:python"
+)
+(value "stripSerial = self.stripSerial"
+"if stripSerial:"
+"  strip = self.spectrumDisplay.findFirstStrip(serial=stripSerial)"
+"  if strip:"
+"    sa = strip.newStripAxis(axis=self)"
+"    objectsCreated.add(sa)"
+"else:"
+"  for strip in self.spectrumDisplay.strips:"
+"    sa = strip.newStripAxis(axis=self)"
+"    objectsCreated.add(sa)"
+)
+(uid "z8kq45_85r_iath4r22_-p90"))
+($15 816 < 0_6e6_i2eonilu_-oim "#<anon> (Task, Window)" 1
+(uid "0_6e6_i2eonilu_-oim"))
+($6 817 < 0_6e6_i2eonilu_-oil "Ruler" 1
+(name "Ruler"
+)
+(uid "0_6e6_i2eonilu_-oil"))
+($7 818 < 0_6e6_i2eonilu_-oik "serial" 817
+(changeability "frozen")
+(name "serial"
+)
+(uid "0_6e6_i2eonilu_-oik")
+(multiplicity "1"))
+($8 819 < 0_6e6_i2eonilu_-oij "isAutomatic" 818
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-oij"))
+($8 820 < 0_6e6_i2eonilu_-oii "guid" 818
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00006"
+)
+(uid "0_6e6_i2eonilu_-oii"))
+($7 821 < 0_6e6_i2eonilu_-oih "position" 817
+(changeability "frozen")
+(name "position"
+)
+(uid "0_6e6_i2eonilu_-oih")
+(multiplicity "1"))
+($8 822 < 0_6e6_i2eonilu_-oig "documentation" 821
+(name "documentation"
+)
+(value "Ruler position"
+)
+(uid "0_6e6_i2eonilu_-oig"))
+($8 823 < 0_6e6_i2eonilu_-oif "guid" 821
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00007"
+)
+(uid "0_6e6_i2eonilu_-oif"))
+($7 824 < 0_6e6_i2eonilu_-oie "axisCode" 817
+(changeability "frozen")
+(name "axisCode"
+)
+(uid "0_6e6_i2eonilu_-oie")
+(multiplicity "1"))
+($8 825 < 0_6e6_i2eonilu_-oid "documentation" 824
+(name "documentation"
+)
+(value "Axis code for ruler - deternines which axes hte ruler is displayed on"
+)
+(uid "0_6e6_i2eonilu_-oid"))
+($8 826 < 0_6e6_i2eonilu_-oic "guid" 824
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00008"
+)
+(uid "0_6e6_i2eonilu_-oic"))
+($7 827 < 0_6e6_i2eonilu_-oib "unit" 817
+(initialValue "ppm"
+)
+(changeability "frozen")
+(name "unit"
+)
+(uid "0_6e6_i2eonilu_-oib")
+(multiplicity "1"))
+($8 828 < 0_6e6_i2eonilu_-oia "documentation" 827
+(name "documentation"
+)
+(value "Unit of position - defaults to ppm"
+)
+(uid "0_6e6_i2eonilu_-oia"))
+($8 829 < 0_6e6_i2eonilu_-oi9 "guid" 827
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00009"
+)
+(uid "0_6e6_i2eonilu_-oi9"))
+($7 830 < 0_6e6_i2eonilu_-oi8 "label" 817
+(name "label"
+)
+(uid "0_6e6_i2eonilu_-oi8"))
+($8 831 < 0_6e6_i2eonilu_-oi7 "documentation" 830
+(name "documentation"
+)
+(value "Text label to be displayed alongside ruler."
+)
+(uid "0_6e6_i2eonilu_-oi7"))
+($8 832 < 0_6e6_i2eonilu_-oi6 "guid" 830
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00010"
+)
+(uid "0_6e6_i2eonilu_-oi6"))
+($13 833 < 0_6e6_i2eonilu_-oi5 "#<anon> (Ruler, DataObject)" 817
+(uid "0_6e6_i2eonilu_-oi5"))
+($8 834 < 0_6e6_i2eonilu_-oi4 "keyNames" 817
+(name "keyNames"
+)
+(value "serial"
+)
+(uid "0_6e6_i2eonilu_-oi4"))
+($8 835 < 0_6e6_i2eonilu_-oi3 "documentation" 817
+(name "documentation"
+)
+(value "Single line with position, axisCode, and unit, displayed across all matching axes in all display modules"
+)
+(uid "0_6e6_i2eonilu_-oi3"))
+($8 836 < 0_6e6_i2eonilu_-oi2 "guid" 817
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:25_00004"
+)
+(uid "0_6e6_i2eonilu_-oi2"))
+($6 837 < 0_6e6_i2eonilu_-oi1 "Mark" 1
+(name "Mark"
+)
+(uid "0_6e6_i2eonilu_-oi1"))
+($7 838 < 0_6e6_i2eonilu_-oi0 "serial" 837
+(changeability "frozen")
+(name "serial"
+)
+(uid "0_6e6_i2eonilu_-oi0")
+(multiplicity "1"))
+($8 839 < 0_6e6_i2eonilu_-ohz "isAutomatic" 838
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_6e6_i2eonilu_-ohz"))
+($8 840 < 0_6e6_i2eonilu_-ohy "guid" 838
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00003"
+)
+(uid "0_6e6_i2eonilu_-ohy"))
+($7 841 < 0_6e6_i2eonilu_-ohx "colour" 837
+(name "colour"
+)
+(uid "0_6e6_i2eonilu_-ohx")
+(multiplicity "1"))
+($8 842 < 0_6e6_i2eonilu_-ohw "documentation" 841
+(name "documentation"
+)
+(value "Colour description string"
+)
+(uid "0_6e6_i2eonilu_-ohw"))
+($8 843 < 0_6e6_i2eonilu_-ohv "guid" 841
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00004"
+)
+(uid "0_6e6_i2eonilu_-ohv"))
+($7 844 < 0_6e6_i2eonilu_-ohu "style" 837
+(initialValue "simple"
+)
+(name "style"
+)
+(uid "0_6e6_i2eonilu_-ohu")
+(multiplicity "1"))
+($8 845 < 0_6e6_i2eonilu_-oht "documentation" 844
+(name "documentation"
+)
+(value "Style description string"
+)
+(uid "0_6e6_i2eonilu_-oht"))
+($8 846 < 0_6e6_i2eonilu_-ohs "guid" 844
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00005"
+)
+(uid "0_6e6_i2eonilu_-ohs"))
+($13 847 < 0_6e6_i2eonilu_-ohr "#<anon> (Mark, DataObject)" 837
+(uid "0_6e6_i2eonilu_-ohr"))
+($11 848 < 0_6e6_i2eonilu_-ohq "#<anon> (Mark, Ruler)##," 837
+(name "")
+(uid "0_6e6_i2eonilu_-ohq"))
+($12 849 < 0_6e6_i2eonilu_-ohp "#0" 848
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_6e6_i2eonilu_-ohp")
+(multiplicity "1"))
+($8 850 < 0_6e6_i2eonilu_-oho "guid" 849
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00001"
+)
+(uid "0_6e6_i2eonilu_-oho"))
+($12 851 < 0_6e6_i2eonilu_-ohn "#1" 848
+(uid "0_6e6_i2eonilu_-ohn")
+(multiplicity "*"))
+($8 852 < 0_6e6_i2eonilu_-ohm "guid" 851
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:30_00002"
+)
+(uid "0_6e6_i2eonilu_-ohm"))
+($8 853 < 0_6e6_i2eonilu_-ohl "documentation" 837
+(name "documentation"
+)
+(value "Group of markings - infinite lines at specific positions exending across all matching axes fo all windows."
+)
+(uid "0_6e6_i2eonilu_-ohl"))
+($8 854 < 0_6e6_i2eonilu_-ohk "keyNames" 837
+(name "keyNames"
+)
+(value "serial"
+)
+(uid "0_6e6_i2eonilu_-ohk"))
+($8 855 < 0_6e6_i2eonilu_-ohj "guid" 837
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:26_00002"
+)
+(uid "0_6e6_i2eonilu_-ohj"))
+($2 856 < 0_6e6_i2eonilu_-ohi "SpectrumDisplay-details" 1
+(name "SpectrumDisplay-details"
+)
+(uid "0_6e6_i2eonilu_-ohi")
+(diagramType "class"))
+($3 857 < 0_6e6_i2eonilu_-ohh "Axis" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-ohh")
+(bbx 60 440 170 240))
+($3 858 < 0_6e6_i2eonilu_-ohg "BoundDisplay" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-ohg")
+(bbx 320 320 100 90))
+($3 859 < 0_6e6_i2eonilu_-ohb "BoundStrip" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-ohb")
+(bbx 590 260 100 110))
+($3 860 < 0_6e6_i2eonilu_-oh6 "FreeStrip" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-oh6")
+(bbx 590 140 100 90))
+($3 861 < 0_6e6_i2eonilu_-oh3 "FreeDisplay" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-oh3")
+(bbx 320 140 100 110))
+($3 862 < 0_6e6_i2eonilu_-ogu "FrequencyAxis" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-ogu")
+(bbx 330 680 110 70))
+($5 863 < 0_6e6_i2eonilu_-ogt "" 856
+(uid "0_6e6_i2eonilu_-ogt")
+(points 380 680 380 615 230 615))
+($3 864 < 0_6e6_i2eonilu_-ogs "IntensityAxis" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-ogs")
+(bbx 580 680 130 70))
+($5 865 < 0_6e6_i2eonilu_-ogr "" 856
+(uid "0_6e6_i2eonilu_-ogr")
+(points 645 680 645 615 230 615))
+($3 866 < 0_6e6_i2eonilu_-ogq "SampledAxis" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-ogq")
+(bbx 730 680 80 70))
+($5 867 < 0_6e6_i2eonilu_-ogp "" 856
+(uid "0_6e6_i2eonilu_-ogp")
+(points 770 680 770 615 230 615))
+($3 868 < 0_6e6_i2eonilu_-ogo "SpectrumDisplay" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-ogo")
+(bbx 80 20 200 250))
+($4 869 < 0_6e6_i2eonilu_-ogn "" 856
+(toMultiplicityPosition 145 415)
+(toRolePosition 160 420)
+(uid "0_6e6_i2eonilu_-ogn")
+(points 155 270 155 440)
+(fromMultiplicityPosition 140 275))
+($4 870 < 0_6e6_i2eonilu_-ogm "" 856
+(toMultiplicityPosition 90 420)
+(toRolePosition 65 405)
+(uid "0_6e6_i2eonilu_-ogm")
+(points 100 270 100 440)
+(toOrderedPosition 80 390))
+($5 871 < 0_6e6_i2eonilu_-ogl "" 856
+(uid "0_6e6_i2eonilu_-ogl")
+(points 320 335 270 335 270 270))
+($5 872 < 0_6e6_i2eonilu_-ogk "" 856
+(uid "0_6e6_i2eonilu_-ogk")
+(points 320 175 280 175))
+($3 873 < 0_6e6_i2eonilu_-ogj "Strip" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-ogj")
+(bbx 740 20 120 140))
+($4 874 < 0_6e6_i2eonilu_-ogi "" 856
+(toMultiplicityPosition 240 525)
+(fromOrderedPosition 885 70)
+(toRolePosition 255 525)
+(uid "0_6e6_i2eonilu_-ogi")
+(points 860 110 890 110 890 520 230 520)
+(toOrderedPosition 330 525)
+(fromMultiplicityPosition 870 115))
+($4 875 < 0_6e6_i2eonilu_-ogh "" 856
+(toMultiplicityPosition 730 15)
+(uid "0_6e6_i2eonilu_-ogh")
+(points 280 40 740 40)
+(fromMultiplicityPosition 285 30))
+($4 876 < 0_6e6_i2eonilu_-ogg "" 856
+(toMultiplicityPosition 730 65)
+(toRolePosition 640 70)
+(uid "0_6e6_i2eonilu_-ogg")
+(points 280 95 740 95)
+(toOrderedPosition 585 70))
+($5 877 < 0_6e6_i2eonilu_-ogf "" 856
+(uid "0_6e6_i2eonilu_-ogf")
+(points 690 280 770 280 770 160))
+($5 878 < 0_6e6_i2eonilu_-oge "" 856
+(uid "0_6e6_i2eonilu_-oge")
+(points 690 150 740 150))
+($3 879 < 0_6e6_i2eonilu_-og3 "FidAxis" 856
+(autoSizeToFit true)
+(uid "0_6e6_i2eonilu_-og3")
+(bbx 480 680 70 70))
+($5 880 < 0_6e6_i2eonilu_-og2 "" 856
+(uid "0_6e6_i2eonilu_-og2")
+(points 515 680 515 615 230 615))
+($4 881 < z8kq45_85r_iascddog_-p8f "" 856
+(toMultiplicityPosition 580 350)
+(toRolePosition 545 320)
+(uid "z8kq45_85r_iascddog_-p8f")
+(points 420 345 590 345)
+(fromRolePosition 430 365)
+(fromMultiplicityPosition 435 325))
+($4 882 < z8kq45_85r_iascddog_-p8g "" 856
+(toMultiplicityPosition 580 170)
+(toRolePosition 550 135)
+(uid "z8kq45_85r_iascddog_-p8g")
+(points 420 160 590 160)
+(fromRolePosition 435 185)
+(fromMultiplicityPosition 435 150))
+($3 883 < z8kq45_85r_iascddog_-p7p "StripAxis" 856
+(autoSizeToFit true)
+(uid "z8kq45_85r_iascddog_-p7p")
+(bbx 770 440 60 40))
+($4 884 < z8kq45_85r_iascddog_-p7o "" 856
+(toMultiplicityPosition 830 415)
+(toRolePosition 840 405)
+(uid "z8kq45_85r_iascddog_-p7o")
+(points 825 160 825 440)
+(fromMultiplicityPosition 805 165))
+($4 885 < z8kq45_85r_iascddog_-p7n "" 856
+(toMultiplicityPosition 245 465)
+(uid "z8kq45_85r_iascddog_-p7n")
+(points 770 460 230 460)
+(fromRolePosition 700 425)
+(fromMultiplicityPosition 760 435))
+($6 886 < z8kq45_85r_iascddog_-p8e "StripSpectrumView" 1
+(name "StripSpectrumView"
+)
+(uid "z8kq45_85r_iascddog_-p8e"))
+($11 887 < z8kq45_85r_iascddog_-p8c "#<anon> (StripSpectrumView, SpectrumView)##," 886
+(name "")
+(uid "z8kq45_85r_iascddog_-p8c"))
+($12 888 < z8kq45_85r_iascddog_-p89 "#0" 887
+(uid "z8kq45_85r_iascddog_-p89")
+(multiplicity "*"))
+($8 889 < z8kq45_85r_iascddog_-p77 "guid" 888
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:27:54_00007"
+)
+(uid "z8kq45_85r_iascddog_-p77"))
+($8 890 < z8kq45_85r_iath4r22_-p95 "documentation" 888
+(name "documentation"
+)
+(value "StripSpectrumViews defining a strip where this SpectrumView is avalid"
+)
+(uid "z8kq45_85r_iath4r22_-p95"))
+($12 891 < z8kq45_85r_iascddog_-p88 "#1" 887
+(changeability "frozen")
+(uid "z8kq45_85r_iascddog_-p88")
+(multiplicity "1"))
+($8 892 < z8kq45_85r_iascddog_-p87 "documentation" 891
+(name "documentation"
+)
+(value "SpectrumView linked to Strip"
+)
+(uid "z8kq45_85r_iascddog_-p87"))
+($8 893 < z8kq45_85r_iascddog_-p7c "guid" 891
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:27:54_00008"
+)
+(uid "z8kq45_85r_iascddog_-p7c"))
+($8 894 < 0_-ea7_ichmhocx_-p92 "partitionsChildren" 887
+(name "partitionsChildren"
+)
+(value "True"
+)
+(uid "0_-ea7_ichmhocx_-p92"))
+($13 895 < z8kq45_85r_iascddog_-p85 "#<anon> (StripSpectrumView, DataObject)" 886
+(uid "z8kq45_85r_iascddog_-p85"))
+($11 896 < 0_-ea7_ichmhocx_-p96 "#<anon> (StripSpectrumView, StripPeakListView)##," 886
+(name "")
+(uid "0_-ea7_ichmhocx_-p96"))
+($12 897 < 0_-ea7_ichmhocx_-p95 "#0" 896
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-ea7_ichmhocx_-p95")
+(multiplicity "1"))
+($8 898 < 0_-ea7_ichmhocx_-p8p "guid" 897
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-07-24-16:12:23_00003"
+)
+(uid "0_-ea7_ichmhocx_-p8p"))
+($12 899 < 0_-ea7_ichmhocx_-p94 "#1" 896
+(uid "0_-ea7_ichmhocx_-p94")
+(multiplicity "*"))
+($8 900 < 0_-ea7_ichmhocx_-p8q "guid" 899
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-07-24-16:12:23_00004"
+)
+(uid "0_-ea7_ichmhocx_-p8q"))
+($11 901 < 0_-pn_jg9tforj_-p8g "#<anon> (StripSpectrumView, StripMultipletListView)##," 886
+(name "")
+(uid "0_-pn_jg9tforj_-p8g"))
+($12 902 < 0_-pn_jg9tforj_-p8f "#0" 901
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-pn_jg9tforj_-p8f")
+(multiplicity "1"))
+($8 903 < 0_-pn_jg9tforj_-p5v "guid" 902
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00015"
+)
+(uid "0_-pn_jg9tforj_-p5v"))
+($12 904 < 0_-pn_jg9tforj_-p8e "#1" 901
+(uid "0_-pn_jg9tforj_-p8e")
+(multiplicity "*"))
+($8 905 < 0_-pn_jg9tforj_-p5u "guid" 904
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00016"
+)
+(uid "0_-pn_jg9tforj_-p5u"))
+($11 906 < 0_-pn_jg9tforj_-p5d "#<anon> (StripSpectrumView, StripIntegralListView)##," 886
+(name "")
+(uid "0_-pn_jg9tforj_-p5d"))
+($12 907 < 0_-pn_jg9tforj_-p5c "#0" 906
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-pn_jg9tforj_-p5c")
+(multiplicity "1"))
+($8 908 < 0_-pn_jg9tforj_-p3c "guid" 907
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00013"
+)
+(uid "0_-pn_jg9tforj_-p3c"))
+($12 909 < 0_-pn_jg9tforj_-p5b "#1" 906
+(uid "0_-pn_jg9tforj_-p5b")
+(multiplicity "*"))
+($8 910 < 0_-pn_jg9tforj_-p3b "guid" 909
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00014"
+)
+(uid "0_-pn_jg9tforj_-p3b"))
+($8 911 < z8kq45_85r_iascddog_-p86 "documentation" 886
+(name "documentation"
+)
+(value "Class representing a spectrum being disoplayed in a strip"
+)
+(uid "z8kq45_85r_iascddog_-p86"))
+($8 912 < z8kq45_85r_iascddog_-p84 "keyNames" 886
+(name "keyNames"
+)
+(value "spectrumView"
+)
+(uid "z8kq45_85r_iascddog_-p84"))
+($8 913 < z8kq45_85r_iascddog_-p7f "guid" 886
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:49_00002"
+)
+(uid "z8kq45_85r_iascddog_-p7f"))
+($8 914 < 0_63g_icq9x6j9_-p98 "postConstructorCode:python" 886
+(name "postConstructorCode:python"
+)
+(value "_undo = root._undo"
+"if _undo is not None:"
+"  _undo.increaseBlocking()"
+"try:"
+"  for peakListView in self.spectrumView.peakListViews:"
+"    plv = self.newStripPeakListView(peakListView=peakListView)"
+"    objectsCreated.add(plv)"
+"            "
+"  # ED: added to create objects for the new integral and Multiplet lists"
+"  for integralListView in self.spectrumView.integralListViews:"
+"    ilv = self.newStripIntegralListView(integralListView=integralListView)"
+"    objectsCreated.add(ilv)"
+"  for multipletListView in self.spectrumView.multipletListViews:"
+"    mlv = self.newStripMultipletListView(multipletListView=multipletListView)"
+"    objectsCreated.add(mlv)"
+""
+"finally:"
+"  if _undo is not None:"
+"    _undo.decreaseBlocking()"
+)
+(uid "0_63g_icq9x6j9_-p98"))
+($8 915 < 0_63g_icrcd9h5_-p97 "destructorCode:python" 886
+(name "destructorCode:python"
+)
+(value "# The following code interacts directly with the deletion implementation (use of 'objsToBeDeleted'). "
+"# This is bad, but the only way to accomplish the desired result."
+"if self.spectrumView not in objsToBeDeleted and self.strip not in objsToBeDeleted and not self.root.override:"
+"  raise ApiError(\"StripSpectrumView %s: StripSpectrumViews can only be deleted when the SpectrumView or Strip is deleted.\" % self)"
+)
+(uid "0_63g_icrcd9h5_-p97"))
+($6 916 < z8kq45_85r_iascddog_-p7z "StripAxis" 1
+(name "StripAxis"
+)
+(uid "z8kq45_85r_iascddog_-p7z"))
+($11 917 < z8kq45_85r_iascddog_-p7x "#<anon> (StripAxis, Axis)##stripAxes," 916
+(name "")
+(uid "z8kq45_85r_iascddog_-p7x"))
+($12 918 < z8kq45_85r_iascddog_-p7u "stripAxes#0" 917
+(name "stripAxes"
+)
+(uid "z8kq45_85r_iascddog_-p7u")
+(multiplicity "*"))
+($8 919 < z8kq45_85r_iascddog_-p76 "guid" 918
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:27:54_00005"
+)
+(uid "z8kq45_85r_iascddog_-p76"))
+($8 920 < 0_6e6_ibm7lpuo_-p97 "baseName" 918
+(name "baseName"
+)
+(value "stripAxis"
+)
+(uid "0_6e6_ibm7lpuo_-p97"))
+($12 921 < z8kq45_85r_iascddog_-p7t "#1" 917
+(changeability "frozen")
+(uid "z8kq45_85r_iascddog_-p7t")
+(multiplicity "1"))
+($8 922 < z8kq45_85r_iascddog_-p7s "documentation" 921
+(name "documentation"
+)
+(value "Axis belonging to Strip"
+)
+(uid "z8kq45_85r_iascddog_-p7s"))
+($8 923 < z8kq45_85r_iascddog_-p75 "guid" 921
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:27:54_00006"
+)
+(uid "z8kq45_85r_iascddog_-p75"))
+($13 924 < z8kq45_85r_iascddog_-p72 "#<anon> (StripAxis, DataObject)" 916
+(uid "z8kq45_85r_iascddog_-p72"))
+($8 925 < z8kq45_85r_iascddog_-p7r "documentation" 916
+(name "documentation"
+)
+(value "Axis belonging to specific strip"
+)
+(uid "z8kq45_85r_iascddog_-p7r"))
+($8 926 < z8kq45_85r_iascddog_-p7q "keyNames" 916
+(name "keyNames"
+)
+(value "axis"
+)
+(uid "z8kq45_85r_iascddog_-p7q"))
+($8 927 < z8kq45_85r_iascddog_-p7e "guid" 916
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-06-11-17:25:49_00003"
+)
+(uid "z8kq45_85r_iascddog_-p7e"))
+($6 928 < 0_-ea7_ichmhocx_-p97 "StripPeakListView" 1
+(name "StripPeakListView"
+)
+(uid "0_-ea7_ichmhocx_-p97"))
+($11 929 < 0_-ea7_ichmhocx_-p90 "#<anon> (StripPeakListView, PeakListView)##," 928
+(name "")
+(uid "0_-ea7_ichmhocx_-p90"))
+($12 930 < 0_-ea7_ichmhocx_-p8z "#0" 929
+(uid "0_-ea7_ichmhocx_-p8z")
+(multiplicity "*"))
+($8 931 < 0_-ea7_ichmhocx_-p8w "documentation" 930
+(name "documentation"
+)
+(value "StripPeakListViews connecting PeakListView to Strips"
+)
+(uid "0_-ea7_ichmhocx_-p8w"))
+($8 932 < 0_-ea7_ichmhocx_-p8o "guid" 930
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-07-24-16:12:23_00001"
+)
+(uid "0_-ea7_ichmhocx_-p8o"))
+($12 933 < 0_-ea7_ichmhocx_-p8y "#1" 929
+(changeability "frozen")
+(uid "0_-ea7_ichmhocx_-p8y")
+(multiplicity "1"))
+($8 934 < 0_-ea7_ichmhocx_-p8x "documentation" 933
+(name "documentation"
+)
+(value "PeakListView holding data for StripPeakListView"
+)
+(uid "0_-ea7_ichmhocx_-p8x"))
+($8 935 < 0_-ea7_ichmhocx_-p8n "guid" 933
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-07-24-16:12:23_00002"
+)
+(uid "0_-ea7_ichmhocx_-p8n"))
+($13 936 < 0_-ea7_ichmhocx_-p8t "#<anon> (StripPeakListView, DataObject)" 928
+(uid "0_-ea7_ichmhocx_-p8t"))
+($8 937 < 0_-ea7_ichmhocx_-p93 "documentation" 928
+(name "documentation"
+)
+(value "Strip-specific PeakListView"
+)
+(uid "0_-ea7_ichmhocx_-p93"))
+($8 938 < 0_-ea7_ichmhocx_-p8s "keyNames" 928
+(name "keyNames"
+)
+(value "peakListView"
+)
+(uid "0_-ea7_ichmhocx_-p8s"))
+($8 939 < 0_-ea7_ichmhocx_-p8r "guid" 928
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-07-24-16:11:39_00001"
+)
+(uid "0_-ea7_ichmhocx_-p8r"))
+($8 940 < 0_63g_icrcd9h5_-p98 "destructorCode:python" 928
+(name "destructorCode:python"
+)
+(value "# The following code interacts directly with the deletion implementation (use of 'objsToBeDeleted'). "
+"# This is bad, but the only way to accomplish the desired result."
+"if self.peakListView not in objsToBeDeleted and self.stripSpectrumView not in objsToBeDeleted and not self.root.override:"
+"  raise ApiError(\"StripPeakListView %s: StripPeakListViews can only be deleted when the PeakListView or StripSpectrumView is deleted.\" % self)"
+)
+(uid "0_63g_icrcd9h5_-p98"))
+($6 941 < ajvq9s_joo_ipq2z8si_-p98 "GenericModule" 1
+(name "GenericModule"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p98"))
+($7 942 < ajvq9s_joo_ipq2z8si_-p96 "moduleType" 941
+(changeability "frozen")
+(name "moduleType"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p96")
+(multiplicity "1"))
+($8 943 < ajvq9s_joo_ipq2z8si_-p95 "documentation" 942
+(name "documentation"
+)
+(value "Type of module represented by Object.Defines the graphical implementaiton to use to display it."
+)
+(uid "ajvq9s_joo_ipq2z8si_-p95"))
+($8 944 < ajvq9s_joo_ipq2z8si_-p83 "guid" 942
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00001"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p83"))
+($9 945 < ajvq9s_joo_ipq2z8si_-p93 "disconnect" 941
+(name "disconnect"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p93"))
+($8 946 < ajvq9s_joo_ipq2z8si_-p92 "opType" 945
+(name "opType"
+)
+(value "other"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p92"))
+($8 947 < ajvq9s_joo_ipq2z8si_-p90 "documentation" 945
+(name "documentation"
+)
+(value "NOT IMPLEMENTED, these functions are not used."
+)
+(uid "ajvq9s_joo_ipq2z8si_-p90"))
+($8 948 < ajvq9s_joo_ipq2z8si_-p8r "code:python" 945
+(name "code:python"
+)
+(value "raise NotImplementedError(\"disconnect function is not in use\")"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8r"))
+($8 949 < ajvq9s_joo_ipq2z8si_-p82 "guid" 945
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00002"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p82"))
+($9 950 < ajvq9s_joo_ipq2z8si_-p8z "reconnect#Window" 941
+(name "reconnect"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8z"))
+($10 951 < ajvq9s_joo_ipq2z8si_-p8w "window" 950
+(name "window"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8w"))
+($8 952 < ajvq9s_joo_ipq2z8si_-p81 "guid" 951
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00004"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p81"))
+($8 953 < ajvq9s_joo_ipq2z8si_-p8y "documentation" 950
+(name "documentation"
+)
+(value "NOT IMPLEMENTED, these functions are not used."
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8y"))
+($8 954 < ajvq9s_joo_ipq2z8si_-p8x "opType" 950
+(name "opType"
+)
+(value "other"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8x"))
+($8 955 < ajvq9s_joo_ipq2z8si_-p8q "code:python" 950
+(name "code:python"
+)
+(value "raise NotImplementedError(\"reconnect function is not in use\")"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8q"))
+($8 956 < ajvq9s_joo_ipq2z8si_-p80 "guid" 950
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00003"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p80"))
+($9 957 < ajvq9s_joo_ipq2z8si_-p8v "copyToTask#GuiTask#NmrProject" 941
+(name "copyToTask"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8v"))
+($10 958 < ajvq9s_joo_ipq2z8si_-p8t "newTask" 957
+(name "newTask"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8t"))
+($8 959 < ajvq9s_joo_ipq2z8si_-p7z "guid" 958
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00006"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p7z"))
+($10 960 < ajvq9s_joo_ipq2z8si_-p8s "nmrProject" 957
+(name "nmrProject"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8s"))
+($8 961 < ajvq9s_joo_ipq2z8si_-p7y "guid" 960
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00007"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p7y"))
+($8 962 < ajvq9s_joo_ipq2z8si_-p8u "documentation" 957
+(name "documentation"
+)
+(value "NOT IMPLEMENTED. These functoins are not in use."
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8u"))
+($8 963 < ajvq9s_joo_ipq2z8si_-p8p "opType" 957
+(name "opType"
+)
+(value "other"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8p"))
+($8 964 < ajvq9s_joo_ipq2z8si_-p8o "code:python" 957
+(name "code:python"
+)
+(value "raise NotImplementedError(\"copyToTask function is not in use\")"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8o"))
+($8 965 < ajvq9s_joo_ipq2z8si_-p7x "guid" 957
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00005"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p7x"))
+($13 966 < ajvq9s_joo_ipq2z8si_-p97 "#<anon> (GenericModule, Module)" 941
+(uid "ajvq9s_joo_ipq2z8si_-p97"))
+($8 967 < ajvq9s_joo_ipq2z8si_-p7w "guid" 941
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:53_00001"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p7w"))
+($6 968 < ajvq9s_joo_ipq2z8si_-p8l "Parameter" 1
+(name "Parameter"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8l"))
+($7 969 < ajvq9s_joo_ipq2z8si_-p8j "name" 968
+(changeability "frozen")
+(name "name"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8j")
+(multiplicity "1"))
+($8 970 < ajvq9s_joo_ipq2z8si_-p8i "documentation" 969
+(name "documentation"
+)
+(value "name of parameter - key for object"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8i"))
+($8 971 < ajvq9s_joo_ipq2z8si_-p7v "guid" 969
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00010"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p7v"))
+($7 972 < ajvq9s_joo_ipq2z8si_-p8h "value" 968
+(name "value"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8h"))
+($8 973 < ajvq9s_joo_ipq2z8si_-p8g "documentation" 972
+(name "documentation"
+)
+(value "Parameter value - can be of any of the several types supported by the Multiple data type"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p8g"))
+($8 974 < ajvq9s_joo_ipq2z8si_-p7u "guid" 972
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:57_00011"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p7u"))
+($13 975 < ajvq9s_joo_ipq2z8si_-p8k "#<anon> (Parameter, DataObject)" 968
+(uid "ajvq9s_joo_ipq2z8si_-p8k"))
+($8 976 < ajvq9s_joo_ipq2z8si_-p89 "documentation" 968
+(name "documentation"
+)
+(value "General-purpose keyword-value parameter for Modules"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p89"))
+($8 977 < ajvq9s_joo_ipq2z8si_-p7t "guid" 968
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-22-02:40:53_00002"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p7t"))
+($8 978 < ajvq9s_joo_ipq2z8si_-p87 "keyNames" 968
+(name "keyNames"
+)
+(value "name"
+)
+(uid "ajvq9s_joo_ipq2z8si_-p87"))
+($6 979 < 0_-pn_jg9tforj_-p8i "StripMultipletListView" 1
+(name "StripMultipletListView"
+)
+(uid "0_-pn_jg9tforj_-p8i"))
+($13 980 < 0_-pn_jg9tforj_-p71 "#<anon> (StripMultipletListView, DataObject)" 979
+(uid "0_-pn_jg9tforj_-p71"))
+($11 981 < 0_-pn_jg9tforj_-p7z "#<anon> (StripMultipletListView, MultipletListView)##," 979
+(name "")
+(uid "0_-pn_jg9tforj_-p7z"))
+($12 982 < 0_-pn_jg9tforj_-p7v "#0" 981
+(uid "0_-pn_jg9tforj_-p7v")
+(multiplicity "*"))
+($8 983 < 0_-pn_jg9tforj_-p5t "guid" 982
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00013"
+)
+(uid "0_-pn_jg9tforj_-p5t"))
+($12 984 < 0_-pn_jg9tforj_-p7u "#1" 981
+(changeability "frozen")
+(uid "0_-pn_jg9tforj_-p7u")
+(multiplicity "1"))
+($8 985 < 0_-pn_jg9tforj_-p5s "guid" 984
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00014"
+)
+(uid "0_-pn_jg9tforj_-p5s"))
+($8 986 < 0_-pn_jg9tforj_-p8d "documentation" 979
+(name "documentation"
+)
+(value "Strip-specific MultipletListView"
+)
+(uid "0_-pn_jg9tforj_-p8d"))
+($8 987 < 0_-pn_jg9tforj_-p8c "keyNames" 979
+(name "keyNames"
+)
+(value "multipletListView"
+)
+(uid "0_-pn_jg9tforj_-p8c"))
+($8 988 < 0_-pn_jg9tforj_-p8a "destructorCode:python" 979
+(name "destructorCode:python"
+)
+(value "# The following code interacts directly with the deletion implementation (use of 'objsToBeDeleted'). "
+"# This is bad, but the only way to accomplish the desired result."
+"if self.multipletListView not in objsToBeDeleted and self.stripSpectrumView not in objsToBeDeleted and not self.root.override:"
+"  raise ApiError(\"StripMultipletListView %s: StripMultipletListViews can only be deleted when the MultipletListView or StripSpectrumView is deleted.\" % self)"
+)
+(uid "0_-pn_jg9tforj_-p8a"))
+($8 989 < 0_-pn_jg9tforj_-p64 "guid" 979
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:02_00001"
+)
+(uid "0_-pn_jg9tforj_-p64"))
+($6 990 < 0_-pn_jg9tforj_-p89 "MultipletListView" 1
+(name "MultipletListView"
+)
+(uid "0_-pn_jg9tforj_-p89"))
+($7 991 < 0_-pn_jg9tforj_-p70 "multipletListSerial" 990
+(changeability "frozen")
+(name "multipletListSerial"
+)
+(uid "0_-pn_jg9tforj_-p70")
+(multiplicity "1"))
+($8 992 < 0_-pn_jg9tforj_-p6z "documentation" 991
+(name "documentation"
+)
+(value "Serial of attached multipletList - key attribute"
+)
+(uid "0_-pn_jg9tforj_-p6z"))
+($8 993 < 0_-pn_jg9tforj_-p5r "guid" 991
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00003"
+)
+(uid "0_-pn_jg9tforj_-p5r"))
+($7 994 < 0_-pn_jg9tforj_-p6x "symbolStyle" 990
+(initialValue "cross"
+)
+(name "symbolStyle"
+)
+(uid "0_-pn_jg9tforj_-p6x")
+(multiplicity "1"))
+($8 995 < 0_-pn_jg9tforj_-p6w "documentation" 994
+(name "documentation"
+)
+(value "Multiplet marker symbol style identifier - only set if you want to override the MultipletList settings"
+)
+(uid "0_-pn_jg9tforj_-p6w"))
+($8 996 < 0_-pn_jg9tforj_-p5q "guid" 994
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00004"
+)
+(uid "0_-pn_jg9tforj_-p5q"))
+($7 997 < 0_-pn_jg9tforj_-p6u "symbolColour" 990
+(initialValue "#"
+)
+(name "symbolColour"
+)
+(uid "0_-pn_jg9tforj_-p6u")
+(multiplicity "1"))
+($8 998 < 0_-pn_jg9tforj_-p6t "documentation" 997
+(name "documentation"
+)
+(value "Multiplet marker symbol colour string - only set if you want to override the MultipletList settings"
+)
+(uid "0_-pn_jg9tforj_-p6t"))
+($8 999 < 0_-pn_jg9tforj_-p5p "guid" 997
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00005"
+)
+(uid "0_-pn_jg9tforj_-p5p"))
+($7 1000 < 0_-pn_jg9tforj_-p6r "textColour" 990
+(initialValue "#"
+)
+(name "textColour"
+)
+(uid "0_-pn_jg9tforj_-p6r")
+(multiplicity "1"))
+($8 1001 < 0_-pn_jg9tforj_-p6p "documentation" 1000
+(name "documentation"
+)
+(value "text colour - only set if you want to override the MultipletList settings"
+)
+(uid "0_-pn_jg9tforj_-p6p"))
+($8 1002 < 0_-pn_jg9tforj_-p5o "guid" 1000
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00006"
+)
+(uid "0_-pn_jg9tforj_-p5o"))
+($7 1003 < 0_-pn_jg9tforj_-p6o "isSymbolDisplayed" 990
+(initialValue "True"
+)
+(name "isSymbolDisplayed"
+)
+(uid "0_-pn_jg9tforj_-p6o")
+(multiplicity "1"))
+($8 1004 < 0_-pn_jg9tforj_-p6m "documentation" 1003
+(name "documentation"
+)
+(value "Is symbol displayed "
+)
+(uid "0_-pn_jg9tforj_-p6m"))
+($8 1005 < 0_-pn_jg9tforj_-p5n "guid" 1003
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00007"
+)
+(uid "0_-pn_jg9tforj_-p5n"))
+($7 1006 < 0_-pn_jg9tforj_-p6l "isTextDisplayed" 990
+(initialValue "True"
+)
+(name "isTextDisplayed"
+)
+(uid "0_-pn_jg9tforj_-p6l")
+(multiplicity "1"))
+($8 1007 < 0_-pn_jg9tforj_-p6k "documentation" 1006
+(name "documentation"
+)
+(value "Is text annotation displayed "
+)
+(uid "0_-pn_jg9tforj_-p6k"))
+($8 1008 < 0_-pn_jg9tforj_-p5m "guid" 1006
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00008"
+)
+(uid "0_-pn_jg9tforj_-p5m"))
+($13 1009 < 0_-pn_jg9tforj_-p6i "#<anon> (MultipletListView, DataObject)" 990
+(uid "0_-pn_jg9tforj_-p6i"))
+($11 1010 < 0_-pn_jg9tforj_-p80 "#<anon> (MultipletListView, MultipletView)##," 990
+(name "")
+(uid "0_-pn_jg9tforj_-p80"))
+($12 1011 < 0_-pn_jg9tforj_-p7r "#0" 1010
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-pn_jg9tforj_-p7r")
+(multiplicity "1"))
+($8 1012 < 0_-pn_jg9tforj_-p5l "guid" 1011
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00001"
+)
+(uid "0_-pn_jg9tforj_-p5l"))
+($12 1013 < 0_-pn_jg9tforj_-p7q "#1" 1010
+(uid "0_-pn_jg9tforj_-p7q")
+(multiplicity "*"))
+($8 1014 < 0_-pn_jg9tforj_-p5k "guid" 1013
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:05_00002"
+)
+(uid "0_-pn_jg9tforj_-p5k"))
+($8 1015 < 0_-pn_jg9tforj_-p6h "keyNames" 990
+(name "keyNames"
+)
+(value "multipletListSerial"
+)
+(uid "0_-pn_jg9tforj_-p6h"))
+($8 1016 < 0_-pn_jg9tforj_-p6f "postConstructorCode:python" 990
+(name "postConstructorCode:python"
+)
+(value "multipletList = self.multipletList"
+"if multipletList:"
+"  self.multipletListSerial = multipletList.serial"
+"else:"
+"  dataSource = self.spectrumView.dataSource"
+"  if dataSource is not None:"
+"    dataDict['multipletList'] = dataSource.findFirstMultipletList(serial=self.multipletListSerial)"
+""
+"_undo = root._undo"
+"if _undo is not None:"
+"  _undo.increaseBlocking()"
+"try:"
+"  for stripSpectrumView in self.spectrumView.stripSpectrumViews:"
+"    plv = stripSpectrumView.newStripMultipletListView(multipletListView=self)"
+"    objectsCreated.add(plv)"
+"finally:"
+"  if _undo is not None:"
+"    _undo.decreaseBlocking()"
+)
+(uid "0_-pn_jg9tforj_-p6f"))
+($8 1017 < 0_-pn_jg9tforj_-p5j "guid" 990
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-22:53:02_00002"
+)
+(uid "0_-pn_jg9tforj_-p5j"))
+($6 1018 < 0_-pn_jg9tforj_-p84 "MultipletView" 1
+(name "MultipletView"
+)
+(uid "0_-pn_jg9tforj_-p84"))
+($7 1019 < 0_-pn_jg9tforj_-p6e "multipletSerial" 1018
+(changeability "frozen")
+(name "multipletSerial"
+)
+(uid "0_-pn_jg9tforj_-p6e")
+(multiplicity "1"))
+($8 1020 < 0_-pn_jg9tforj_-p6d "documentation" 1019
+(name "documentation"
+)
+(value "serial for connected multiplet - key attribute"
+)
+(uid "0_-pn_jg9tforj_-p6d"))
+($8 1021 < 0_-pn_jg9tforj_-p5i "guid" 1019
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-23:01:40_00001"
+)
+(uid "0_-pn_jg9tforj_-p5i"))
+($7 1022 < 0_-pn_jg9tforj_-p6b "textOffset" 1018
+(initialValue "(0.0, 0.0)"
+)
+(name "textOffset"
+)
+(uid "0_-pn_jg9tforj_-p6b")
+(multiplicity "2"))
+($8 1023 < 0_-pn_jg9tforj_-p6a "documentation" 1022
+(name "documentation"
+)
+(value "Text annotation offset. NBNB we need to decide which unit to use."
+)
+(uid "0_-pn_jg9tforj_-p6a"))
+($8 1024 < 0_-pn_jg9tforj_-p68 "baseName" 1022
+(name "baseName"
+)
+(value "textOffsetCoordinate"
+)
+(uid "0_-pn_jg9tforj_-p68"))
+($8 1025 < 0_-pn_jg9tforj_-p5h "guid" 1022
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-23:01:40_00002"
+)
+(uid "0_-pn_jg9tforj_-p5h"))
+($13 1026 < 0_-pn_jg9tforj_-p67 "#<anon> (MultipletView, DataObject)" 1018
+(uid "0_-pn_jg9tforj_-p67"))
+($8 1027 < 0_-pn_jg9tforj_-p65 "keyNames" 1018
+(name "keyNames"
+)
+(value "multiplet"
+)
+(uid "0_-pn_jg9tforj_-p65"))
+($8 1028 < 0_-pn_jg9tforj_-p5g "guid" 1018
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-21-23:01:38_00001"
+)
+(uid "0_-pn_jg9tforj_-p5g"))
+($6 1029 < 0_-pn_jg9tforj_-p5f "StripIntegralListView" 1
+(name "StripIntegralListView"
+)
+(uid "0_-pn_jg9tforj_-p5f"))
+($13 1030 < 0_-pn_jg9tforj_-p4c "#<anon> (StripIntegralListView, DataObject)" 1029
+(uid "0_-pn_jg9tforj_-p4c"))
+($11 1031 < 0_-pn_jg9tforj_-p54 "#<anon> (StripIntegralListView, IntegralListView)##," 1029
+(name "")
+(uid "0_-pn_jg9tforj_-p54"))
+($12 1032 < 0_-pn_jg9tforj_-p53 "#0" 1031
+(uid "0_-pn_jg9tforj_-p53")
+(multiplicity "*"))
+($8 1033 < 0_-pn_jg9tforj_-p3a "guid" 1032
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00011"
+)
+(uid "0_-pn_jg9tforj_-p3a"))
+($12 1034 < 0_-pn_jg9tforj_-p52 "#1" 1031
+(changeability "frozen")
+(uid "0_-pn_jg9tforj_-p52")
+(multiplicity "1"))
+($8 1035 < 0_-pn_jg9tforj_-p39 "guid" 1034
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00012"
+)
+(uid "0_-pn_jg9tforj_-p39"))
+($8 1036 < 0_-pn_jg9tforj_-p5a "documentation" 1029
+(name "documentation"
+)
+(value "Strip-specific IntegralListView"
+)
+(uid "0_-pn_jg9tforj_-p5a"))
+($8 1037 < 0_-pn_jg9tforj_-p59 "keyNames" 1029
+(name "keyNames"
+)
+(value "integralListView"
+)
+(uid "0_-pn_jg9tforj_-p59"))
+($8 1038 < 0_-pn_jg9tforj_-p57 "destructorCode:python" 1029
+(name "destructorCode:python"
+)
+(value "# The following code interacts directly with the deletion implementation (use of 'objsToBeDeleted'). "
+"# This is bad, but the only way to accomplish the desired result."
+"if self.integralListView not in objsToBeDeleted and self.stripSpectrumView not in objsToBeDeleted and not self.root.override:"
+"  raise ApiError(\"StripIntegralListView %s: StripIntegralListViews can only be deleted when the IntegralListView or StripSpectrumView is deleted.\" % self)"
+)
+(uid "0_-pn_jg9tforj_-p57"))
+($8 1039 < 0_-pn_jg9tforj_-p38 "guid" 1029
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:08_00001"
+)
+(uid "0_-pn_jg9tforj_-p38"))
+($6 1040 < 0_-pn_jg9tforj_-p56 "IntegralListView" 1
+(name "IntegralListView"
+)
+(uid "0_-pn_jg9tforj_-p56"))
+($7 1041 < 0_-pn_jg9tforj_-p51 "integralListSerial" 1040
+(changeability "frozen")
+(name "integralListSerial"
+)
+(uid "0_-pn_jg9tforj_-p51")
+(multiplicity "1"))
+($8 1042 < 0_-pn_jg9tforj_-p4v "documentation" 1041
+(name "documentation"
+)
+(value "Serial of attached integralList - key attribute"
+)
+(uid "0_-pn_jg9tforj_-p4v"))
+($8 1043 < 0_-pn_jg9tforj_-p37 "guid" 1041
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00003"
+)
+(uid "0_-pn_jg9tforj_-p37"))
+($7 1044 < 0_-pn_jg9tforj_-p4t "symbolStyle" 1040
+(initialValue "cross"
+)
+(name "symbolStyle"
+)
+(uid "0_-pn_jg9tforj_-p4t")
+(multiplicity "1"))
+($8 1045 < 0_-pn_jg9tforj_-p4s "documentation" 1044
+(name "documentation"
+)
+(value "Integral marker symbol style identifier - only set if you want to override the IntegralList settings"
+)
+(uid "0_-pn_jg9tforj_-p4s"))
+($8 1046 < 0_-pn_jg9tforj_-p36 "guid" 1044
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00004"
+)
+(uid "0_-pn_jg9tforj_-p36"))
+($7 1047 < 0_-pn_jg9tforj_-p4q "symbolColour" 1040
+(initialValue "#"
+)
+(name "symbolColour"
+)
+(uid "0_-pn_jg9tforj_-p4q")
+(multiplicity "1"))
+($8 1048 < 0_-pn_jg9tforj_-p4p "documentation" 1047
+(name "documentation"
+)
+(value "Integral marker symbol colour string - only set if you want to override the IntegralList settings"
+)
+(uid "0_-pn_jg9tforj_-p4p"))
+($8 1049 < 0_-pn_jg9tforj_-p35 "guid" 1047
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00005"
+)
+(uid "0_-pn_jg9tforj_-p35"))
+($7 1050 < 0_-pn_jg9tforj_-p50 "textColour" 1040
+(initialValue "#"
+)
+(name "textColour"
+)
+(uid "0_-pn_jg9tforj_-p50")
+(multiplicity "1"))
+($8 1051 < 0_-pn_jg9tforj_-p4z "documentation" 1050
+(name "documentation"
+)
+(value "text colour - only set if you want to override the IntegralList settings"
+)
+(uid "0_-pn_jg9tforj_-p4z"))
+($8 1052 < 0_-pn_jg9tforj_-p34 "guid" 1050
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00006"
+)
+(uid "0_-pn_jg9tforj_-p34"))
+($7 1053 < 0_-pn_jg9tforj_-p4m "isSymbolDisplayed" 1040
+(initialValue "True"
+)
+(name "isSymbolDisplayed"
+)
+(uid "0_-pn_jg9tforj_-p4m")
+(multiplicity "1"))
+($8 1054 < 0_-pn_jg9tforj_-p4l "documentation" 1053
+(name "documentation"
+)
+(value "Is symbol displayed "
+)
+(uid "0_-pn_jg9tforj_-p4l"))
+($8 1055 < 0_-pn_jg9tforj_-p33 "guid" 1053
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00007"
+)
+(uid "0_-pn_jg9tforj_-p33"))
+($7 1056 < 0_-pn_jg9tforj_-p4j "isTextDisplayed" 1040
+(initialValue "True"
+)
+(name "isTextDisplayed"
+)
+(uid "0_-pn_jg9tforj_-p4j")
+(multiplicity "1"))
+($8 1057 < 0_-pn_jg9tforj_-p4i "documentation" 1056
+(name "documentation"
+)
+(value "Is text annotation displayed "
+)
+(uid "0_-pn_jg9tforj_-p4i"))
+($8 1058 < 0_-pn_jg9tforj_-p32 "guid" 1056
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00008"
+)
+(uid "0_-pn_jg9tforj_-p32"))
+($13 1059 < 0_-pn_jg9tforj_-p4b "#<anon> (IntegralListView, DataObject)" 1040
+(uid "0_-pn_jg9tforj_-p4b"))
+($11 1060 < 0_-pn_jg9tforj_-p49 "#<anon> (IntegralListView, IntegralView)##," 1040
+(name "")
+(uid "0_-pn_jg9tforj_-p49"))
+($12 1061 < 0_-pn_jg9tforj_-p48 "#0" 1060
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-pn_jg9tforj_-p48")
+(multiplicity "1"))
+($8 1062 < 0_-pn_jg9tforj_-p31 "guid" 1061
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00001"
+)
+(uid "0_-pn_jg9tforj_-p31"))
+($12 1063 < 0_-pn_jg9tforj_-p47 "#1" 1060
+(uid "0_-pn_jg9tforj_-p47")
+(multiplicity "*"))
+($8 1064 < 0_-pn_jg9tforj_-p30 "guid" 1063
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00002"
+)
+(uid "0_-pn_jg9tforj_-p30"))
+($8 1065 < 0_-pn_jg9tforj_-p4y "keyNames" 1040
+(name "keyNames"
+)
+(value "integralListSerial"
+)
+(uid "0_-pn_jg9tforj_-p4y"))
+($8 1066 < 0_-pn_jg9tforj_-p4w "postConstructorCode:python" 1040
+(name "postConstructorCode:python"
+)
+(value "integralList = self.integralList"
+"if integralList:"
+"  self.integralListSerial = integralList.serial"
+"else:"
+"  dataSource = self.spectrumView.dataSource"
+"  if dataSource is not None:"
+"    dataDict['integralList'] = dataSource.findFirstIntegralList(serial=self.integralListSerial)"
+""
+"_undo = root._undo"
+"if _undo is not None:"
+"  _undo.increaseBlocking()"
+"try:"
+"  for stripSpectrumView in self.spectrumView.stripSpectrumViews:"
+"    plv = stripSpectrumView.newStripIntegralListView(integralListView=self)"
+"    objectsCreated.add(plv)"
+"finally:"
+"  if _undo is not None:"
+"    _undo.decreaseBlocking()"
+)
+(uid "0_-pn_jg9tforj_-p4w"))
+($8 1067 < 0_-pn_jg9tforj_-p2z "guid" 1040
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:08_00002"
+)
+(uid "0_-pn_jg9tforj_-p2z"))
+($6 1068 < 0_-pn_jg9tforj_-p4a "IntegralView" 1
+(name "IntegralView"
+)
+(uid "0_-pn_jg9tforj_-p4a"))
+($7 1069 < 0_-pn_jg9tforj_-p46 "integralSerial" 1068
+(changeability "frozen")
+(name "integralSerial"
+)
+(uid "0_-pn_jg9tforj_-p46")
+(multiplicity "1"))
+($8 1070 < 0_-pn_jg9tforj_-p41 "documentation" 1069
+(name "documentation"
+)
+(value "serial for connected integral - key attribute"
+)
+(uid "0_-pn_jg9tforj_-p41"))
+($8 1071 < 0_-pn_jg9tforj_-p2y "guid" 1069
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00009"
+)
+(uid "0_-pn_jg9tforj_-p2y"))
+($7 1072 < 0_-pn_jg9tforj_-p45 "textOffset" 1068
+(initialValue "(0.0, 0.0)"
+)
+(name "textOffset"
+)
+(uid "0_-pn_jg9tforj_-p45")
+(multiplicity "2"))
+($8 1073 < 0_-pn_jg9tforj_-p44 "documentation" 1072
+(name "documentation"
+)
+(value "Text annotation offset. NBNB we need to decide which unit to use."
+)
+(uid "0_-pn_jg9tforj_-p44"))
+($8 1074 < 0_-pn_jg9tforj_-p3y "baseName" 1072
+(name "baseName"
+)
+(value "textOffsetCoordinate"
+)
+(uid "0_-pn_jg9tforj_-p3y"))
+($8 1075 < 0_-pn_jg9tforj_-p2x "guid" 1072
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:11_00010"
+)
+(uid "0_-pn_jg9tforj_-p2x"))
+($13 1076 < 0_-pn_jg9tforj_-p3n "#<anon> (IntegralView, DataObject)" 1068
+(uid "0_-pn_jg9tforj_-p3n"))
+($8 1077 < 0_-pn_jg9tforj_-p43 "keyNames" 1068
+(name "keyNames"
+)
+(value "integral"
+)
+(uid "0_-pn_jg9tforj_-p43"))
+($8 1078 < 0_-pn_jg9tforj_-p2w "guid" 1068
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2018-04-22-02:33:08_00003"
+)
+(uid "0_-pn_jg9tforj_-p2w"))
+($8 1079 < 0_6e6_i2eonilu_-ofy "guid" 1
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-31-16:36:26_00004"
+)
+(uid "0_6e6_i2eonilu_-ofy"))
+($8 1080 < 0_6e6_i2eonilu_-ofx "shortName" 1
+(name "shortName"
+)
+(value "GUIT"
+)
+(uid "0_6e6_i2eonilu_-ofx"))
+($16 1081)
+($18 1084)
+($18 1086)
+($18 1088)
+($18 1090)
+($18 1095)
+($18 1096)
+($18 1097)
+($18 1098)
+($18 1100)
+($18 1101)
+($16 1103)
+($18 1104)
+($18 1106)
+($18 1107)
+($18 1108)
+($18 1109)
+($18 1110)
+($18 1111
+(body "1"
+))
+($18 1112
+(body "1"
+))
+($18 1113
+(body "1"
+))
+($18 1114)
+($16 1116)
+($18 1117)
+($18 1118)
+($18 1119)
+($18 1121)
+($18 1122)
+($18 1123)
+($18 1125)
+($18 1127)
+($18 1128)
+($18 1129)
+($18 1132)
+($18 1133)
+($18 1134)
+($18 1135)
+($18 1136)
+($18 1137)
+($18 1138)
+($18 1139)
+($18 1140)
+($18 1141)
+($18 1142)
+($18 1143)
+($16 1144)
+($16 1145)
+($16 1146)
+($16 1147)
+($16 1149)
+($16 1151)
+($16 1152)
+($16 1153)
+($16 1155)
+($16 1157)
+($16 1159)
+($16 1161)
+($16 1162)
+($16 1163)
+($16 1165)
+($16 1167)
+($16 1168)
+($16 1169)
+($16 1170)
+($16 1171)
+($16 1172)
+($16 1174)
+($16 1175)
+($16 1176)
+($16 1177)
+($16 1178)
+($16 1179)
+($16 1180)
+($18 1181
+(body "1"
+))
+($16 1182)
+($18 1184
+(body "1"
+))
+($18 1185)
+($18 1186)
+($18 1187)
+($18 1188)
+($18 1189
+(body "1"
+))
+($16 1190)
+($16 1191)
+($16 1192)
+($16 1193)
+($16 1194)
+($16 1195)
+($16 1196)
+($16 1197)
+($16 1198)
+($16 1199)
+($16 1200)
+($16 1201)
+($16 1202)
+($16 1203)
+($16 1204)
+($16 1205)
+($16 1206)
+($16 1207)
+($16 1209)
+($16 1210)
+($16 1211)
+($16 1212)
+($16 1213)
+($16 1214)
+($16 1215)
+($16 1216)
+($16 1217)
+($16 1218)
+($16 1219)
+($16 1220)
+($18 1221)
+($18 1222)
+($18 1225)
+($16 1227)
+($16 1228)
+($16 1229)
+($16 1230)
+($16 1231)
+($16 1232)
+($16 1233)
+($16 1234)
+($16 1235)
+($16 1236)
+($16 1237)
+($16 1238)
+($16 1239)
+($16 1240)
+($16 1241)
+($16 1242)
+($16 1243)
+($16 1244)
+($16 1245)
+($16 1246)
+($16 1247)
+($16 1248)
+($16 1249)
+($16 1250)
+($16 1251)
+($16 1252)
+($16 1253)
+($16 1254)
+($16 1255)
+($6 1082 @ 0_-fvi_hrnjywg5_-d9g 4 "Logical" $1 "memops" $1 "Implementation" $1 "DataObject" $6)
+($6 1083 @ 0_-fvi_hrnjywg5_-dkb 4 "Logical" $1 "memops" $1 "Implementation" $1 "Word" $6)
+($6 1085 @ 0_-fvi_hrnjywg5_-dcl 4 "Logical" $1 "memops" $1 "Implementation" $1 "PositiveInt" $6)
+($6 1087 @ 0_-fvi_hrnjywg5_-dkm 4 "Logical" $1 "memops" $1 "Implementation" $1 "String" $6)
+($6 1089 @ 0_-m68_i1awny29_-p7r 5 "Logical" $1 "ccpnmr" $1 "gui" $1 "Window" $1 "Window" $6)
+($6 1091 @ 0_-fvi_hrnjywg5_-dbb 4 "Logical" $1 "memops" $1 "Implementation" $1 "TopObject" $6)
+($6 1092 @ 0_-fvi_hrnjywg5_-dkx 4 "Logical" $1 "memops" $1 "Implementation" $1 "Line" $6)
+($6 1093 @ 0_-fvi_hrnjywg5_-gwd 5 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "NmrProject" $6)
+($6 1094 @ 0_-fvi_hrnjywg5_-dl3 4 "Logical" $1 "memops" $1 "Implementation" $1 "Int" $6)
+($6 1099 @ 0_-fvi_hrnjywg5_-dlb 4 "Logical" $1 "memops" $1 "Implementation" $1 "Float" $6)
+($6 1102 @ ajvq9s_joo_ikxbcnnd_-p98 4 "Logical" $1 "memops" $1 "Implementation" $1 "Multiple" $6)
+($6 1105 @ 0_-fvi_hrnjywg5_-dbr 4 "Logical" $1 "memops" $1 "Implementation" $1 "NonNegativeInt" $6)
+($6 1115 @ 0_-fvi_hrnjywg5_-hj8 5 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "Resonance" $6)
+($6 1120 @ 0_-fvi_hrnjywg5_-dlv 4 "Logical" $1 "memops" $1 "Implementation" $1 "Boolean" $6)
+($6 1124 @ 0_-fvi_hrnjywg5_-dc3 4 "Logical" $1 "memops" $1 "Implementation" $1 "PositiveFloat" $6)
+($6 1126 @ 0_-fvi_hrnjywg5_-d0t 4 "Logical" $1 "memops" $1 "Implementation" $1 "NegativeFloat" $6)
+($6 1130 @ 0_-fvi_hrnjywg5_-nm1 5 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "DataSource" $6)
+($6 1131 @ 0_-fvi_hrnjywg5_-ip7 5 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "AbstractDataDim" $6)
+($19 1148 @ -yk94ms_-e3s_e41656c6_-fvm 2 "styles" objectdomain.uml.mechanisms.StylePackage-owns "Nmr" $19)
+($6 1150 @ 0_-fvi_hrnjywg5_-hhe 5 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "ResonanceGroup" $6)
+($6 1154 @ 0_-fvi_hrnjywg5_-hnv 5 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "PeakList" $6)
+($11 1156 @ 0_-fvi_hrnjywg5_-iaf 6 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "DataSource" $6 "#<anon> (DataSource, PeakList)##," $11)
+($6 1158 @ 0_-fvi_hrnjywg5_-im3 5 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "Peak" $6)
+($11 1160 @ 0_-fvi_hrnjywg5_-hni 6 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "PeakList" $6 "#<anon> (PeakList, Peak)##," $11)
+($11 1164 @ 0_6e6_i1v279qx_-p8b 6 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "PeakList" $6 "#<anon> (PeakList, PeakListView)##," $11)
+($11 1166 @ 0_6e6_i1v279qx_-p7z 6 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "Peak" $6 "#<anon> (Peak, PeakView)##," $11)
+($11 1173 @ 0_-m68_i1awny29_-p7h 6 "Logical" $1 "ccpnmr" $1 "gui" $1 "Window" $1 "Window" $6 "#<anon> (Window, Module)##," $11)
+($20 1183 @ -yk94ms_-e3s_e41656c6_-fw7 2 "stereotypes" objectdomain.uml.mechanisms.StereotypePackage-owns "DataType" $20)
+($11 1208 @ 0_-fvi_hrnjywg5_-iom 6 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "AbstractDataDim" $6 "#<anon> (AbstractDataDim, DataSource)##dataDims," $11)
+($20 1223 @ -yk94ms_-e3s_e41656c6_-fwy 2 "stereotypes" objectdomain.uml.mechanisms.StereotypePackage-owns "import" $20)
+($1 1224 @ 0_-fvi_hrnjywg5_-ota 4 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1)
+($1 1226 @ 0_6e6_i1unbjiz_-p98 4 "Logical" $1 "ccpnmr" $1 "gui" $1 "Window" $1)
+(typeAssn 346 160)
+(assocEndAssn 160 346)
+(typeAssn 187 160)
+(assocEndAssn 160 187)
+(subtypeAssn 185 160)
+(supertypeAssn 185 1082)
+(generalizationAssn 160 185)
+(typeRefAssn 161 1083)
+(typeExpression 161 1084)
+(typeRefAssn 163 1085)
+(typeExpression 163 1086)
+(typeRefAssn 166 1087)
+(typeExpression 166 1088)
+(typeAssn 172 1089)
+(typeExpression 172 1090)
+(typeAssn 344 330)
+(assocEndAssn 330 344)
+(typeAssn 349 330)
+(assocEndAssn 330 349)
+(typeAssn 386 330)
+(assocEndAssn 330 386)
+(typeAssn 357 330)
+(assocEndAssn 330 357)
+(typeAssn 362 330)
+(assocEndAssn 330 362)
+(typeAssn 367 330)
+(assocEndAssn 330 367)
+(subtypeAssn 342 330)
+(supertypeAssn 342 1091)
+(generalizationAssn 330 342)
+(typeRefAssn 331 1083)
+(typeExpression 331 1088)
+(typeRefAssn 334 1083)
+(typeExpression 334 1088)
+(typeRefAssn 337 1092)
+(typeExpression 337 1088)
+(typeRefAssn 340 1087)
+(typeExpression 340 1088)
+(typeAssn 352 1093)
+(typeAssn 154 391)
+(assocEndAssn 391 154)
+(assocEndAssn 391 359)
+(subtypeAssn 395 391)
+(supertypeAssn 395 1082)
+(generalizationAssn 391 395)
+(typeRefAssn 392 1094)
+(typeExpression 392 1095)
+(typeAssn 359 391)
+(typeAssn 849 837)
+(assocEndAssn 837 849)
+(assocEndAssn 837 364)
+(subtypeAssn 847 837)
+(supertypeAssn 847 1082)
+(generalizationAssn 837 847)
+(typeRefAssn 838 1094)
+(typeExpression 838 1096)
+(typeRefAssn 841 1083)
+(typeExpression 841 1097)
+(typeRefAssn 844 1083)
+(typeExpression 844 1097)
+(assocEndAssn 817 851)
+(subtypeAssn 833 817)
+(supertypeAssn 833 1082)
+(generalizationAssn 817 833)
+(typeRefAssn 818 1094)
+(typeExpression 818 1098)
+(typeRefAssn 821 1099)
+(typeExpression 821 1098)
+(typeRefAssn 824 1083)
+(typeExpression 824 1098)
+(typeRefAssn 827 1083)
+(typeExpression 827 1098)
+(typeRefAssn 830 1083)
+(typeExpression 830 1098)
+(typeAssn 851 817)
+(typeAssn 364 837)
+(typeAssn 370 1089)
+(typeAssn 178 330)
+(typeExpression 178 1090)
+(typeAssn 180 1093)
+(typeExpression 180 1100)
+(assocEndAssn 968 189)
+(subtypeAssn 975 968)
+(supertypeAssn 975 1082)
+(generalizationAssn 968 975)
+(typeRefAssn 969 1092)
+(typeExpression 969 1101)
+(typeRefAssn 972 1102)
+(typeExpression 972 1101)
+(typeAssn 189 968)
+(projectionAssn 3 160 1081)
+(typeAssn 133 65)
+(assocEndAssn 65 133)
+(typeAssn 142 65)
+(assocEndAssn 65 142)
+(typeAssn 150 65)
+(assocEndAssn 65 150)
+(typeAssn 558 65)
+(assocEndAssn 65 558)
+(typeAssn 563 65)
+(assocEndAssn 65 563)
+(typeAssn 612 65)
+(assocEndAssn 65 612)
+(typeAssn 921 65)
+(assocEndAssn 65 921)
+(subtypeAssn 140 65)
+(supertypeAssn 140 1082)
+(generalizationAssn 65 140)
+(typeRefAssn 66 1083)
+(typeExpression 66 1104)
+(typeRefAssn 70 1105)
+(typeExpression 70 1106)
+(typeRefAssn 73 1099)
+(typeExpression 73 1107)
+(typeRefAssn 76 1099)
+(typeExpression 76 1108)
+(typeRefAssn 79 1083)
+(typeExpression 79 1109)
+(typeRefAssn 83 1099)
+(typeExpression 83 1110)
+(typeAssn 103 65)
+(typeExpression 103 1111)
+(typeAssn 110 65)
+(typeExpression 110 1112)
+(typeAssn 117 65)
+(typeExpression 117 1113)
+(typeRefAssn 123 1085)
+(typeExpression 123 1114)
+(typeAssn 137 1115)
+(typeAssn 384 378)
+(assocEndAssn 378 384)
+(assocEndAssn 378 146)
+(subtypeAssn 382 378)
+(supertypeAssn 382 1082)
+(generalizationAssn 378 382)
+(typeRefAssn 379 1094)
+(typeExpression 379 1095)
+(typeAssn 146 378)
+(projectionAssn 4 65 1103)
+(typeAssn 296 233)
+(assocEndAssn 233 296)
+(typeAssn 301 233)
+(assocEndAssn 233 301)
+(typeAssn 546 233)
+(assocEndAssn 233 546)
+(typeAssn 310 233)
+(assocEndAssn 233 310)
+(typeAssn 622 233)
+(assocEndAssn 233 622)
+(typeAssn 891 233)
+(assocEndAssn 233 891)
+(typeAssn 317 233)
+(assocEndAssn 233 317)
+(typeAssn 322 233)
+(assocEndAssn 233 322)
+(subtypeAssn 308 233)
+(supertypeAssn 308 1082)
+(generalizationAssn 233 308)
+(typeRefAssn 234 1092)
+(typeExpression 234 1086)
+(typeRefAssn 237 1094)
+(typeExpression 237 1117)
+(typeRefAssn 242 1092)
+(typeExpression 242 1118)
+(typeRefAssn 245 1105)
+(typeExpression 245 1119)
+(typeRefAssn 249 1120)
+(typeExpression 249 1121)
+(typeRefAssn 252 1083)
+(typeExpression 252 1122)
+(typeRefAssn 255 1105)
+(typeExpression 255 1123)
+(typeRefAssn 258 1124)
+(typeExpression 258 1123)
+(typeRefAssn 261 1124)
+(typeExpression 261 1123)
+(typeRefAssn 264 1120)
+(typeExpression 264 1125)
+(typeRefAssn 267 1105)
+(typeExpression 267 1123)
+(typeRefAssn 270 1083)
+(typeExpression 270 1122)
+(typeRefAssn 273 1126)
+(typeExpression 273 1123)
+(typeRefAssn 276 1124)
+(typeExpression 276 1123)
+(typeRefAssn 279 1120)
+(typeExpression 279 1125)
+(typeRefAssn 282 1083)
+(typeExpression 282 1122)
+(assocEndAssn 194 298)
+(typeAssn 214 194)
+(assocEndAssn 194 214)
+(typeAssn 933 194)
+(assocEndAssn 194 933)
+(subtypeAssn 218 194)
+(supertypeAssn 218 1082)
+(generalizationAssn 194 218)
+(typeRefAssn 195 1094)
+(typeExpression 195 1123)
+(typeRefAssn 198 1083)
+(typeExpression 198 1122)
+(typeRefAssn 201 1083)
+(typeExpression 201 1122)
+(typeRefAssn 204 1083)
+(typeExpression 204 1122)
+(typeRefAssn 207 1120)
+(typeExpression 207 1127)
+(typeRefAssn 210 1120)
+(typeExpression 210 1128)
+(assocEndAssn 222 216)
+(subtypeAssn 230 222)
+(supertypeAssn 230 1082)
+(generalizationAssn 222 230)
+(typeRefAssn 223 1094)
+(typeExpression 223 1123)
+(typeRefAssn 226 1099)
+(typeExpression 226 1129)
+(typeAssn 216 222)
+(typeAssn 298 194)
+(typeAssn 304 1130)
+(typeAssn 311 1131)
+(typeAssn 1011 990)
+(assocEndAssn 990 1011)
+(typeAssn 984 990)
+(assocEndAssn 990 984)
+(assocEndAssn 990 319)
+(subtypeAssn 1009 990)
+(supertypeAssn 1009 1082)
+(generalizationAssn 990 1009)
+(typeRefAssn 991 1094)
+(typeExpression 991 1132)
+(typeRefAssn 994 1083)
+(typeExpression 994 1133)
+(typeRefAssn 997 1083)
+(typeExpression 997 1133)
+(typeRefAssn 1000 1083)
+(typeExpression 1000 1133)
+(typeRefAssn 1003 1120)
+(typeExpression 1003 1134)
+(typeRefAssn 1006 1120)
+(typeExpression 1006 1135)
+(assocEndAssn 1018 1013)
+(subtypeAssn 1026 1018)
+(supertypeAssn 1026 1082)
+(generalizationAssn 1018 1026)
+(typeRefAssn 1019 1094)
+(typeExpression 1019 1136)
+(typeRefAssn 1022 1099)
+(typeExpression 1022 1137)
+(typeAssn 1013 1018)
+(typeAssn 319 990)
+(typeAssn 1034 1040)
+(assocEndAssn 1040 1034)
+(typeAssn 1061 1040)
+(assocEndAssn 1040 1061)
+(assocEndAssn 1040 324)
+(subtypeAssn 1059 1040)
+(supertypeAssn 1059 1082)
+(generalizationAssn 1040 1059)
+(typeRefAssn 1041 1094)
+(typeExpression 1041 1138)
+(typeRefAssn 1044 1083)
+(typeExpression 1044 1139)
+(typeRefAssn 1047 1083)
+(typeExpression 1047 1139)
+(typeRefAssn 1050 1083)
+(typeExpression 1050 1139)
+(typeRefAssn 1053 1120)
+(typeExpression 1053 1140)
+(typeRefAssn 1056 1120)
+(typeExpression 1056 1141)
+(assocEndAssn 1068 1063)
+(subtypeAssn 1076 1068)
+(supertypeAssn 1076 1082)
+(generalizationAssn 1068 1076)
+(typeRefAssn 1069 1094)
+(typeExpression 1069 1142)
+(typeRefAssn 1072 1099)
+(typeExpression 1072 1143)
+(typeAssn 1063 1068)
+(typeAssn 324 1040)
+(projectionAssn 5 233 1116)
+(projectionAssn 6 194 1144)
+(to 7 6)
+(from 7 5)
+(projectionAssn 7 295 1145)
+(projectionAssn 8 222 1146)
+(to 9 8)
+(from 9 6)
+(projectionAssn 9 213 1147)
+(styleAssn 10 1148)
+(projectionAssn 10 1150 1149)
+(styleAssn 11 1148)
+(projectionAssn 11 1130 1151)
+(to 12 11)
+(from 12 5)
+(projectionAssn 12 300 1152)
+(styleAssn 13 1148)
+(projectionAssn 13 1154 1153)
+(to 14 13)
+(from 14 11)
+(projectionAssn 14 1156 1155)
+(styleAssn 15 1148)
+(projectionAssn 15 1158 1157)
+(to 16 15)
+(from 16 13)
+(projectionAssn 16 1160 1159)
+(styleAssn 17 1148)
+(projectionAssn 17 1115 1161)
+(to 18 17)
+(from 18 4)
+(projectionAssn 18 132 1162)
+(to 19 6)
+(from 19 13)
+(projectionAssn 19 1164 1163)
+(to 20 8)
+(from 20 15)
+(projectionAssn 20 1166 1165)
+(projectionAssn 21 330 1167)
+(to 22 3)
+(from 22 21)
+(projectionAssn 22 343 1168)
+(styleAssn 23 1148)
+(projectionAssn 23 1093 1169)
+(to 24 23)
+(from 24 21)
+(projectionAssn 24 348 1170)
+(projectionAssn 25 1089 1171)
+(to 26 3)
+(from 26 25)
+(projectionAssn 26 1173 1172)
+(projectionAssn 27 378 1174)
+(to 28 21)
+(from 28 27)
+(projectionAssn 28 383 1175)
+(to 29 27)
+(from 29 4)
+(projectionAssn 29 141 1176)
+(projectionAssn 30 391 1177)
+(to 31 30)
+(from 31 4)
+(projectionAssn 31 149 1178)
+(to 32 30)
+(from 32 21)
+(projectionAssn 32 356 1179)
+(typeRefAssn 400 1099)
+(typeExpression 400 1095)
+(typeRefAssn 405 1099)
+(typeExpression 405 1095)
+(typeRefAssn 410 1083)
+(typeExpression 410 1095)
+(typeAssn 451 1083)
+(typeExpression 451 1181)
+(projectionAssn 33 399 1180)
+(typeAssn 531 459)
+(assocEndAssn 459 531)
+(typeAssn 536 459)
+(assocEndAssn 459 536)
+(typeAssn 544 459)
+(assocEndAssn 459 544)
+(typeAssn 549 459)
+(assocEndAssn 459 549)
+(typeAssn 556 459)
+(assocEndAssn 459 556)
+(typeAssn 562 459)
+(assocEndAssn 459 562)
+(subtypeAssn 542 459)
+(supertypeAssn 542 160)
+(generalizationAssn 459 542)
+(subtypeAssn 567 459)
+(supertypeAssn 567 399)
+(generalizationAssn 459 567)
+(stereotypeAssn 668 1183)
+(subtypeAssn 669 668)
+(supertypeAssn 669 1083)
+(generalizationAssn 668 669)
+(typeRefAssn 460 668)
+(typeExpression 460 1095)
+(typeRefAssn 463 1094)
+(typeExpression 463 1095)
+(typeRefAssn 501 1085)
+(typeExpression 501 1114)
+(typeAssn 505 1089)
+(typeExpression 505 1184)
+(typeAssn 512 330)
+(typeExpression 512 1185)
+(typeAssn 514 1093)
+(typeExpression 514 1186)
+(typeRefAssn 520 1120)
+(typeExpression 520 1187)
+(typeRefAssn 524 1083)
+(typeExpression 524 1187)
+(typeRefAssn 528 1083)
+(typeExpression 528 1101)
+(assocEndAssn 572 533)
+(typeAssn 537 572)
+(assocEndAssn 572 537)
+(typeAssn 609 572)
+(assocEndAssn 572 609)
+(typeAssn 619 572)
+(assocEndAssn 572 619)
+(typeAssn 627 572)
+(assocEndAssn 572 627)
+(typeAssn 632 572)
+(assocEndAssn 572 632)
+(subtypeAssn 616 572)
+(supertypeAssn 616 1082)
+(generalizationAssn 572 616)
+(subtypeAssn 617 572)
+(supertypeAssn 617 399)
+(generalizationAssn 572 617)
+(typeRefAssn 573 1094)
+(typeExpression 573 1188)
+(typeRefAssn 576 1094)
+(typeExpression 576 1095)
+(typeAssn 590 572)
+(typeExpression 590 1188)
+(typeAssn 597 1094)
+(typeExpression 597 1189)
+(assocEndAssn 886 629)
+(typeAssn 888 886)
+(assocEndAssn 886 888)
+(typeAssn 897 886)
+(assocEndAssn 886 897)
+(typeAssn 902 886)
+(assocEndAssn 886 902)
+(typeAssn 907 886)
+(assocEndAssn 886 907)
+(subtypeAssn 895 886)
+(supertypeAssn 895 1082)
+(generalizationAssn 886 895)
+(assocEndAssn 928 899)
+(typeAssn 930 928)
+(assocEndAssn 928 930)
+(subtypeAssn 936 928)
+(supertypeAssn 936 1082)
+(generalizationAssn 928 936)
+(typeAssn 899 928)
+(assocEndAssn 979 904)
+(typeAssn 982 979)
+(assocEndAssn 979 982)
+(subtypeAssn 980 979)
+(supertypeAssn 980 1082)
+(generalizationAssn 979 980)
+(typeAssn 904 979)
+(assocEndAssn 1029 909)
+(typeAssn 1032 1029)
+(assocEndAssn 1029 1032)
+(subtypeAssn 1030 1029)
+(supertypeAssn 1030 1082)
+(generalizationAssn 1029 1030)
+(typeAssn 909 1029)
+(typeAssn 629 886)
+(assocEndAssn 916 634)
+(typeAssn 918 916)
+(assocEndAssn 916 918)
+(subtypeAssn 924 916)
+(supertypeAssn 924 1082)
+(generalizationAssn 916 924)
+(typeAssn 634 916)
+(typeAssn 533 572)
+(typeAssn 552 1150)
+(projectionAssn 34 459 1182)
+(projectionAssn 35 572 1190)
+(to 36 35)
+(from 36 34)
+(projectionAssn 36 530 1191)
+(to 37 35)
+(from 37 34)
+(projectionAssn 37 535 1192)
+(to 38 3)
+(from 38 34)
+(projectionAssn 38 542 1193)
+(projectionAssn 39 668 1194)
+(to 40 5)
+(from 40 34)
+(projectionAssn 40 543 1195)
+(to 41 10)
+(from 41 34)
+(projectionAssn 41 548 1196)
+(to 42 4)
+(from 42 34)
+(projectionAssn 42 555 1197)
+(to 43 4)
+(from 43 34)
+(projectionAssn 43 561 1198)
+(to 44 4)
+(from 44 35)
+(projectionAssn 44 608 1199)
+(to 45 33)
+(from 45 35)
+(projectionAssn 45 617 1200)
+(to 46 33)
+(from 46 34)
+(projectionAssn 46 567 1201)
+(projectionAssn 47 837 1202)
+(projectionAssn 48 817 1203)
+(to 49 48)
+(from 49 47)
+(projectionAssn 49 848 1204)
+(to 50 47)
+(from 50 21)
+(projectionAssn 50 361 1205)
+(styleAssn 51 1148)
+(projectionAssn 51 1131 1206)
+(to 52 11)
+(from 52 51)
+(projectionAssn 52 1208 1207)
+(to 53 51)
+(from 53 5)
+(projectionAssn 53 309 1209)
+(to 54 5)
+(from 54 35)
+(projectionAssn 54 618 1210)
+(projectionAssn 55 886 1211)
+(to 56 55)
+(from 56 35)
+(projectionAssn 56 626 1212)
+(to 57 5)
+(from 57 55)
+(projectionAssn 57 887 1213)
+(projectionAssn 58 928 1214)
+(to 59 58)
+(from 59 55)
+(projectionAssn 59 896 1215)
+(to 60 6)
+(from 60 58)
+(projectionAssn 60 929 1216)
+(subtypeAssn 966 941)
+(supertypeAssn 966 160)
+(generalizationAssn 941 966)
+(typeRefAssn 942 1083)
+(typeExpression 942 1101)
+(typeAssn 951 1089)
+(typeExpression 951 1101)
+(typeAssn 958 330)
+(typeExpression 958 1101)
+(typeAssn 960 1093)
+(typeExpression 960 1101)
+(projectionAssn 61 941 1217)
+(to 62 3)
+(from 62 61)
+(projectionAssn 62 966 1218)
+(projectionAssn 63 968 1219)
+(to 64 63)
+(from 64 3)
+(projectionAssn 64 186 1220)
+(typeAssn 660 642)
+(assocEndAssn 642 660)
+(subtypeAssn 658 642)
+(supertypeAssn 658 459)
+(generalizationAssn 642 658)
+(typeRefAssn 643 1083)
+(typeExpression 643 1221)
+(typeRefAssn 647 1083)
+(typeExpression 647 1095)
+(assocEndAssn 674 662)
+(subtypeAssn 697 674)
+(supertypeAssn 697 572)
+(generalizationAssn 674 697)
+(typeRefAssn 675 1083)
+(typeExpression 675 1222)
+(typeRefAssn 679 1083)
+(typeExpression 679 1222)
+(typeAssn 662 674)
+(typeAssn 733 705)
+(assocEndAssn 705 733)
+(subtypeAssn 731 705)
+(supertypeAssn 731 459)
+(generalizationAssn 705 731)
+(typeRefAssn 706 1083)
+(typeExpression 706 1221)
+(typeRefAssn 711 1083)
+(typeExpression 711 1222)
+(assocEndAssn 741 735)
+(subtypeAssn 755 741)
+(supertypeAssn 755 572)
+(generalizationAssn 741 755)
+(typeRefAssn 742 1083)
+(typeExpression 742 1222)
+(typeRefAssn 745 1083)
+(typeExpression 745 1222)
+(typeAssn 735 741)
+(stereotypeAssn 761 1223)
+(clientAssn 761 1)
+(supplierAssn 761 1224)
+(subtypeAssn 771 762)
+(supertypeAssn 771 65)
+(generalizationAssn 762 771)
+(typeRefAssn 763 1083)
+(typeExpression 763 1225)
+(typeRefAssn 767 1083)
+(typeExpression 767 1225)
+(subtypeAssn 785 776)
+(supertypeAssn 785 65)
+(generalizationAssn 776 785)
+(typeRefAssn 777 1083)
+(typeExpression 777 1225)
+(typeRefAssn 781 1083)
+(typeExpression 781 1225)
+(subtypeAssn 798 791)
+(supertypeAssn 798 65)
+(generalizationAssn 791 798)
+(typeRefAssn 792 1083)
+(typeExpression 792 1225)
+(typeRefAssn 796 1083)
+(typeExpression 796 1225)
+(subtypeAssn 811 804)
+(supertypeAssn 811 65)
+(generalizationAssn 804 811)
+(typeRefAssn 805 1083)
+(typeExpression 805 1225)
+(typeRefAssn 809 1083)
+(typeExpression 809 1225)
+(stereotypeAssn 816 1223)
+(clientAssn 816 1)
+(supplierAssn 816 1226)
+(projectionAssn 857 65 1227)
+(projectionAssn 858 642 1228)
+(projectionAssn 859 674 1229)
+(projectionAssn 860 741 1230)
+(projectionAssn 861 705 1231)
+(projectionAssn 862 776 1232)
+(to 863 857)
+(from 863 862)
+(projectionAssn 863 785 1233)
+(projectionAssn 864 762 1234)
+(to 865 857)
+(from 865 864)
+(projectionAssn 865 771 1235)
+(projectionAssn 866 804 1236)
+(to 867 857)
+(from 867 866)
+(projectionAssn 867 811 1237)
+(projectionAssn 868 459 1238)
+(to 869 857)
+(from 869 868)
+(projectionAssn 869 555 1239)
+(to 870 857)
+(from 870 868)
+(projectionAssn 870 561 1240)
+(to 871 868)
+(from 871 858)
+(projectionAssn 871 658 1241)
+(to 872 868)
+(from 872 861)
+(projectionAssn 872 731 1242)
+(projectionAssn 873 572 1243)
+(to 874 857)
+(from 874 873)
+(projectionAssn 874 608 1244)
+(to 875 873)
+(from 875 868)
+(projectionAssn 875 530 1245)
+(to 876 873)
+(from 876 868)
+(projectionAssn 876 535 1246)
+(to 877 873)
+(from 877 859)
+(projectionAssn 877 697 1247)
+(to 878 873)
+(from 878 860)
+(projectionAssn 878 755 1248)
+(projectionAssn 879 791 1249)
+(to 880 857)
+(from 880 879)
+(projectionAssn 880 798 1250)
+(to 881 859)
+(from 881 858)
+(projectionAssn 881 659 1251)
+(to 882 860)
+(from 882 861)
+(projectionAssn 882 732 1252)
+(projectionAssn 883 916 1253)
+(to 884 883)
+(from 884 873)
+(projectionAssn 884 631 1254)
+(to 885 857)
+(from 885 883)
+(projectionAssn 885 917 1255)

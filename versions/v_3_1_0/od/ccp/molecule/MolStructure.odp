@@ -1,0 +1,4780 @@
+ObjectDomain_Shared_Package 15
+{-yk94ms_-e3s_e41656c6_-j6m 4 "Logical" objectdomain.uml.mechanisms.UmlPackage-owns "ccp" objectdomain.uml.mechanisms.UmlPackage-owns "molecule" objectdomain.uml.mechanisms.UmlPackage-owns "MolStructure" objectdomain.uml.mechanisms.UmlPackage-owns
+}[objectdomain.uml.core.TypeExpression $19
+objectdomain.uml.mechanisms.UmlPackage-owns $1
+objectdomain.uml.core.Generalization-owns $13
+objectdomain.uml.core.Dependency-owns $6
+objectdomain.uml.core.Projection $17
+objectdomain.uml.core.UmlAttribute-features $8
+objectdomain.uml.core.UmlAssociationEnd-connections $12
+objectdomain.uml.view.style.BaseViewElementStyle-owns $16
+objectdomain.uml.view.ClassView-owns $3
+objectdomain.uml.core.UmlTaggedValue-taggedValues $9
+objectdomain.uml.core.UmlConstraint-constraints $14
+objectdomain.uml.core.UmlParameter-parameters $15
+objectdomain.uml.core.UmlAssociation-owns $11
+objectdomain.uml.view.Diagram-owns $2
+objectdomain.uml.core.UmlOperation-features $10
+objectdomain.uml.view.GeneralizationView-owns $5
+objectdomain.uml.core.UmlMultiplicity $18
+objectdomain.uml.core.UmlClass-owns $7
+objectdomain.uml.view.AssociationView-owns $4
+objectdomain.uml.core.Stereotype-owns $20
+]
+($1 1 > -yk94ms_-e3s_e41656c6_-j6m 4 "Logical" $1 "ccp" $1 "molecule" $1 "MolStructure" $1
+(name "MolStructure"
+)
+(uid "-yk94ms_-e3s_e41656c6_-j6m"))
+($2 2 < 0_-fvi_hrnjywg5_-ksz "_MolStructure-details" 1
+(name "_MolStructure-details"
+)
+(uid "0_-fvi_hrnjywg5_-ksz")
+(diagramType "class"))
+($3 3 < 0_-fvi_hrnjywg5_-ksx "Atom" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ksx")
+(bbx 260 800 200 140))
+($3 4 < 0_-fvi_hrnjywg5_-ksw "MolSystem" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ksw")
+(bbx 330 50 230 250))
+($3 5 < 0_-fvi_hrnjywg5_-ksv "StructureEnsemble" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ksv")
+(bbx 620 70 170 240))
+($4 6 < 0_-fvi_hrnjywg5_-ksu "" 2
+(toMultiplicityPosition 610 145)
+(uid "0_-fvi_hrnjywg5_-ksu")
+(points 560 140 620 140)
+(fromMultiplicityPosition 565 145))
+($3 7 < 0_-fvi_hrnjywg5_-kst "Chain" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-kst")
+(bbx 290 370 80 80))
+($4 8 < 0_-fvi_hrnjywg5_-kss "" 2
+(toMultiplicityPosition 370 390)
+(toRolePosition 375 395)
+(uid "0_-fvi_hrnjywg5_-kss")
+(points 630 310 630 390 370 390)
+(fromMultiplicityPosition 640 320))
+($3 9 < 0_-fvi_hrnjywg5_-ksr "Residue" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ksr")
+(bbx 270 530 200 130))
+($4 10 < 0_-fvi_hrnjywg5_-ksq "" 2
+(toMultiplicityPosition 310 510)
+(uid "0_-fvi_hrnjywg5_-ksq")
+(points 320 450 320 530)
+(fromMultiplicityPosition 330 455))
+($3 11 < 0_-fvi_hrnjywg5_-ksp "Atom" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ksp")
+(bbx 510 420 260 510))
+($4 12 < 0_-fvi_hrnjywg5_-kso "" 2
+(toMultiplicityPosition 500 565)
+(uid "0_-fvi_hrnjywg5_-kso")
+(points 470 555 510 555)
+(fromMultiplicityPosition 470 570))
+($3 13 < 0_-fvi_hrnjywg5_-ksm "Chain" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ksm")
+(bbx 10 180 200 290))
+($4 14 < 0_-fvi_hrnjywg5_-ksl "" 2
+(toMultiplicityPosition 220 225)
+(uid "0_-fvi_hrnjywg5_-ksl")
+(points 330 225 210 225)
+(fromMultiplicityPosition 320 235))
+($3 15 < 0_-fvi_hrnjywg5_-ksk "Residue" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ksk")
+(bbx 10 570 210 290))
+($4 16 < 0_-fvi_hrnjywg5_-ksj "" 2
+(toMultiplicityPosition 255 815)
+(uid "0_-fvi_hrnjywg5_-ksj")
+(points 220 810 260 810)
+(fromMultiplicityPosition 225 780))
+($4 17 < 0_-fvi_hrnjywg5_-ksi "" 2
+(toMultiplicityPosition 95 565)
+(uid "0_-fvi_hrnjywg5_-ksi")
+(points 95 470 95 570)
+(fromMultiplicityPosition 105 475))
+($4 18 < 0_-fvi_hrnjywg5_-ksh "" 2
+(toMultiplicityPosition 220 395)
+(uid "0_-fvi_hrnjywg5_-ksh")
+(points 290 415 210 415))
+($4 19 < 0_-fvi_hrnjywg5_-ksg "" 2
+(toMultiplicityPosition 225 605)
+(uid "0_-fvi_hrnjywg5_-ksg")
+(points 270 615 220 615))
+($4 20 < 0_-fvi_hrnjywg5_-ksf "" 2
+(toMultiplicityPosition 350 710)
+(uid "0_-fvi_hrnjywg5_-ksf")
+(points 510 715 360 715 360 800))
+($3 21 < 0_-fvi_hrnjywg5_-kse "ChemAtom" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-kse")
+(bbx 1030 740 240 140))
+($4 22 < 0_-fvi_hrnjywg5_-ksd "" 2
+(toMultiplicityPosition 1000 905)
+(uid "0_-fvi_hrnjywg5_-ksd")
+(points 460 900 1030 900 1030 880))
+($4 23 < 0_-fvi_hrnjywg5_-ksc "" 2
+(toMultiplicityPosition 1015 755)
+(uid "0_-fvi_hrnjywg5_-ksc")
+(points 770 830 1030 830))
+($3 24 < 0_-fvi_hrnjywg5_-ksb "StructureGroup" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ksb")
+(bbx 10 30 260 90))
+($4 25 < 0_-fvi_hrnjywg5_-ksa "" 2
+(toMultiplicityPosition 275 105)
+(uid "0_-fvi_hrnjywg5_-ksa")
+(points 330 105 270 105)
+(fromMultiplicityPosition 315 120))
+($3 26 < 0_-fvi_hrnjywg5_-ks9 "Model" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ks9")
+(bbx 840 30 210 290))
+($4 27 < 0_-fvi_hrnjywg5_-ks8 "" 2
+(toMultiplicityPosition 830 125)
+(uid "0_-fvi_hrnjywg5_-ks8")
+(points 790 125 840 125)
+(fromMultiplicityPosition 790 135))
+($4 28 < 0_-fvi_hrnjywg5_-ks6 "" 2
+(toMultiplicityPosition 825 35)
+(uid "0_-fvi_hrnjywg5_-ks6")
+(points 270 35 840 35)
+(fromMultiplicityPosition 275 35))
+($3 29 < 0_-fvi_hrnjywg5_-ks5 "DataMatrix" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ks5")
+(bbx 760 350 190 90))
+($4 30 < 0_-fvi_hrnjywg5_-ks4 "" 2
+(toMultiplicityPosition 765 330)
+(toRolePosition 780 330)
+(uid "0_-fvi_hrnjywg5_-ks4")
+(points 760 310 760 350)
+(fromMultiplicityPosition 740 320))
+($3 31 < 0_-fvi_hrnjywg5_-ks3 "EnsembleDataNames" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ks3")
+(bbx 1080 210 140 60))
+($4 32 < 0_-fvi_hrnjywg5_-ks2 "" 2
+(toMultiplicityPosition 715 400)
+(toRolePosition 605 400)
+(uid "0_-fvi_hrnjywg5_-ks2")
+(points 705 310 705 420)
+(toOrderedPosition 640 380))
+($3 33 < 0_-fvi_hrnjywg5_-ks1 "FloatMatrixObject" 2
+(autoSizeToFit true)
+(uid "0_-fvi_hrnjywg5_-ks1")
+(bbx 1010 350 250 300))
+($5 34 < 0_-fvi_hrnjywg5_-ks0 "" 2
+(uid "0_-fvi_hrnjywg5_-ks0")
+(points 950 395 1010 395))
+($3 35 < 0_-dfu_ipuo4xda_-p8y "Parameter" 2
+(autoSizeToFit true)
+(uid "0_-dfu_ipuo4xda_-p8y")
+(bbx 470 310 110 80))
+($4 36 < 0_-dfu_ipuo4xda_-p8x "" 2
+(toMultiplicityPosition 585 310)
+(toRolePosition 835 285)
+(uid "0_-dfu_ipuo4xda_-p8x")
+(points 620 266 570 310)
+(fromMultiplicityPosition 600 255)
+(lineStyle "oblique"))
+($3 37 < 0_-f39_izajw27c_-p74 "Coord" 2
+(uid "0_-f39_izajw27c_-p74")
+(bbx 820 490 170 330))
+($4 38 < 0_-f39_izajw27c_-p73 "" 2
+(toMultiplicityPosition 800 675)
+(uid "0_-f39_izajw27c_-p73")
+(points 770 665 820 661)
+(fromMultiplicityPosition 785 635)
+(lineStyle "oblique"))
+($4 39 < 0_-f39_izajw27c_-p71 "" 2
+(toMultiplicityPosition 920 460)
+(uid "0_-f39_izajw27c_-p71")
+(points 940 320 940 490)
+(fromMultiplicityPosition 955 335))
+($3 40 < 0_-dfu_klwvpw4n_-p93 "StructureEnsembleData" 2
+(uid "0_-dfu_klwvpw4n_-p93")
+(bbx 1150 20 250 160))
+($4 41 < 0_-dfu_klwvpw4n_-p92 "" 2
+(uid "0_-dfu_klwvpw4n_-p92")
+(points 1150 120 790 177)
+(lineStyle "oblique"))
+($4 42 < 0_-dfu_klwvpw4n_-p91 "" 2
+(toMultiplicityPosition 1060 120)
+(uid "0_-dfu_klwvpw4n_-p91")
+(points 1150 128 1050 151)
+(toOrderedPosition 1095 170)
+(lineStyle "oblique"))
+($2 43 < 0_-fvi_hrnjywg5_-krz "_MolStructure" 1
+(name "_MolStructure"
+)
+(uid "0_-fvi_hrnjywg5_-krz")
+(diagramType "class"))
+($3 44 < 0_-fvi_hrnjywg5_-krx "Atom" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krx")
+(bbx 30 390 200 30))
+($3 45 < 0_-fvi_hrnjywg5_-krw "MolSystem" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krw")
+(bbx 30 120 230 30))
+($3 46 < 0_-fvi_hrnjywg5_-krv "StructureEnsemble" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krv")
+(bbx 370 120 160 30))
+($4 47 < 0_-fvi_hrnjywg5_-kru "" 43
+(toMultiplicityPosition 360 140)
+(uid "0_-fvi_hrnjywg5_-kru")
+(points 260 135 370 135)
+(fromMultiplicityPosition 285 110))
+($3 48 < 0_-fvi_hrnjywg5_-krt "Chain" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krt")
+(bbx 480 210 50 30))
+($4 49 < 0_-fvi_hrnjywg5_-krs "" 43
+(toMultiplicityPosition 515 190)
+(toRolePosition 415 190)
+(uid "0_-fvi_hrnjywg5_-krs")
+(points 505 150 505 210)
+(fromMultiplicityPosition 490 160))
+($3 50 < 0_-fvi_hrnjywg5_-krr "Residue" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krr")
+(bbx 470 300 60 30))
+($4 51 < 0_-fvi_hrnjywg5_-krq "" 43
+(toMultiplicityPosition 515 280)
+(uid "0_-fvi_hrnjywg5_-krq")
+(points 505 240 505 300)
+(fromMultiplicityPosition 490 245))
+($3 52 < 0_-fvi_hrnjywg5_-krp "Atom" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krp")
+(bbx 480 390 50 30))
+($4 53 < 0_-fvi_hrnjywg5_-kro "" 43
+(toMultiplicityPosition 515 370)
+(uid "0_-fvi_hrnjywg5_-kro")
+(points 505 330 505 390)
+(fromMultiplicityPosition 485 335))
+($3 54 < 0_-fvi_hrnjywg5_-krm "Chain" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krm")
+(bbx 30 210 200 30))
+($4 55 < 0_-fvi_hrnjywg5_-krl "" 43
+(toMultiplicityPosition 90 190)
+(uid "0_-fvi_hrnjywg5_-krl")
+(points 85 150 85 210)
+(fromMultiplicityPosition 65 155))
+($3 56 < 0_-fvi_hrnjywg5_-krk "Residue" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krk")
+(bbx 30 300 210 30))
+($4 57 < 0_-fvi_hrnjywg5_-krj "" 43
+(toMultiplicityPosition 90 370)
+(uid "0_-fvi_hrnjywg5_-krj")
+(points 85 330 85 390)
+(fromMultiplicityPosition 70 335))
+($4 58 < 0_-fvi_hrnjywg5_-kri "" 43
+(toMultiplicityPosition 90 280)
+(uid "0_-fvi_hrnjywg5_-kri")
+(points 85 240 85 300)
+(fromMultiplicityPosition 70 250))
+($4 59 < 0_-fvi_hrnjywg5_-krh "" 43
+(toMultiplicityPosition 240 235)
+(uid "0_-fvi_hrnjywg5_-krh")
+(points 480 225 230 225))
+($4 60 < 0_-fvi_hrnjywg5_-krg "" 43
+(toMultiplicityPosition 250 325)
+(uid "0_-fvi_hrnjywg5_-krg")
+(points 470 315 240 315))
+($4 61 < 0_-fvi_hrnjywg5_-krf "" 43
+(toMultiplicityPosition 250 410)
+(uid "0_-fvi_hrnjywg5_-krf")
+(points 480 405 230 405))
+($3 62 < 0_-fvi_hrnjywg5_-kre "ChemAtom" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kre")
+(bbx 240 440 240 30))
+($4 63 < 0_-fvi_hrnjywg5_-krd "" 43
+(toMultiplicityPosition 225 460)
+(uid "0_-fvi_hrnjywg5_-krd")
+(points 85 420 85 455 240 455))
+($4 64 < 0_-fvi_hrnjywg5_-krc "" 43
+(toMultiplicityPosition 490 455)
+(uid "0_-fvi_hrnjywg5_-krc")
+(points 505 420 505 450 480 450))
+($3 65 < 0_-fvi_hrnjywg5_-krb "Model" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-krb")
+(bbx 600 120 50 30))
+($4 66 < 0_-fvi_hrnjywg5_-kr9 "" 43
+(toMultiplicityPosition 590 140)
+(uid "0_-fvi_hrnjywg5_-kr9")
+(points 530 135 600 135)
+(fromMultiplicityPosition 540 110))
+($3 67 < 0_-fvi_hrnjywg5_-kr8 "StructureGroup" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kr8")
+(bbx 540 50 260 30))
+($4 68 < 0_-fvi_hrnjywg5_-kr7 "" 43
+(toMultiplicityPosition 615 85)
+(uid "0_-fvi_hrnjywg5_-kr7")
+(points 625 80 625 120)
+(fromMultiplicityPosition 630 105))
+($4 69 < 0_-fvi_hrnjywg5_-kr6 "" 43
+(toMultiplicityPosition 650 30)
+(uid "0_-fvi_hrnjywg5_-kr6")
+(points 30 135 5 135 5 25 660 25 660 50)
+(fromMultiplicityPosition 10 105))
+($3 70 < 0_-fvi_hrnjywg5_-kr5 "DataMatrix" 43
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kr5")
+(bbx 390 50 80 30))
+($4 71 < 0_-fvi_hrnjywg5_-kr4 "" 43
+(toMultiplicityPosition 440 80)
+(toRolePosition 335 95)
+(uid "0_-fvi_hrnjywg5_-kr4")
+(points 435 120 435 80)
+(fromMultiplicityPosition 420 100))
+($6 72 < -yk94ms_85r_eqyymv3f_-jxk "#<anon> (MolStructure, MolSystem)" 1
+(uid "-yk94ms_85r_eqyymv3f_-jxk"))
+($7 73 < 0_-fvi_hrnjywg5_-ko8 "Chain" 1
+(name "Chain"
+)
+(uid "0_-fvi_hrnjywg5_-ko8"))
+($8 74 < 0_-fvi_hrnjywg5_-ko7 "code" 73
+(changeability "frozen")
+(name "code"
+)
+(uid "0_-fvi_hrnjywg5_-ko7")
+(multiplicity "1"))
+($9 75 < 0_-fvi_hrnjywg5_-ko6 "documentation" 74
+(name "documentation"
+)
+(value "Chain code - key for object."
+)
+(uid "0_-fvi_hrnjywg5_-ko6"))
+($9 76 < 0_-fvi_hrnjywg5_-ko5 "guid" 74
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00051"
+)
+(uid "0_-fvi_hrnjywg5_-ko5"))
+($10 77 < 0_-fvi_hrnjywg5_-ko4 "getChain" 73
+(name "getChain"
+)
+(uid "0_-fvi_hrnjywg5_-ko4")
+(isQuery true))
+($9 78 < 0_-fvi_hrnjywg5_-ko3 "documentation" 77
+(name "documentation"
+)
+(value "getter for derived link 'chain'"
+)
+(uid "0_-fvi_hrnjywg5_-ko3"))
+($9 79 < 0_-fvi_hrnjywg5_-ko2 "opType" 77
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-ko2"))
+($9 80 < 0_-fvi_hrnjywg5_-ko1 "guid" 77
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00052"
+)
+(uid "0_-fvi_hrnjywg5_-ko1"))
+($9 81 < 0_-fvi_hrnjywg5_-ko0 "code:java" 77
+(name "code:java"
+)
+(value "result = getStructureEnsemble().getMolSystem().findFirstChain(\"code\", getCode());"
+)
+(uid "0_-fvi_hrnjywg5_-ko0"))
+($9 82 < 0_-fvi_hrnjywg5_-knz "code:python" 77
+(name "code:python"
+)
+(value "result = self.getByNavigation("
+" 'structureEnsemble', "
+" 'molSystem', "
+" ('chains', self.code),"
+")"
+)
+(uid "0_-fvi_hrnjywg5_-knz"))
+($11 83 < 0_-fvi_hrnjywg5_-kny "#<anon> (Chain, Residue)##," 73
+(name "")
+(uid "0_-fvi_hrnjywg5_-kny"))
+($12 84 < 0_-fvi_hrnjywg5_-knx "#0" 83
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-fvi_hrnjywg5_-knx")
+(multiplicity "1"))
+($9 85 < 0_-fvi_hrnjywg5_-knw "guid" 84
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00048"
+)
+(uid "0_-fvi_hrnjywg5_-knw"))
+($12 86 < 0_-fvi_hrnjywg5_-knv "#1" 83
+(uid "0_-fvi_hrnjywg5_-knv")
+(multiplicity "*"))
+($9 87 < 0_-fvi_hrnjywg5_-knu "guid" 86
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00049"
+)
+(uid "0_-fvi_hrnjywg5_-knu"))
+($13 88 < 0_-fvi_hrnjywg5_-knt "#<anon> (Chain, DataObject)" 73
+(uid "0_-fvi_hrnjywg5_-knt"))
+($11 89 < 0_-fvi_hrnjywg5_-kns "#<anon> (Chain, Chain)##," 73
+(name "")
+(uid "0_-fvi_hrnjywg5_-kns"))
+($12 90 < 0_-fvi_hrnjywg5_-knr "#0" 89
+(uid "0_-fvi_hrnjywg5_-knr")
+(isNavigable false))
+($12 91 < 0_-fvi_hrnjywg5_-knq "#1" 89
+(changeability "frozen")
+(uid "0_-fvi_hrnjywg5_-knq"))
+($9 92 < 0_-fvi_hrnjywg5_-knp "documentation" 91
+(name "documentation"
+)
+(value "MolSystem Chain, coresponding to Coordinate Chain"
+)
+(uid "0_-fvi_hrnjywg5_-knp"))
+($9 93 < 0_-fvi_hrnjywg5_-kno "guid" 91
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00050"
+)
+(uid "0_-fvi_hrnjywg5_-kno"))
+($9 94 < 0_-fvi_hrnjywg5_-knn "isDerived" 89
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-knn"))
+($11 95 < 0_-fvi_hrnjywg5_-knm "#<anon> (Chain, ChainValidation)##," 73
+(name "")
+(uid "0_-fvi_hrnjywg5_-knm"))
+($12 96 < 0_-fvi_hrnjywg5_-knl "#0" 95
+(uid "0_-fvi_hrnjywg5_-knl")
+(multiplicity "*"))
+($9 97 < 0_-fvi_hrnjywg5_-knk "guid" 96
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-13-15:55:55_00023"
+)
+(uid "0_-fvi_hrnjywg5_-knk"))
+($9 98 < 0_-fvi_hrnjywg5_-knj "documentation" 96
+(name "documentation"
+)
+(value "Chains being validated"
+)
+(uid "0_-fvi_hrnjywg5_-knj"))
+($12 99 < 0_-fvi_hrnjywg5_-kni "#1" 95
+(uid "0_-fvi_hrnjywg5_-kni")
+(multiplicity "*"))
+($9 100 < 0_-fvi_hrnjywg5_-knh "guid" 99
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-13-15:55:55_00024"
+)
+(uid "0_-fvi_hrnjywg5_-knh"))
+($9 101 < 0_-fvi_hrnjywg5_-kng "documentation" 99
+(name "documentation"
+)
+(value "Validation results that include Chain"
+)
+(uid "0_-fvi_hrnjywg5_-kng"))
+($14 102 < 0_-fvi_hrnjywg5_-knf "KeywordDefinition_fits_Chain" 99
+(name "KeywordDefinition_fits_Chain"
+)
+(uid "0_-fvi_hrnjywg5_-knf")
+(body "code:python"
+"_"
+"ll= value.keywordDefinition.targetNames"
+"isValid = (not ll or self.qualifiedName in ll)"
+"_"
+"code:java"
+"_"
+"java.util.Set<java.lang.String> ll = other.getKeywordDefinition().getTargetNames();"
+"isValid = (ll.isEmpty() || ll.contains(getQualifiedName()));"
+))
+($9 103 < 0_-fvi_hrnjywg5_-kne "guid" 102
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-15-11:19:44_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kne"))
+($9 104 < 0_-fvi_hrnjywg5_-knd "documentation" 73
+(name "documentation"
+)
+(value "Chain of Molecular System coordinate description."
+)
+(uid "0_-fvi_hrnjywg5_-knd"))
+($9 105 < 0_-fvi_hrnjywg5_-knc "guid" 73
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:55_00002"
+)
+(uid "0_-fvi_hrnjywg5_-knc"))
+($9 106 < 0_-fvi_hrnjywg5_-knb "keyNames" 73
+(name "keyNames"
+)
+(value "code"
+)
+(uid "0_-fvi_hrnjywg5_-knb"))
+($9 107 < 0_-fvi_hrnjywg5_-kna "destructorCode:python" 73
+(name "destructorCode:python"
+)
+(value "# Check if there are models"
+"if not self.root.override:"
+"  # The following code interacts directly with the deletion implementation (use of 'objsToBeDeleted'). "
+"  # This is bad, but the only way to accomplish the desired result."
+"  structureEnsemble = self.structureEnsemble"
+"  if structureEnsemble not in objsToBeDeleted and structureEnsemble.findFirstModel() is not None:"
+"      raise ApiError(\"Chains may not be deleted in StructureEnsembles with Models\")"
+)
+(uid "0_-fvi_hrnjywg5_-kna"))
+($9 108 < 0_-fvi_hrnjywg5_-kn9 "destructorCode:java" 73
+(name "destructorCode:java"
+)
+(value "if (!getRoot().getOverride()) {"
+"  // The following code interacts directly with the deletion implementation (use of 'nowDeleted'). "
+"  // This is bad, but the only way to accomplish the desired result."
+"  if (!objsToBeDeleted.contains(getStructureEnsemble() && !(getStructureEnsemble().findFirstModel() == null)) {"
+"    throw new memops.general.ApiException(\"Chain \" + getFullKey() + \": Chains can not be deleted when models are present.\");"
+"  }"
+"}"
+)
+(uid "0_-fvi_hrnjywg5_-kn9"))
+($7 109 < 0_-fvi_hrnjywg5_-kn8 "Residue" 1
+(name "Residue"
+)
+(uid "0_-fvi_hrnjywg5_-kn8"))
+($8 110 < 0_-fvi_hrnjywg5_-kn4 "seqCode" 109
+(changeability "frozen")
+(name "seqCode"
+)
+(uid "0_-fvi_hrnjywg5_-kn4")
+(multiplicity "1"))
+($9 111 < 0_-fvi_hrnjywg5_-kn3 "documentation" 110
+(name "documentation"
+)
+(value "Molecular sequence number as used in Coordinate description. "
+)
+(uid "0_-fvi_hrnjywg5_-kn3"))
+($9 112 < 0_-fvi_hrnjywg5_-kn2 "guid" 110
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00058"
+)
+(uid "0_-fvi_hrnjywg5_-kn2"))
+($8 113 < 0_-fvi_hrnjywg5_-kn1 "seqInsertCode" 109
+(initialValue " "
+)
+(changeability "frozen")
+(name "seqInsertCode"
+)
+(uid "0_-fvi_hrnjywg5_-kn1")
+(multiplicity "1"))
+($9 114 < 0_-fvi_hrnjywg5_-kn0 "documentation" 113
+(name "documentation"
+)
+(value "Molecular sequence insert code as used in Coordinate description."
+)
+(uid "0_-fvi_hrnjywg5_-kn0"))
+($9 115 < 0_-fvi_hrnjywg5_-kmz "guid" 113
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00059"
+)
+(uid "0_-fvi_hrnjywg5_-kmz"))
+($8 116 < 0_6e6_hy7f8lhz_-p8s "code3Letter" 109
+(name "code3Letter"
+)
+(uid "0_6e6_hy7f8lhz_-p8s"))
+($9 117 < 0_6e6_hy7f8lhz_-p8r "documentation" 116
+(name "documentation"
+)
+(value "ChemComp.code3Letter for residue"
+)
+(uid "0_6e6_hy7f8lhz_-p8r"))
+($9 118 < 0_6e6_hy7f8lhz_-p7k "guid" 116
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-07-30-17:44:23_00010"
+)
+(uid "0_6e6_hy7f8lhz_-p7k"))
+($8 119 < 0_85r_ih391bwo_-p98 "seqId" 109
+(name "seqId"
+)
+(uid "0_85r_ih391bwo_-p98"))
+($9 120 < 0_85r_ih391bwo_-p97 "documentation" 119
+(name "documentation"
+)
+(value "Identifier corresponding to the molResidue identifier (self.residue.molResidue.serial)"
+)
+(uid "0_85r_ih391bwo_-p97"))
+($9 121 < 0_85r_ih391bwo_-p96 "guid" 119
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00057"
+)
+(uid "0_85r_ih391bwo_-p96"))
+($10 122 < 0_-fvi_hrnjywg5_-kmy "getResidue" 109
+(name "getResidue"
+)
+(uid "0_-fvi_hrnjywg5_-kmy")
+(isQuery true))
+($9 123 < 0_-fvi_hrnjywg5_-kmx "documentation" 122
+(name "documentation"
+)
+(value "getter for derived link 'residue'"
+)
+(uid "0_-fvi_hrnjywg5_-kmx"))
+($9 124 < 0_-fvi_hrnjywg5_-kmw "opType" 122
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kmw"))
+($9 125 < 0_-fvi_hrnjywg5_-kmv "guid" 122
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00060"
+)
+(uid "0_-fvi_hrnjywg5_-kmv"))
+($9 126 < 0_-fvi_hrnjywg5_-kmu "code:java" 122
+(name "code:java"
+)
+(value "result = getChain().getChain().findFirstResidue(\"seqId\", getSeqId());"
+)
+(uid "0_-fvi_hrnjywg5_-kmu"))
+($9 127 < 0_-fvi_hrnjywg5_-kmt "code:python" 122
+(name "code:python"
+)
+(value "# NB left with direct access for speed only"
+"chain = dataDict['chain']"
+"molChain = chain.getByNavigation("
+" 'structureEnsemble', "
+" 'molSystem', "
+" ('chains', chain.__dict__['code'])"
+")"
+"result = molChain and molChain.findFirstResidue(seqCode=dataDict['seqCode'], seqInsertCode=dataDict['seqInsertCode']) "
+)
+(uid "0_-fvi_hrnjywg5_-kmt"))
+($11 128 < 0_-fvi_hrnjywg5_-kms "#<anon> (Residue, Atom)##," 109
+(name "")
+(uid "0_-fvi_hrnjywg5_-kms"))
+($12 129 < 0_-fvi_hrnjywg5_-kmr "#0" 128
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-fvi_hrnjywg5_-kmr")
+(multiplicity "1"))
+($9 130 < 0_-fvi_hrnjywg5_-kmq "guid" 129
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00054"
+)
+(uid "0_-fvi_hrnjywg5_-kmq"))
+($12 131 < 0_-fvi_hrnjywg5_-kmp "#1" 128
+(uid "0_-fvi_hrnjywg5_-kmp")
+(multiplicity "*"))
+($9 132 < 0_-fvi_hrnjywg5_-kmo "guid" 131
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00055"
+)
+(uid "0_-fvi_hrnjywg5_-kmo"))
+($13 133 < 0_-fvi_hrnjywg5_-kmn "#<anon> (Residue, DataObject)" 109
+(uid "0_-fvi_hrnjywg5_-kmn"))
+($11 134 < 0_-fvi_hrnjywg5_-kmm "#<anon> (Residue, Residue)##," 109
+(name "")
+(uid "0_-fvi_hrnjywg5_-kmm"))
+($12 135 < 0_-fvi_hrnjywg5_-kml "#0" 134
+(uid "0_-fvi_hrnjywg5_-kml")
+(isNavigable false))
+($12 136 < 0_-fvi_hrnjywg5_-kmk "#1" 134
+(changeability "frozen")
+(uid "0_-fvi_hrnjywg5_-kmk"))
+($9 137 < 0_-fvi_hrnjywg5_-kmj "documentation" 136
+(name "documentation"
+)
+(value "MolSystem Residue, coresponding to Coordinate Residue"
+)
+(uid "0_-fvi_hrnjywg5_-kmj"))
+($9 138 < 0_-fvi_hrnjywg5_-kmi "guid" 136
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00056"
+)
+(uid "0_-fvi_hrnjywg5_-kmi"))
+($9 139 < 0_-fvi_hrnjywg5_-kmh "isDerived" 134
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kmh"))
+($11 140 < 0_-fvi_hrnjywg5_-kmg "#<anon> (Residue, ResidueValidation)##," 109
+(name "")
+(uid "0_-fvi_hrnjywg5_-kmg"))
+($12 141 < 0_-fvi_hrnjywg5_-kmf "#0" 140
+(uid "0_-fvi_hrnjywg5_-kmf")
+(multiplicity "*"))
+($9 142 < 0_-fvi_hrnjywg5_-kme "guid" 141
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-13-15:55:55_00027"
+)
+(uid "0_-fvi_hrnjywg5_-kme"))
+($9 143 < 0_-fvi_hrnjywg5_-kmd "documentation" 141
+(name "documentation"
+)
+(value "Residues being validated"
+)
+(uid "0_-fvi_hrnjywg5_-kmd"))
+($12 144 < 0_-fvi_hrnjywg5_-kmc "#1" 140
+(uid "0_-fvi_hrnjywg5_-kmc")
+(multiplicity "*"))
+($9 145 < 0_-fvi_hrnjywg5_-kmb "guid" 144
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-13-15:55:55_00028"
+)
+(uid "0_-fvi_hrnjywg5_-kmb"))
+($9 146 < 0_-fvi_hrnjywg5_-kma "documentation" 144
+(name "documentation"
+)
+(value "Validation results that include Residue"
+)
+(uid "0_-fvi_hrnjywg5_-kma"))
+($14 147 < 0_-fvi_hrnjywg5_-km9 "KeywordDefinition_fits_Residue" 144
+(name "KeywordDefinition_fits_Residue"
+)
+(uid "0_-fvi_hrnjywg5_-km9")
+(body "code:python"
+"_"
+"ll= value.keywordDefinition.targetNames"
+"isValid = (not ll or self.qualifiedName in ll)"
+"_"
+"code:java"
+"_"
+"java.util.Set<java.lang.String> ll = other.getKeywordDefinition().getTargetNames();"
+"isValid = (ll.isEmpty() || ll.contains(getQualifiedName()));"
+))
+($9 148 < 0_-fvi_hrnjywg5_-km8 "guid" 147
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-15-11:19:44_00002"
+)
+(uid "0_-fvi_hrnjywg5_-km8"))
+($9 149 < 0_-fvi_hrnjywg5_-km7 "documentation" 109
+(name "documentation"
+)
+(value "Residue in Molsystem Coordinate description"
+)
+(uid "0_-fvi_hrnjywg5_-km7"))
+($9 150 < 0_-fvi_hrnjywg5_-km6 "guid" 109
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:55_00003"
+)
+(uid "0_-fvi_hrnjywg5_-km6"))
+($9 151 < 0_-fvi_hrnjywg5_-km5 "keyNames" 109
+(name "keyNames"
+)
+(value "seqCode, seqInsertCode"
+)
+(uid "0_-fvi_hrnjywg5_-km5"))
+($9 152 < 0_-fvi_hrnjywg5_-km4 "destructorCode:python" 109
+(name "destructorCode:python"
+)
+(value "# Check if there are models"
+"if not self.root.override:"
+"  # The following code interacts directly with the deletion implementation (use of 'objsToBeDeleted'). "
+"  # This is bad, but the only way to accomplish the desired result."
+"  if self.chain not in objsToBeDeleted:"
+"    if self.topObject.findFirstModel() is not None:"
+"      raise ApiError(\"Residues may not be deleted in StructureEnsembles with Models\")"
+)
+(uid "0_-fvi_hrnjywg5_-km4"))
+($9 153 < 0_-fvi_hrnjywg5_-km3 "destructorCode:java" 109
+(name "destructorCode:java"
+)
+(value "if (!getRoot().getOverride()) {"
+"  // The following code interacts directly with the deletion implementation (use of 'nowDeleted'). "
+"  // This is bad, but the only way to accomplish the desired result."
+"  if (!objsToBeDeleted.contains(getChain() && !(getTopObject().findFirstModel() == null)) {"
+"    throw new memops.general.ApiException(\"Residue \" + getFullKey() + \": Residues can not be deleted when models are present.\");"
+"  }"
+"}"
+)
+(uid "0_-fvi_hrnjywg5_-km3"))
+($7 154 < 0_-fvi_hrnjywg5_-km2 "Atom" 1
+(name "Atom"
+)
+(uid "0_-fvi_hrnjywg5_-km2"))
+($8 155 < 0_-fvi_hrnjywg5_-km1 "name" 154
+(changeability "frozen")
+(name "name"
+)
+(uid "0_-fvi_hrnjywg5_-km1")
+(multiplicity "1"))
+($9 156 < 0_-fvi_hrnjywg5_-km0 "documentation" 155
+(name "documentation"
+)
+(value "Atom Name - identical to Molsystem.Atom.name of corersponding Molsysterm Atom. Part of object key, and foreign key used for deriving the link to MolSystem.Atom"
+)
+(uid "0_-fvi_hrnjywg5_-km0"))
+($9 157 < 0_-fvi_hrnjywg5_-klz "guid" 155
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00066"
+)
+(uid "0_-fvi_hrnjywg5_-klz"))
+($10 158 < 0_-fvi_hrnjywg5_-kly "getAtom" 154
+(name "getAtom"
+)
+(uid "0_-fvi_hrnjywg5_-kly")
+(isQuery true))
+($9 159 < 0_-fvi_hrnjywg5_-klx "documentation" 158
+(name "documentation"
+)
+(value "getter for derived link 'atom'"
+)
+(uid "0_-fvi_hrnjywg5_-klx"))
+($9 160 < 0_-fvi_hrnjywg5_-klw "opType" 158
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-klw"))
+($9 161 < 0_-fvi_hrnjywg5_-klv "guid" 158
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00068"
+)
+(uid "0_-fvi_hrnjywg5_-klv"))
+($9 162 < 0_-fvi_hrnjywg5_-klu "code:java" 158
+(name "code:java"
+)
+(value "result = getResidue().getResidue().findFirstAtom(\"name\", getName());"
+)
+(uid "0_-fvi_hrnjywg5_-klu"))
+($9 163 < 0_-fvi_hrnjywg5_-klt "code:python" 158
+(name "code:python"
+)
+(value "# NB left with direct access for speed only"
+"residueDict= dataDict['residue'].__dict__"
+"chain = residueDict['chain']"
+"result = chain.getByNavigation("
+" 'structureEnsemble', "
+" 'molSystem', "
+" ('chains', chain.__dict__['code']),"
+" ('residues', residueDict['seqId']), "
+" ('atoms', dataDict['name']), "
+")"
+)
+(uid "0_-fvi_hrnjywg5_-klt"))
+($8 164 < 0_-fvi_hrnjywg5_-kls "altLocationCode" 154
+(initialValue " "
+)
+(changeability "frozen")
+(name "altLocationCode"
+)
+(uid "0_-fvi_hrnjywg5_-kls")
+(multiplicity "1"))
+($9 165 < 0_-fvi_hrnjywg5_-klr "documentation" 164
+(name "documentation"
+)
+(value "Alternative locatoin code defaults to single space (' ')."
+)
+(uid "0_-fvi_hrnjywg5_-klr"))
+($9 166 < 0_-fvi_hrnjywg5_-klq "guid" 164
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00005"
+)
+(uid "0_-fvi_hrnjywg5_-klq"))
+($8 167 < 0_-fvi_hrnjywg5_-klp "index" 154
+(changeability "frozen")
+(name "index"
+)
+(uid "0_-fvi_hrnjywg5_-klp")
+(multiplicity "1"))
+($9 168 < 0_-fvi_hrnjywg5_-klo "isAutomatic" 167
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-klo"))
+($9 169 < 0_-fvi_hrnjywg5_-kln "documentation" 167
+(name "documentation"
+)
+(value "index of Atom in list of Atoms. Set by implementation."
+)
+(uid "0_-fvi_hrnjywg5_-kln"))
+($9 170 < 0_-fvi_hrnjywg5_-klm "guid" 167
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00006"
+)
+(uid "0_-fvi_hrnjywg5_-klm"))
+($14 171 < 0_-fvi_hrnjywg5_-kll "index_point_to_object_in_StructureEnsemble_orderedAtoms" 167
+(name "index_point_to_object_in_StructureEnsemble_orderedAtoms"
+)
+(uid "0_-fvi_hrnjywg5_-kll")
+(body "code:python"
+"_"
+"self.topObject.__dict__['orderedAtoms'][value] is self"
+"_"
+"code:java"
+"_"
+"true /* NBNB TBD */"
+))
+($9 172 < 0_-fvi_hrnjywg5_-klk "guid" 171
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-07-12:25:59_00001"
+)
+(uid "0_-fvi_hrnjywg5_-klk"))
+($8 173 < 0_85r_ih391bwo_-p95 "elementName" 154
+(initialValue "Unknown"
+)
+(name "elementName"
+)
+(uid "0_85r_ih391bwo_-p95")
+(multiplicity "1"))
+($9 174 < 0_85r_ih391bwo_-p94 "documentation" 173
+(name "documentation"
+)
+(value "Element name (e.g. 'C', 'He', 'Sn'). V3 successor of 'elementSymbol'"
+)
+(uid "0_85r_ih391bwo_-p94"))
+($9 175 < 0_85r_ih391bwo_-p91 "guid" 173
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-11-17-18:46:32_00001"
+)
+(uid "0_85r_ih391bwo_-p91"))
+($14 176 < 0_85r_ih391bwo_-p93 "element_names_are_Titlecase" 173
+(name "element_names_are_Titlecase"
+)
+(uid "0_85r_ih391bwo_-p93")
+(body "python"
+"_"
+"value == value.title()"
+))
+($9 177 < 0_85r_ih391bwo_-p92 "guid" 176
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2015-11-17-18:46:32_00002"
+)
+(uid "0_85r_ih391bwo_-p92"))
+($8 178 < 0_-fvi_hrnjywg5_-klj "elementSymbol" 154
+(changeability "frozen")
+(name "elementSymbol"
+)
+(uid "0_-fvi_hrnjywg5_-klj")
+(multiplicity "1"))
+($9 179 < 0_-fvi_hrnjywg5_-kli "isDerived" 178
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kli"))
+($9 180 < 0_-fvi_hrnjywg5_-klh "documentation" 178
+(name "documentation"
+)
+(value "Element Symbol (e.g. 'C', 'He', 'Sn'). Derived from link to Atom. Deprecated - used for V2 compatibility only."
+)
+(uid "0_-fvi_hrnjywg5_-klh"))
+($9 181 < 0_-fvi_hrnjywg5_-klg "guid" 178
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00067"
+)
+(uid "0_-fvi_hrnjywg5_-klg"))
+($10 182 < 0_-fvi_hrnjywg5_-klf "getElementSymbol" 154
+(name "getElementSymbol"
+)
+(uid "0_-fvi_hrnjywg5_-klf")
+(isQuery true))
+($9 183 < 0_-fvi_hrnjywg5_-kle "opType" 182
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kle"))
+($9 184 < 0_-fvi_hrnjywg5_-kld "documentation" 182
+(name "documentation"
+)
+(value "getter for derived attribute elementSymbol"
+)
+(uid "0_-fvi_hrnjywg5_-kld"))
+($9 185 < 0_-fvi_hrnjywg5_-klc "guid" 182
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00070"
+)
+(uid "0_-fvi_hrnjywg5_-klc"))
+($9 186 < 0_-fvi_hrnjywg5_-klb "code:java" 182
+(name "code:java"
+)
+(value "ccp.api.molecule.ChemComp.AbstractChemAtom rr = getResidue().getResidue().getChemCompVar().findFirstChemAtom(\"name\", getName());"
+""
+"if (rr instanceof ccp.api.molecule.ChemComp.ChemAtom)"
+"  result = ((ccp.api.molecule.ChemComp.ChemAtom) rr).getElementSymbol();"
+"else"
+"  result = null;"
+)
+(uid "0_-fvi_hrnjywg5_-klb"))
+($9 187 < 0_-fvi_hrnjywg5_-kla "code:python" 182
+(name "code:python"
+)
+(value "result = self.elementName"
+"if result == 'Unknown':"
+"  residue = self.residue.residue"
+"  if residue is not None:"
+"    atom = residue.chemCompVar.findFirstChemAtom(name=self.name)"
+"    if atom is not None and atom.className == 'ChemAtom':"
+"      result = atom.elementSymbol"
+)
+(uid "0_-fvi_hrnjywg5_-kla"))
+($10 188 < 0_-fvi_hrnjywg5_-kl9 "getChemAtom" 154
+(name "getChemAtom"
+)
+(uid "0_-fvi_hrnjywg5_-kl9")
+(isQuery true))
+($9 189 < 0_-fvi_hrnjywg5_-kl8 "documentation" 188
+(name "documentation"
+)
+(value "getter for derived link ChemAtom"
+)
+(uid "0_-fvi_hrnjywg5_-kl8"))
+($9 190 < 0_-fvi_hrnjywg5_-kl7 "opType" 188
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kl7"))
+($9 191 < 0_-fvi_hrnjywg5_-kl6 "guid" 188
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00072"
+)
+(uid "0_-fvi_hrnjywg5_-kl6"))
+($9 192 < 0_-fvi_hrnjywg5_-kl5 "code:java" 188
+(name "code:java"
+)
+(value "ccp.api.molecule.ChemComp.AbstractChemAtom rr = getResidue().getResidue().getChemCompVar().findFirstChemAtom(\"name\", getName());"
+""
+"if (rr instanceof ccp.api.molecule.ChemComp.ChemAtom)"
+"  result = (ccp.api.molecule.ChemComp.ChemAtom) rr;"
+"else"
+"  result = null;"
+)
+(uid "0_-fvi_hrnjywg5_-kl5"))
+($9 193 < 0_-fvi_hrnjywg5_-kl4 "code:python" 188
+(name "code:python"
+)
+(value "residue = self.residue.residue"
+"if residue is None:"
+"  result = None"
+"else:"
+"  result = residue.chemCompVar.findFirstChemAtom(name=self.name)"
+"  if result and result.className != 'ChemAtom':"
+"    result = None"
+)
+(uid "0_-fvi_hrnjywg5_-kl4"))
+($8 194 < 0_63g_i1m6g9jk_-p98 "iupacNames" 154
+(name "iupacNames"
+)
+(uid "0_63g_i1m6g9jk_-p98")
+(multiplicity "*"))
+($9 195 < 0_63g_i1m6g9jk_-p97 "documentation" 194
+(name "documentation"
+)
+(value "Corresponding IUPAC names,that can be used for coordinates."
+"NBNB TBD this list goes with a iupacNameIndex matrix, so that every atom in every model can have a different IUPAC name (e.g. for assignments like HBX."
+)
+(uid "0_63g_i1m6g9jk_-p97"))
+($9 196 < 0_63g_i1m6g9jk_-p95 "guid" 194
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2014-10-23-17:02:39_00001"
+)
+(uid "0_63g_i1m6g9jk_-p95"))
+($9 197 < 0_63g_i1m6g9jk_-p96 "baseName" 194
+(name "baseName"
+)
+(value "iupacName"
+)
+(uid "0_63g_i1m6g9jk_-p96"))
+($8 198 < 0_-fvi_hrnjywg5_-kl3 "coordinates" 154
+(changeability "frozen")
+(name "coordinates"
+)
+(uid "0_-fvi_hrnjywg5_-kl3")
+(multiplicity "*"))
+($9 199 < 0_-fvi_hrnjywg5_-kl2 "isDerived" 198
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kl2"))
+($9 200 < 0_-fvi_hrnjywg5_-kl1 "documentation" 198
+(name "documentation"
+)
+(value "Coordinates of Atom in all models, packed as [x1,y1,z1,x2,y2,z2,x3,...]"
+)
+(uid "0_-fvi_hrnjywg5_-kl1"))
+($9 201 < 0_-fvi_hrnjywg5_-kl0 "baseName" 198
+(name "baseName"
+)
+(value "coordinate"
+)
+(uid "0_-fvi_hrnjywg5_-kl0"))
+($9 202 < 0_-fvi_hrnjywg5_-kkz "guid" 198
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00007"
+)
+(uid "0_-fvi_hrnjywg5_-kkz"))
+($8 203 < 0_-fvi_hrnjywg5_-kky "bFactors" 154
+(changeability "frozen")
+(name "bFactors"
+)
+(uid "0_-fvi_hrnjywg5_-kky")
+(multiplicity "*"))
+($9 204 < 0_-fvi_hrnjywg5_-kkx "documentation" 203
+(name "documentation"
+)
+(value "bFActors of Atom in all models  in model order."
+)
+(uid "0_-fvi_hrnjywg5_-kkx"))
+($9 205 < 0_-fvi_hrnjywg5_-kkw "isDerived" 203
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kkw"))
+($9 206 < 0_-fvi_hrnjywg5_-kkv "baseName" 203
+(name "baseName"
+)
+(value "bFactor"
+)
+(uid "0_-fvi_hrnjywg5_-kkv"))
+($9 207 < 0_-fvi_hrnjywg5_-kku "guid" 203
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00009"
+)
+(uid "0_-fvi_hrnjywg5_-kku"))
+($8 208 < 0_-fvi_hrnjywg5_-kkt "occupancies" 154
+(changeability "frozen")
+(name "occupancies"
+)
+(uid "0_-fvi_hrnjywg5_-kkt")
+(multiplicity "*"))
+($9 209 < 0_-fvi_hrnjywg5_-kks "documentation" 208
+(name "documentation"
+)
+(value "Coordinates of Atom in all models, in model order."
+)
+(uid "0_-fvi_hrnjywg5_-kks"))
+($9 210 < 0_-fvi_hrnjywg5_-kkr "isDerived" 208
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kkr"))
+($9 211 < 0_-fvi_hrnjywg5_-kkq "baseName" 208
+(name "baseName"
+)
+(value "occupancy"
+)
+(uid "0_-fvi_hrnjywg5_-kkq"))
+($9 212 < 0_-fvi_hrnjywg5_-kkp "guid" 208
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00010"
+)
+(uid "0_-fvi_hrnjywg5_-kkp"))
+($10 213 < 0_-fvi_hrnjywg5_-kki "getCoordinates" 154
+(name "getCoordinates"
+)
+(uid "0_-fvi_hrnjywg5_-kki")
+(isQuery true))
+($9 214 < 0_-fvi_hrnjywg5_-kkh "documentation" 213
+(name "documentation"
+)
+(value "getter for derived attribute coordinates"
+)
+(uid "0_-fvi_hrnjywg5_-kkh"))
+($9 215 < 0_-fvi_hrnjywg5_-kkg "opType" 213
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kkg"))
+($9 216 < 0_-fvi_hrnjywg5_-kkf "code:java" 213
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kkf"))
+($9 217 < 0_-fvi_hrnjywg5_-kke "code:python" 213
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  result = dataMatrix.getSubmatrixData(point=(0,self.index,), shape=(0,1,))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.topObject)"
+)
+(uid "0_-fvi_hrnjywg5_-kke"))
+($9 218 < 0_-fvi_hrnjywg5_-kkd "guid" 213
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00011"
+)
+(uid "0_-fvi_hrnjywg5_-kkd"))
+($10 219 < 0_-fvi_hrnjywg5_-kkc "getBFactors" 154
+(name "getBFactors"
+)
+(uid "0_-fvi_hrnjywg5_-kkc")
+(isQuery true))
+($9 220 < 0_-fvi_hrnjywg5_-kkb "documentation" 219
+(name "documentation"
+)
+(value "getter for derived attribute bFactors"
+)
+(uid "0_-fvi_hrnjywg5_-kkb"))
+($9 221 < 0_-fvi_hrnjywg5_-kka "opType" 219
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kka"))
+($9 222 < 0_-fvi_hrnjywg5_-kk9 "code:java" 219
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kk9"))
+($9 223 < 0_-fvi_hrnjywg5_-kk8 "code:python" 219
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='bFactors')"
+"if dataMatrix:"
+"  result = dataMatrix.getSubmatrixData(point=(0,self.index,), shape=(0,1,))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'bFactors''\" % self.topObject)"
+)
+(uid "0_-fvi_hrnjywg5_-kk8"))
+($9 224 < 0_-fvi_hrnjywg5_-kk7 "guid" 219
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00013"
+)
+(uid "0_-fvi_hrnjywg5_-kk7"))
+($10 225 < 0_-fvi_hrnjywg5_-kk6 "getOccupancies" 154
+(name "getOccupancies"
+)
+(uid "0_-fvi_hrnjywg5_-kk6")
+(isQuery true))
+($9 226 < 0_-fvi_hrnjywg5_-kk5 "documentation" 225
+(name "documentation"
+)
+(value "getter for derived attribute occupancies"
+)
+(uid "0_-fvi_hrnjywg5_-kk5"))
+($9 227 < 0_-fvi_hrnjywg5_-kk4 "opType" 225
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kk4"))
+($9 228 < 0_-fvi_hrnjywg5_-kk3 "code:java" 225
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kk3"))
+($9 229 < 0_-fvi_hrnjywg5_-kk2 "code:python" 225
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='occupancies')"
+"if dataMatrix:"
+"  result = dataMatrix.getSubmatrixData(point=(0,self.index,), shape=(0,1,))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'occupancies''\" % self.topObject)"
+)
+(uid "0_-fvi_hrnjywg5_-kk2"))
+($9 230 < 0_-fvi_hrnjywg5_-kk1 "guid" 225
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00014"
+)
+(uid "0_-fvi_hrnjywg5_-kk1"))
+($10 231 < 0_-fvi_hrnjywg5_-kk0 "getSubmatrixData#Word##IeeeFloat*" 154
+(name "getSubmatrixData"
+)
+(uid "0_-fvi_hrnjywg5_-kk0")
+(isQuery true))
+($15 232 < 0_-fvi_hrnjywg5_-kjz "name" 231
+(name "name"
+)
+(uid "0_-fvi_hrnjywg5_-kjz"))
+($9 233 < 0_-fvi_hrnjywg5_-kjy "guid" 232
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00002"
+)
+(uid "0_-fvi_hrnjywg5_-kjy"))
+($15 234 < 0_-fvi_hrnjywg5_-kjx "result" 231
+(name "result"
+)
+(kind "return")
+(uid "0_-fvi_hrnjywg5_-kjx"))
+($9 235 < 0_-fvi_hrnjywg5_-kjw "guid" 234
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00003"
+)
+(uid "0_-fvi_hrnjywg5_-kjw"))
+($9 236 < 0_-fvi_hrnjywg5_-kjv "opType" 231
+(name "opType"
+)
+(value "otherQuery"
+)
+(uid "0_-fvi_hrnjywg5_-kjv"))
+($9 237 < 0_-fvi_hrnjywg5_-kju "documentation" 231
+(name "documentation"
+)
+(value "Get submatrix of StructureEnsemble data matrix named 'name' belonging to Atom"
+)
+(uid "0_-fvi_hrnjywg5_-kju"))
+($9 238 < 0_-fvi_hrnjywg5_-kjt "guid" 231
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kjt"))
+($9 239 < 0_-fvi_hrnjywg5_-kjs "code:java" 231
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kjs"))
+($9 240 < 0_-fvi_hrnjywg5_-kjr "code:python" 231
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name=name)"
+"if dataMatrix:"
+"  result = dataMatrix.getSubMatrixData(point=(0,self.index,), shape=(0,1,) )"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named %s'\" % (self.topObject, name))"
+)
+(uid "0_-fvi_hrnjywg5_-kjr"))
+($10 241 < 0_-fvi_hrnjywg5_-kjq "setSubmatrixData#Word#IeeeFloat*" 154
+(name "setSubmatrixData"
+)
+(uid "0_-fvi_hrnjywg5_-kjq"))
+($15 242 < 0_-fvi_hrnjywg5_-kjp "name" 241
+(name "name"
+)
+(uid "0_-fvi_hrnjywg5_-kjp"))
+($9 243 < 0_-fvi_hrnjywg5_-kjo "guid" 242
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00005"
+)
+(uid "0_-fvi_hrnjywg5_-kjo"))
+($15 244 < 0_-fvi_hrnjywg5_-kjn "values" 241
+(name "values"
+)
+(uid "0_-fvi_hrnjywg5_-kjn"))
+($9 245 < 0_-fvi_hrnjywg5_-kjm "guid" 244
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00007"
+)
+(uid "0_-fvi_hrnjywg5_-kjm"))
+($9 246 < 0_-fvi_hrnjywg5_-kjl "documentation" 241
+(name "documentation"
+)
+(value "set all Submatrix data values for matrix called 'name' corresponding to this Atom.It is recommended to use the setters on the Model instance where possible, as this function will be slower"
+)
+(uid "0_-fvi_hrnjywg5_-kjl"))
+($9 247 < 0_-fvi_hrnjywg5_-kjk "opType" 241
+(name "opType"
+)
+(value "otherModify"
+)
+(uid "0_-fvi_hrnjywg5_-kjk"))
+($9 248 < 0_-fvi_hrnjywg5_-kjj "code:java" 241
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kjj"))
+($9 249 < 0_-fvi_hrnjywg5_-kji "code:python" 241
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name=name)"
+"if dataMatrix:"
+"  dataMatrix.setSubMatrixData(point=(0,self.index,), shape=(0,1,), values=values)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named %s'\" % (self.topObject, name))"
+)
+(uid "0_-fvi_hrnjywg5_-kji"))
+($9 250 < 0_-fvi_hrnjywg5_-kjh "guid" 241
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00004"
+)
+(uid "0_-fvi_hrnjywg5_-kjh"))
+($10 251 < 0_-fvi_hrnjywg5_-kjg "setCoordinate#Int#IeeeFloat3" 154
+(name "setCoordinate"
+)
+(uid "0_-fvi_hrnjywg5_-kjg"))
+($15 252 < 0_-fvi_hrnjywg5_-kjf "index" 251
+(name "index"
+)
+(uid "0_-fvi_hrnjywg5_-kjf"))
+($9 253 < 0_-fvi_hrnjywg5_-kje "guid" 252
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00016"
+)
+(uid "0_-fvi_hrnjywg5_-kje"))
+($15 254 < 0_-fvi_hrnjywg5_-kjd "values" 251
+(name "values"
+)
+(uid "0_-fvi_hrnjywg5_-kjd"))
+($9 255 < 0_-fvi_hrnjywg5_-kjc "guid" 254
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00017"
+)
+(uid "0_-fvi_hrnjywg5_-kjc"))
+($9 256 < 0_-fvi_hrnjywg5_-kjb "documentation" 251
+(name "documentation"
+)
+(value "set coordinate triplet for current atom and model at index."
+)
+(uid "0_-fvi_hrnjywg5_-kjb"))
+($9 257 < 0_-fvi_hrnjywg5_-kja "opType" 251
+(name "opType"
+)
+(value "otherModify"
+)
+(uid "0_-fvi_hrnjywg5_-kja"))
+($9 258 < 0_-fvi_hrnjywg5_-kj9 "code:java" 251
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kj9"))
+($9 259 < 0_-fvi_hrnjywg5_-kj8 "code:python" 251
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  dataMatrix.setSubMatrixData(point=(index,self.index,), shape=(1,1,), values=values)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.topObject)"
+)
+(uid "0_-fvi_hrnjywg5_-kj8"))
+($9 260 < 0_-fvi_hrnjywg5_-kj7 "guid" 251
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00015"
+)
+(uid "0_-fvi_hrnjywg5_-kj7"))
+($10 261 < 0_-fvi_hrnjywg5_-kj6 "setBFactor#Int#IeeeFloat" 154
+(name "setBFactor"
+)
+(uid "0_-fvi_hrnjywg5_-kj6"))
+($15 262 < 0_-fvi_hrnjywg5_-kj5 "index" 261
+(name "index"
+)
+(uid "0_-fvi_hrnjywg5_-kj5"))
+($9 263 < 0_-fvi_hrnjywg5_-kj4 "guid" 262
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00026"
+)
+(uid "0_-fvi_hrnjywg5_-kj4"))
+($15 264 < 0_-fvi_hrnjywg5_-kj3 "value" 261
+(name "value"
+)
+(uid "0_-fvi_hrnjywg5_-kj3"))
+($9 265 < 0_-fvi_hrnjywg5_-kj2 "guid" 264
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00027"
+)
+(uid "0_-fvi_hrnjywg5_-kj2"))
+($9 266 < 0_-fvi_hrnjywg5_-kj1 "documentation" 261
+(name "documentation"
+)
+(value "set B Factor for current atom and model at index."
+)
+(uid "0_-fvi_hrnjywg5_-kj1"))
+($9 267 < 0_-fvi_hrnjywg5_-kj0 "opType" 261
+(name "opType"
+)
+(value "otherModify"
+)
+(uid "0_-fvi_hrnjywg5_-kj0"))
+($9 268 < 0_-fvi_hrnjywg5_-kiz "code:java" 261
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kiz"))
+($9 269 < 0_-fvi_hrnjywg5_-kiy "code:python" 261
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='bFactors')"
+"if dataMatrix:"
+"  dataMatrix.setPointValue(point=(index,self.index), value=value)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'bFactors''\" % self.topObject)"
+)
+(uid "0_-fvi_hrnjywg5_-kiy"))
+($9 270 < 0_-fvi_hrnjywg5_-kix "guid" 261
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00025"
+)
+(uid "0_-fvi_hrnjywg5_-kix"))
+($10 271 < 0_-fvi_hrnjywg5_-kiw "setOccupancy#Int#IeeeFloat" 154
+(name "setOccupancy"
+)
+(uid "0_-fvi_hrnjywg5_-kiw"))
+($15 272 < 0_-fvi_hrnjywg5_-kiv "index" 271
+(name "index"
+)
+(uid "0_-fvi_hrnjywg5_-kiv"))
+($9 273 < 0_-fvi_hrnjywg5_-kiu "guid" 272
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00029"
+)
+(uid "0_-fvi_hrnjywg5_-kiu"))
+($15 274 < 0_-fvi_hrnjywg5_-kit "value" 271
+(name "value"
+)
+(uid "0_-fvi_hrnjywg5_-kit"))
+($9 275 < 0_-fvi_hrnjywg5_-kis "guid" 274
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00030"
+)
+(uid "0_-fvi_hrnjywg5_-kis"))
+($9 276 < 0_-fvi_hrnjywg5_-kir "documentation" 271
+(name "documentation"
+)
+(value "set occupancy for current atom and model at index."
+)
+(uid "0_-fvi_hrnjywg5_-kir"))
+($9 277 < 0_-fvi_hrnjywg5_-kiq "opType" 271
+(name "opType"
+)
+(value "otherModify"
+)
+(uid "0_-fvi_hrnjywg5_-kiq"))
+($9 278 < 0_-fvi_hrnjywg5_-kip "code:java" 271
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kip"))
+($9 279 < 0_-fvi_hrnjywg5_-kio "code:python" 271
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='occupancies')"
+"if dataMatrix:"
+"  dataMatrix.setPointValue(point=(index,self.index), value=value)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'occupancies''\" % self.topObject)"
+)
+(uid "0_-fvi_hrnjywg5_-kio"))
+($9 280 < 0_-fvi_hrnjywg5_-kin "guid" 271
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00028"
+)
+(uid "0_-fvi_hrnjywg5_-kin"))
+($10 281 < 0_-fvi_hrnjywg5_-kim "setSubmatrixValues#Word#Word#IeeeFloat*" 154
+(name "setSubmatrixValues"
+)
+(uid "0_-fvi_hrnjywg5_-kim"))
+($15 282 < 0_-fvi_hrnjywg5_-kij "index" 281
+(name "index"
+)
+(uid "0_-fvi_hrnjywg5_-kij"))
+($9 283 < 0_-fvi_hrnjywg5_-kii "guid" 282
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-07-12:25:59_00004"
+)
+(uid "0_-fvi_hrnjywg5_-kii"))
+($15 284 < 0_-fvi_hrnjywg5_-kil "name" 281
+(name "name"
+)
+(uid "0_-fvi_hrnjywg5_-kil"))
+($9 285 < 0_-fvi_hrnjywg5_-kik "guid" 284
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-07-12:25:59_00003"
+)
+(uid "0_-fvi_hrnjywg5_-kik"))
+($15 286 < 0_-fvi_hrnjywg5_-kih "values" 281
+(name "values"
+)
+(uid "0_-fvi_hrnjywg5_-kih"))
+($9 287 < 0_-fvi_hrnjywg5_-kig "guid" 286
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-07-12:25:59_00005"
+)
+(uid "0_-fvi_hrnjywg5_-kig"))
+($9 288 < 0_-fvi_hrnjywg5_-kif "documentation" 281
+(name "documentation"
+)
+(value "set submatrix data vaues for current atom and model at index. NB values are passed in as a list even where there is only one."
+)
+(uid "0_-fvi_hrnjywg5_-kif"))
+($9 289 < 0_-fvi_hrnjywg5_-kie "opType" 281
+(name "opType"
+)
+(value "otherModify"
+)
+(uid "0_-fvi_hrnjywg5_-kie"))
+($9 290 < 0_-fvi_hrnjywg5_-kid "code:java" 281
+(name "code:java"
+)
+(value "result = null; /* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kid"))
+($9 291 < 0_-fvi_hrnjywg5_-kic "code:python" 281
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name=name)"
+"if dataMatrix:"
+"  dataMatrix.setSubMatrixData(point=(index,self.index,), shape=(1,1,), values=values)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named %s'\" % (self.topObject, name))"
+)
+(uid "0_-fvi_hrnjywg5_-kic"))
+($9 292 < 0_-fvi_hrnjywg5_-kib "guid" 281
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-07-12:25:59_00002"
+)
+(uid "0_-fvi_hrnjywg5_-kib"))
+($8 293 < ajvq9s_joo_iprhqro9_-p98 "implSpecificNames" 154
+(changeability "frozen")
+(name "implSpecificNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p98")
+(multiplicity "*"))
+($9 294 < ajvq9s_joo_iprhqro9_-p97 "documentation" 293
+(name "documentation"
+)
+(value "Implementation attribute. Stores model-specific atom names."
+"Used by Atom.modelSpecificNames and Model.specificAtomNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p97"))
+($9 295 < ajvq9s_joo_iprhqro9_-p83 "guid" 293
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:49:16_00001"
+)
+(uid "ajvq9s_joo_iprhqro9_-p83"))
+($9 296 < ajvq9s_joo_iprhqro9_-p87 "baseName" 293
+(name "baseName"
+)
+(value "implSpecificName"
+)
+(uid "ajvq9s_joo_iprhqro9_-p87"))
+($8 297 < ajvq9s_joo_iprhqro9_-p96 "modelSpecificNames" 154
+(name "modelSpecificNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p96")
+(multiplicity "*"))
+($9 298 < ajvq9s_joo_iprhqro9_-p95 "documentation" 297
+(name "documentation"
+)
+(value "Model-specific atom names. Defaults to Atom.name"
+)
+(uid "ajvq9s_joo_iprhqro9_-p95"))
+($9 299 < ajvq9s_joo_iprhqro9_-p94 "isDerived" 297
+(name "isDerived"
+)
+(value "True"
+)
+(uid "ajvq9s_joo_iprhqro9_-p94"))
+($9 300 < ajvq9s_joo_iprhqro9_-p86 "baseName" 297
+(name "baseName"
+)
+(value "modelSpecificNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p86"))
+($9 301 < ajvq9s_joo_iprhqro9_-p80 "guid" 297
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00001"
+)
+(uid "ajvq9s_joo_iprhqro9_-p80"))
+($10 302 < ajvq9s_joo_iprhqro9_-p91 "getModelSpecificNames" 154
+(name "getModelSpecificNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p91")
+(isQuery true))
+($9 303 < ajvq9s_joo_iprhqro9_-p90 "documentation" 302
+(name "documentation"
+)
+(value "getter for derived attribute modelSpecificNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p90"))
+($9 304 < ajvq9s_joo_iprhqro9_-p8z "opType" 302
+(name "opType"
+)
+(value "get"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8z"))
+($9 305 < ajvq9s_joo_iprhqro9_-p8y "code:python" 302
+(name "code:python"
+)
+(value "result = self.implSpecificNames"
+"if not result:"
+"  nModels = len(self.topObject.models)"
+"  result = nModels * (self.name,)"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8y"))
+($9 306 < ajvq9s_joo_iprhqro9_-p7z "guid" 302
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00002"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7z"))
+($10 307 < ajvq9s_joo_iprhqro9_-p8x "setModelSpecificNames" 154
+(name "setModelSpecificNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8x"))
+($9 308 < ajvq9s_joo_iprhqro9_-p8w "documentation" 307
+(name "documentation"
+)
+(value "setter for derived attribute modelSpecificNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8w"))
+($9 309 < ajvq9s_joo_iprhqro9_-p8v "opType" 307
+(name "opType"
+)
+(value "set"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8v"))
+($9 310 < ajvq9s_joo_iprhqro9_-p8u "code:python" 307
+(name "code:python"
+)
+(value "if values:"
+"  if len(values) == len(self.topObject.models):"
+"    self.__dict__['implSpecificNames'] = list(values)"
+"  else:"
+"    raise ApiError(\"Number of specificAtomNames must match number of models\")"
+"else:"
+"  self.__dict__['implSpecificNames'] = []"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8u"))
+($9 311 < ajvq9s_joo_iprhqro9_-p7y "guid" 307
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00003"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7y"))
+($10 312 < ajvq9s_joo_iprhqro9_-p8s "changeModelSpecificName#Model#Line" 154
+(name "changeModelSpecificName"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8s"))
+($15 313 < ajvq9s_joo_iprhqro9_-p8m "model" 312
+(name "model"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8m"))
+($9 314 < ajvq9s_joo_iprhqro9_-p8l "documentation" 313
+(name "documentation"
+)
+(value "Model whose modelSpecific name we want to set"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8l"))
+($9 315 < ajvq9s_joo_iprhqro9_-p7w "guid" 313
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00006"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7w"))
+($15 316 < ajvq9s_joo_iprhqro9_-p8o "value" 312
+(name "value"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8o"))
+($9 317 < ajvq9s_joo_iprhqro9_-p8n "documentation" 316
+(name "documentation"
+)
+(value "value of new name"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8n"))
+($9 318 < ajvq9s_joo_iprhqro9_-p7x "guid" 316
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00005"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7x"))
+($9 319 < ajvq9s_joo_iprhqro9_-p8r "documentation" 312
+(name "documentation"
+)
+(value "Set modelSpecificName to value 'value' for model 'model'"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8r"))
+($9 320 < ajvq9s_joo_iprhqro9_-p8q "opType" 312
+(name "opType"
+)
+(value "other"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8q"))
+($9 321 < ajvq9s_joo_iprhqro9_-p8p "code:python" 312
+(name "code:python"
+)
+(value "if not isinstance(model, Model):"
+"  raise ApiError(\"input parameter 'model' is not of class ccp.molecule.MolStructure.Model\")"
+""
+"if not isinstance(value, str):"
+"  raise ApiError(\"input parameter 'value' is not a string\")"
+""
+"if model.topObject is not self.topObject:"
+"  raise ApiError(\" Model %s and Atom %s do not belong to the same StructureEnsemble\" % (model, self))"
+""
+"index = model.index"
+"ll = self.__dict__['implSpecificNames']"
+"if not ll:"
+"  nModels = len(self.topObject.models)"
+"  ll = self.__dict__['implSpecificNames'] = nModels * [self.name]"
+"ll[index] = value"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8p"))
+($9 322 < ajvq9s_joo_iprhqro9_-p7v "guid" 312
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00004"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7v"))
+($10 323 < ajvq9s_joo_iprhqro9_-p8e "fetchModelSpecificName#Model##Line" 154
+(name "fetchModelSpecificName"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8e")
+(isQuery true))
+($15 324 < ajvq9s_joo_iprhqro9_-p8a "model" 323
+(name "model"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8a"))
+($9 325 < ajvq9s_joo_iprhqro9_-p89 "documentation" 324
+(name "documentation"
+)
+(value "Model defining which specific name to fetch."
+)
+(uid "ajvq9s_joo_iprhqro9_-p89"))
+($9 326 < ajvq9s_joo_iprhqro9_-p7u "guid" 324
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00008"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7u"))
+($15 327 < ajvq9s_joo_iprhqro9_-p88 "result" 323
+(name "result"
+)
+(kind "return")
+(uid "ajvq9s_joo_iprhqro9_-p88"))
+($9 328 < ajvq9s_joo_iprhqro9_-p7t "guid" 327
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00009"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7t"))
+($9 329 < ajvq9s_joo_iprhqro9_-p8d "documentation" 323
+(name "documentation"
+)
+(value "Get modelSpecificName value for model 'model'"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8d"))
+($9 330 < ajvq9s_joo_iprhqro9_-p8c "opType" 323
+(name "opType"
+)
+(value "other"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8c"))
+($9 331 < ajvq9s_joo_iprhqro9_-p8b "code:python" 323
+(name "code:python"
+)
+(value "if model.topObject is not self.topObject:"
+"  raise ApiError(\" Model %s and Atom %s do not belong to the same StructureEnsemble\" % (model, self))"
+""
+"if model.qualifiedName != 'ccp.molecule.MolStructure.Model':"
+"  raise ApiError(\"input parameter 'model' is not of class ccp.molecule.MolStructure.Model\")"
+""
+"index = model.index"
+"ll = self.__dict__['implSpecificNames']"
+"if ll:"
+"  result = ll[index]"
+"else:"
+"  result = self.name"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8b"))
+($9 332 < ajvq9s_joo_iprhqro9_-p7s "guid" 323
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00007"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7s"))
+($10 333 < 0_-f39_izajw27c_-p6w "getCoords" 154
+(name "getCoords"
+)
+(uid "0_-f39_izajw27c_-p6w")
+(isQuery true))
+($9 334 < 0_-f39_izajw27c_-p6v "opType" 333
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-f39_izajw27c_-p6v"))
+($9 335 < 0_-f39_izajw27c_-p6u "code:python" 333
+(name "code:python"
+)
+(value "models = self.topObject.models"
+"dd = dataDict['coords']"
+"if len(dd) < len(models):"
+"  missing = models.difference(x.model for x in dd.values())"
+"  for model in missing:"
+"    Coord(self, model=model)"
+"result = frozenset(dd.values())"
+)
+(uid "0_-f39_izajw27c_-p6u"))
+($9 336 < 0_-f39_izajw27c_-p6t "guid" 333
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-11-17:36:15_00001"
+)
+(uid "0_-f39_izajw27c_-p6t"))
+($10 337 < 0_-f39_izajw27c_-p6m "newCoord" 154
+(name "newCoord"
+)
+(uid "0_-f39_izajw27c_-p6m"))
+($9 338 < 0_-f39_izajw27c_-p6l "opType" 337
+(name "opType"
+)
+(value "new"
+)
+(uid "0_-f39_izajw27c_-p6l"))
+($9 339 < 0_-f39_izajw27c_-p6k "code:python" 337
+(name "code:python"
+)
+(value "model = attrlinks.get('model')"
+"for coord in self.__dict__['coords'].values():"
+"  if coord.__dict__['model'] is model:"
+"    result = coord"
+"    break"
+"else:"
+"  result = Coord(self, **attrlinks)"
+)
+(uid "0_-f39_izajw27c_-p6k"))
+($9 340 < 0_-f39_izajw27c_-p6j "guid" 337
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-22-17:23:27_00031"
+)
+(uid "0_-f39_izajw27c_-p6j"))
+($13 341 < 0_-fvi_hrnjywg5_-khz "#<anon> (Atom, DataObject)" 154
+(uid "0_-fvi_hrnjywg5_-khz"))
+($11 342 < 0_-fvi_hrnjywg5_-khy "#<anon> (Atom, Atom)##," 154
+(name "")
+(uid "0_-fvi_hrnjywg5_-khy"))
+($12 343 < 0_-fvi_hrnjywg5_-khx "#0" 342
+(uid "0_-fvi_hrnjywg5_-khx")
+(isNavigable false))
+($9 344 < 0_-fvi_hrnjywg5_-khw "documentation" 343
+(name "documentation"
+)
+(value "Molsystem.Atom corresponding to Atom coordinate desription."
+)
+(uid "0_-fvi_hrnjywg5_-khw"))
+($12 345 < 0_-fvi_hrnjywg5_-khv "#1" 342
+(changeability "frozen")
+(uid "0_-fvi_hrnjywg5_-khv"))
+($9 346 < 0_-fvi_hrnjywg5_-khu "documentation" 345
+(name "documentation"
+)
+(value "MolSystem Atom, coresponding to Coordinate Atom"
+)
+(uid "0_-fvi_hrnjywg5_-khu"))
+($9 347 < 0_-fvi_hrnjywg5_-kht "guid" 345
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00064"
+)
+(uid "0_-fvi_hrnjywg5_-kht"))
+($9 348 < 0_-fvi_hrnjywg5_-khs "isDerived" 342
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-khs"))
+($11 349 < 0_-fvi_hrnjywg5_-khr "#<anon> (Atom, ChemAtom)##," 154
+(name "")
+(uid "0_-fvi_hrnjywg5_-khr"))
+($12 350 < 0_-fvi_hrnjywg5_-khq "#0" 349
+(uid "0_-fvi_hrnjywg5_-khq")
+(isNavigable false))
+($12 351 < 0_-fvi_hrnjywg5_-khp "#1" 349
+(changeability "frozen")
+(uid "0_-fvi_hrnjywg5_-khp"))
+($9 352 < 0_-fvi_hrnjywg5_-kho "documentation" 351
+(name "documentation"
+)
+(value "ChemAtom corresponding to Atom"
+)
+(uid "0_-fvi_hrnjywg5_-kho"))
+($9 353 < 0_-fvi_hrnjywg5_-khn "guid" 351
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00065"
+)
+(uid "0_-fvi_hrnjywg5_-khn"))
+($9 354 < 0_-fvi_hrnjywg5_-khm "isDerived" 349
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-khm"))
+($11 355 < 0_-f39_izajw27c_-p96 "#<anon> (Atom, Coord)##," 154
+(name "")
+(uid "0_-f39_izajw27c_-p96"))
+($12 356 < 0_-f39_izajw27c_-p95 "#0" 355
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-f39_izajw27c_-p95")
+(multiplicity "1"))
+($9 357 < 0_-f39_izajw27c_-p6y "guid" 356
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00062"
+)
+(uid "0_-f39_izajw27c_-p6y"))
+($12 358 < 0_-f39_izajw27c_-p94 "#1" 355
+(uid "0_-f39_izajw27c_-p94")
+(multiplicity "*"))
+($9 359 < 0_-f39_izajw27c_-p6x "guid" 358
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00063"
+)
+(uid "0_-f39_izajw27c_-p6x"))
+($9 360 < 0_-fvi_hrnjywg5_-khl "documentation" 154
+(name "documentation"
+)
+(value "Atom in Coordinate description - local equivalent of MolSystem.Atom for a given set of coordinates."
+)
+(uid "0_-fvi_hrnjywg5_-khl"))
+($9 361 < 0_-fvi_hrnjywg5_-khk "guid" 154
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:55_00004"
+)
+(uid "0_-fvi_hrnjywg5_-khk"))
+($9 362 < 0_-fvi_hrnjywg5_-khj "keyNames" 154
+(name "keyNames"
+)
+(value "name,altLocationCode"
+)
+(uid "0_-fvi_hrnjywg5_-khj"))
+($9 363 < 0_-fvi_hrnjywg5_-khi "constructorCode:python" 154
+(name "constructorCode:python"
+)
+(value "structureEnsemble = self.topObject"
+""
+"# Check if there are models"
+"if not self.root.override and structureEnsemble.dataMatrices:"
+"  raise ApiError(\"Atoms may not be created if MatrixData exist\")"
+""
+"# Set index and nAtoms"
+"orderedAtoms = structureEnsemble.__dict__['orderedAtoms']"
+"if orderedAtoms:"
+"  dataDict['index'] = orderedAtoms[-1].index + 1"
+"else:"
+"  dataDict['index'] = 0"
+"orderedAtoms.append(self)"
+)
+(uid "0_-fvi_hrnjywg5_-khi"))
+($9 364 < 0_-fvi_hrnjywg5_-khh "constructorCode:java" 154
+(name "constructorCode:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-khh"))
+($9 365 < 0_-fvi_hrnjywg5_-khg "destructorCode:python" 154
+(name "destructorCode:python"
+)
+(value "structureEnsemble = self.topObject"
+"# Check if there are data"
+"# The following code interacts directly with the deletion implementation (use of 'objsToBeDeleted'). "
+"# This is bad, but the only way to accomplish the desired result."
+"if not self.root.override:"
+"  if structureEnsemble not in objsToBeDeleted:"
+"    if structureEnsemble.dataMatrices:"
+"      raise ApiError(\"Atoms may not be deleted if MatrixData exist\")"
+""
+"orderedAtoms = structureEnsemble.__dict__['orderedAtoms']"
+"try:"
+"  ii = orderedAtoms.index(self)"
+"except ValueError:"
+"  raise ApiError(\"Inconsistent data - %s not found in %s.orderedAtoms\" % (self,structureEnsemble))"
+"  "
+"del orderedAtoms[ii]"
+"for atom in orderedAtoms[ii:]:"
+"  atom.__dict__['index'] -= 1"
+)
+(uid "0_-fvi_hrnjywg5_-khg"))
+($9 366 < 0_-fvi_hrnjywg5_-khf "destructorCode:java" 154
+(name "destructorCode:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-khf"))
+($14 367 < ajvq9s_joo_iprhqro9_-p92 "implSpecificNames_must_be_either_empty_or_have_one_entry_per_model" 154
+(name "implSpecificNames_must_be_either_empty_or_have_one_entry_per_model"
+)
+(uid "ajvq9s_joo_iprhqro9_-p92")
+(body "python"
+"_"
+"len(self.implSpecificNames) in (0, len(self.topObject.models))"
+))
+($9 368 < ajvq9s_joo_iprhqro9_-p82 "guid" 367
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:49:12_00001"
+)
+(uid "ajvq9s_joo_iprhqro9_-p82"))
+($6 369 < -yk94ms_85r_eqyymv3f_-jud "#<anon> (MolStructure, ChemComp)" 1
+(uid "-yk94ms_85r_eqyymv3f_-jud"))
+($7 370 < 0_-fvi_hrnjywg5_-khd "StructureEnsemble" 1
+(name "StructureEnsemble"
+)
+(uid "0_-fvi_hrnjywg5_-khd"))
+($8 371 < 0_-fvi_hrnjywg5_-khc "ensembleId" 370
+(changeability "frozen")
+(name "ensembleId"
+)
+(uid "0_-fvi_hrnjywg5_-khc")
+(multiplicity "1"))
+($9 372 < 0_-fvi_hrnjywg5_-khb "guid" 371
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:33_00021"
+)
+(uid "0_-fvi_hrnjywg5_-khb"))
+($9 373 < 0_-fvi_hrnjywg5_-kha "documentation" 371
+(name "documentation"
+)
+(value "Ensemble ID number. Part of key."
+)
+(uid "0_-fvi_hrnjywg5_-kha"))
+($8 374 < ajvq9s_-imz_it6drdxb_-p98 "name" 370
+(initialValue "Structure"
+)
+(name "name"
+)
+(uid "ajvq9s_-imz_it6drdxb_-p98")
+(multiplicity "1"))
+($9 375 < ajvq9s_-imz_it6drdxb_-p97 "documentation" 374
+(name "documentation"
+)
+(value "Name of StructureEnsemble"
+)
+(uid "ajvq9s_-imz_it6drdxb_-p97"))
+($9 376 < ajvq9s_-imz_it6drdxb_-p96 "guid" 374
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-09-16-20:20:21_00001"
+)
+(uid "ajvq9s_-imz_it6drdxb_-p96"))
+($8 377 < 0_-fvi_hrnjywg5_-kh9 "atomNamingSystem" 370
+(name "atomNamingSystem"
+)
+(uid "0_-fvi_hrnjywg5_-kh9"))
+($9 378 < 0_-fvi_hrnjywg5_-kh8 "documentation" 377
+(name "documentation"
+)
+(value "Atom naming system used in stored coordinates. If not set, coordinates are stored using CCPN/IUPAC names	"
+)
+(uid "0_-fvi_hrnjywg5_-kh8"))
+($9 379 < 0_-fvi_hrnjywg5_-kh7 "guid" 377
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:33_00022"
+)
+(uid "0_-fvi_hrnjywg5_-kh7"))
+($8 380 < 0_-fvi_hrnjywg5_-kh6 "resNamingSystem" 370
+(name "resNamingSystem"
+)
+(uid "0_-fvi_hrnjywg5_-kh6"))
+($9 381 < 0_-fvi_hrnjywg5_-kh5 "documentation" 380
+(name "documentation"
+)
+(value "Naming system for residues in stored coordinates. If not set, CCPN/IUPAC names are used."
+)
+(uid "0_-fvi_hrnjywg5_-kh5"))
+($9 382 < 0_-fvi_hrnjywg5_-kh4 "guid" 380
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:33_00023"
+)
+(uid "0_-fvi_hrnjywg5_-kh4"))
+($10 383 < 0_-fvi_hrnjywg5_-kh3 "getEnsembleValidations" 370
+(name "getEnsembleValidations"
+)
+(uid "0_-fvi_hrnjywg5_-kh3")
+(isQuery true))
+($9 384 < 0_-fvi_hrnjywg5_-kh2 "documentation" 383
+(name "documentation"
+)
+(value "getter for derived link ensembleValidations"
+)
+(uid "0_-fvi_hrnjywg5_-kh2"))
+($9 385 < 0_-fvi_hrnjywg5_-kh1 "opType" 383
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kh1"))
+($9 386 < 0_-fvi_hrnjywg5_-kh0 "code:python" 383
+(name "code:python"
+)
+(value "result = set()"
+"for svs in self.validationStores:"
+"  result.update(svs.findAllValidationResults(className='EnsembleValidation'))"
+"#"
+"result = frozenset(result)"
+)
+(uid "0_-fvi_hrnjywg5_-kh0"))
+($9 387 < 0_-fvi_hrnjywg5_-kgz "guid" 383
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-14:13:49_00002"
+)
+(uid "0_-fvi_hrnjywg5_-kgz"))
+($9 388 < 0_-fvi_hrnjywg5_-kgy "code:java" 383
+(name "code:java"
+)
+(value "result = new"
+"java.util.HashSet<ccp.api.molecule.Validation.EnsembleValidation>();"
+"for (ccp.api.molecule.Validation.ValidationStore svs: getValidationStores()) {"
+"  for (ccp.api.molecule.Validation.ValidationResult rr: svs.getValidationResults()) {"
+"    if (\"EnsembleValidation\".equals(rr.getClassName()))"
+"      result.add((ccp.api.molecule.Validation.EnsembleValidation) rr);"
+"  }"
+"}"
+)
+(uid "0_-fvi_hrnjywg5_-kgy"))
+($8 389 < 0_-fvi_hrnjywg5_-kgx "nAtoms" 370
+(initialValue "0"
+)
+(changeability "frozen")
+(name "nAtoms"
+)
+(uid "0_-fvi_hrnjywg5_-kgx")
+(multiplicity "1"))
+($9 390 < 0_-fvi_hrnjywg5_-kgw "documentation" 389
+(name "documentation"
+)
+(value "Number of Atoms"
+)
+(uid "0_-fvi_hrnjywg5_-kgw"))
+($9 391 < 0_-fvi_hrnjywg5_-kgv "guid" 389
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00032"
+)
+(uid "0_-fvi_hrnjywg5_-kgv"))
+($9 392 < 0_-fvi_hrnjywg5_-kgu "isDerived" 389
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kgu"))
+($8 393 < 0_-fvi_hrnjywg5_-kgt "softwareName" 370
+(name "softwareName"
+)
+(uid "0_-fvi_hrnjywg5_-kgt"))
+($9 394 < 0_-fvi_hrnjywg5_-kgs "documentation" 393
+(name "documentation"
+)
+(value "Name of software used to generate ensemble. Only necessary if Data matrices include nonstandard data (e.g. energy terms), that cannot be interpreted without knowing the source program."
+)
+(uid "0_-fvi_hrnjywg5_-kgs"))
+($9 395 < 0_-fvi_hrnjywg5_-kgr "guid" 393
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-06-10:33:05_00003"
+)
+(uid "0_-fvi_hrnjywg5_-kgr"))
+($8 396 < ajvq9s_joo_ikxbcnnd_-p8i "dataPath" 370
+(name "dataPath"
+)
+(uid "ajvq9s_joo_ikxbcnnd_-p8i"))
+($9 397 < ajvq9s_joo_ikxbcnnd_-p8h "documentation" 396
+(name "documentation"
+)
+(value "Path to file holding StructureEnsemble. Relative paths ar interpreted relative to the project location"
+)
+(uid "ajvq9s_joo_ikxbcnnd_-p8h"))
+($9 398 < ajvq9s_joo_ikxbcnnd_-p5r "guid" 396
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-02-21-22:03:03_00001"
+)
+(uid "ajvq9s_joo_ikxbcnnd_-p5r"))
+($8 399 < ajvq9s_joo_ikxbcnnd_-p8g "data" 370
+(name "data"
+)
+(uid "ajvq9s_joo_ikxbcnnd_-p8g"))
+($9 400 < ajvq9s_joo_ikxbcnnd_-p5q "guid" 399
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-02-21-22:03:03_00002"
+)
+(uid "ajvq9s_joo_ikxbcnnd_-p5q"))
+($8 401 < 0_-fvi_hrnjywg5_-kgq "details" 370
+(name "details"
+)
+(uid "0_-fvi_hrnjywg5_-kgq"))
+($9 402 < 0_-fvi_hrnjywg5_-kgp "guid" 401
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2009-01-21-15:56:25_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kgp"))
+($10 403 < 0_-fvi_hrnjywg5_-kgo "purge" 370
+(name "purge"
+)
+(uid "0_-fvi_hrnjywg5_-kgo"))
+($9 404 < 0_-fvi_hrnjywg5_-kgn "documentation" 403
+(name "documentation"
+)
+(value "Clear unnecessary adidtional data (Coords and arrays identical to default)"
+)
+(uid "0_-fvi_hrnjywg5_-kgn"))
+($9 405 < 0_-fvi_hrnjywg5_-kgm "guid" 403
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:58:41_00003"
+)
+(uid "0_-fvi_hrnjywg5_-kgm"))
+($9 406 < 0_-fvi_hrnjywg5_-kgl "opType" 403
+(name "opType"
+)
+(value "other"
+)
+(uid "0_-fvi_hrnjywg5_-kgl"))
+($9 407 < 0_-fvi_hrnjywg5_-kgk "code:python" 403
+(name "code:python"
+)
+(value "# NB As the change reduces memory without changing data state, undo is not needed"
+""
+"for dataMatrix in self.dataMatrices:"
+"  data = dataMatrix.__dict__['data']"
+"  if data and data.count(dataMatrix.defaultValue) == len(data):"
+"    dataMatrix.resetData()"
+""
+"for model in self.models:"
+"  for coord in model.__dict__['coords']:"
+"    coord.delete()"
+)
+(uid "0_-fvi_hrnjywg5_-kgk"))
+($9 408 < 0_-fvi_hrnjywg5_-kgj "code:java" 403
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kgj"))
+($10 409 < 0_-fvi_hrnjywg5_-kgi "getNAtoms" 370
+(name "getNAtoms"
+)
+(uid "0_-fvi_hrnjywg5_-kgi")
+(isQuery true))
+($9 410 < 0_-fvi_hrnjywg5_-kgh "documentation" 409
+(name "documentation"
+)
+(value "getter for derived attribute nAtoms"
+)
+(uid "0_-fvi_hrnjywg5_-kgh"))
+($9 411 < 0_-fvi_hrnjywg5_-kgg "opType" 409
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kgg"))
+($9 412 < 0_-fvi_hrnjywg5_-kgf "code:java" 409
+(name "code:java"
+)
+(value "result = null; /* NBNB TBD*/"
+)
+(uid "0_-fvi_hrnjywg5_-kgf"))
+($9 413 < 0_-fvi_hrnjywg5_-kge "code:python" 409
+(name "code:python"
+)
+(value "result = len(self.__dict__['orderedAtoms'])"
+)
+(uid "0_-fvi_hrnjywg5_-kge"))
+($9 414 < 0_-fvi_hrnjywg5_-kgd "guid" 409
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-06-17:18:19_00002"
+)
+(uid "0_-fvi_hrnjywg5_-kgd"))
+($11 415 < 0_-fvi_hrnjywg5_-kgc "#<anon> (StructureEnsemble, Chain)##,coordChains" 370
+(name "")
+(uid "0_-fvi_hrnjywg5_-kgc"))
+($12 416 < 0_-fvi_hrnjywg5_-kgb "#0" 415
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-fvi_hrnjywg5_-kgb")
+(multiplicity "1"))
+($9 417 < 0_-fvi_hrnjywg5_-kga "guid" 416
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:33_00019"
+)
+(uid "0_-fvi_hrnjywg5_-kga"))
+($12 418 < 0_-fvi_hrnjywg5_-kg9 "coordChains#1" 415
+(name "coordChains"
+)
+(uid "0_-fvi_hrnjywg5_-kg9")
+(multiplicity "*"))
+($9 419 < 0_-fvi_hrnjywg5_-kg8 "baseName" 418
+(name "baseName"
+)
+(value "coordChain"
+)
+(uid "0_-fvi_hrnjywg5_-kg8"))
+($9 420 < 0_-fvi_hrnjywg5_-kg7 "guid" 418
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:33_00020"
+)
+(uid "0_-fvi_hrnjywg5_-kg7"))
+($13 421 < 0_-fvi_hrnjywg5_-kg6 "#<anon> (StructureEnsemble, TopObject)" 370
+(uid "0_-fvi_hrnjywg5_-kg6"))
+($11 422 < 0_-fvi_hrnjywg5_-kg5 "#<anon> (StructureEnsemble, Model)##," 370
+(name "")
+(uid "0_-fvi_hrnjywg5_-kg5"))
+($12 423 < 0_-fvi_hrnjywg5_-kg4 "#0" 422
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-fvi_hrnjywg5_-kg4")
+(multiplicity "1"))
+($9 424 < 0_-fvi_hrnjywg5_-kg3 "guid" 423
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00006"
+)
+(uid "0_-fvi_hrnjywg5_-kg3"))
+($12 425 < 0_-fvi_hrnjywg5_-kg2 "#1" 422
+(uid "0_-fvi_hrnjywg5_-kg2")
+(multiplicity "*"))
+($9 426 < 0_-fvi_hrnjywg5_-kg1 "guid" 425
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00007"
+)
+(uid "0_-fvi_hrnjywg5_-kg1"))
+($11 427 < 0_-fvi_hrnjywg5_-kg0 "#<anon> (StructureEnsemble, ValidationStore)##," 370
+(name "")
+(uid "0_-fvi_hrnjywg5_-kg0"))
+($12 428 < 0_-fvi_hrnjywg5_-kfz "#0" 427
+(uid "0_-fvi_hrnjywg5_-kfz"))
+($9 429 < 0_-fvi_hrnjywg5_-kfy "documentation" 428
+(name "documentation"
+)
+(value "strucureEnsemble that is being validated"
+)
+(uid "0_-fvi_hrnjywg5_-kfy"))
+($9 430 < 0_-fvi_hrnjywg5_-kfx "guid" 428
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00008"
+)
+(uid "0_-fvi_hrnjywg5_-kfx"))
+($12 431 < 0_-fvi_hrnjywg5_-kfw "#1" 427
+(uid "0_-fvi_hrnjywg5_-kfw")
+(multiplicity "*"))
+($9 432 < 0_-fvi_hrnjywg5_-kfv "documentation" 431
+(name "documentation"
+)
+(value "ValidationStores that validate StructureEnsemble"
+)
+(uid "0_-fvi_hrnjywg5_-kfv"))
+($9 433 < 0_-fvi_hrnjywg5_-kfu "guid" 431
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00009"
+)
+(uid "0_-fvi_hrnjywg5_-kfu"))
+($9 434 < 0_-fvi_hrnjywg5_-kft "partitionsChildren" 427
+(name "partitionsChildren"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kft"))
+($11 435 < 0_-fvi_hrnjywg5_-kfs "#<anon> (StructureEnsemble, EnsembleValidation)##," 370
+(name "")
+(uid "0_-fvi_hrnjywg5_-kfs"))
+($12 436 < 0_-fvi_hrnjywg5_-kfr "#0" 435
+(changeability "frozen")
+(uid "0_-fvi_hrnjywg5_-kfr"))
+($9 437 < 0_-fvi_hrnjywg5_-kfq "documentation" 436
+(name "documentation"
+)
+(value "StructureEnsemble being validated"
+)
+(uid "0_-fvi_hrnjywg5_-kfq"))
+($9 438 < 0_-fvi_hrnjywg5_-kfp "guid" 436
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00010"
+)
+(uid "0_-fvi_hrnjywg5_-kfp"))
+($12 439 < 0_-fvi_hrnjywg5_-kfo "#1" 435
+(changeability "frozen")
+(uid "0_-fvi_hrnjywg5_-kfo")
+(multiplicity "*"))
+($9 440 < 0_-fvi_hrnjywg5_-kfn "documentation" 439
+(name "documentation"
+)
+(value "Validation.EnsembleValidations for structureEnsemble"
+)
+(uid "0_-fvi_hrnjywg5_-kfn"))
+($9 441 < 0_-fvi_hrnjywg5_-kfm "guid" 439
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-14:13:49_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kfm"))
+($9 442 < 0_-fvi_hrnjywg5_-kfl "isDerived" 435
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kfl"))
+($11 443 < 0_-fvi_hrnjywg5_-kfk "#<anon> (StructureEnsemble, StructureAnalysis)##,structureAnalyses" 370
+(name "")
+(uid "0_-fvi_hrnjywg5_-kfk"))
+($12 444 < 0_-fvi_hrnjywg5_-kfj "#0" 443
+(uid "0_-fvi_hrnjywg5_-kfj")
+(multiplicity "*"))
+($9 445 < 0_-fvi_hrnjywg5_-kfi "documentation" 444
+(name "documentation"
+)
+(value "Structure Ensembles used for Structure Analysis"
+)
+(uid "0_-fvi_hrnjywg5_-kfi"))
+($9 446 < 0_-fvi_hrnjywg5_-kfh "guid" 444
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2008-03-06-18:40:29_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kfh"))
+($12 447 < 0_-fvi_hrnjywg5_-kfg "structureAnalyses#1" 443
+(name "structureAnalyses"
+)
+(uid "0_-fvi_hrnjywg5_-kfg")
+(multiplicity "*"))
+($9 448 < 0_-fvi_hrnjywg5_-kff "documentation" 447
+(name "documentation"
+)
+(value "Structure analyses carried out using StructureEnsemble"
+)
+(uid "0_-fvi_hrnjywg5_-kff"))
+($9 449 < 0_-fvi_hrnjywg5_-kfe "baseName" 447
+(name "baseName"
+)
+(value "structureAnalysis"
+)
+(uid "0_-fvi_hrnjywg5_-kfe"))
+($9 450 < 0_-fvi_hrnjywg5_-kfd "guid" 447
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2008-03-06-18:40:29_00002"
+)
+(uid "0_-fvi_hrnjywg5_-kfd"))
+($11 451 < 0_-fvi_hrnjywg5_-kfc "#<anon> (StructureEnsemble, DataMatrix)##,dataMatrices" 370
+(name "")
+(uid "0_-fvi_hrnjywg5_-kfc"))
+($12 452 < 0_-fvi_hrnjywg5_-kfb "#0" 451
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-fvi_hrnjywg5_-kfb")
+(multiplicity "1"))
+($9 453 < 0_-fvi_hrnjywg5_-kfa "guid" 452
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00030"
+)
+(uid "0_-fvi_hrnjywg5_-kfa"))
+($12 454 < 0_-fvi_hrnjywg5_-kf9 "dataMatrices#1" 451
+(name "dataMatrices"
+)
+(uid "0_-fvi_hrnjywg5_-kf9")
+(multiplicity "*"))
+($9 455 < 0_-fvi_hrnjywg5_-kf8 "guid" 454
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00031"
+)
+(uid "0_-fvi_hrnjywg5_-kf8"))
+($9 456 < 0_-fvi_hrnjywg5_-kf7 "baseName" 454
+(name "baseName"
+)
+(value "dataMatrix"
+)
+(uid "0_-fvi_hrnjywg5_-kf7"))
+($11 457 < 0_-fvi_hrnjywg5_-kf6 "#<anon> (StructureEnsemble, Atom)##,orderedAtoms" 370
+(name "")
+(uid "0_-fvi_hrnjywg5_-kf6"))
+($12 458 < 0_-fvi_hrnjywg5_-kf5 "#0" 457
+(uid "0_-fvi_hrnjywg5_-kf5")
+(isNavigable false))
+($12 459 < 0_-fvi_hrnjywg5_-kf4 "orderedAtoms#1" 457
+(isOrdered true)
+(changeability "frozen")
+(name "orderedAtoms"
+)
+(uid "0_-fvi_hrnjywg5_-kf4")
+(multiplicity "*"))
+($9 460 < 0_-fvi_hrnjywg5_-kf3 "documentation" 459
+(name "documentation"
+)
+(value "Atoms in index order (creation order)"
+)
+(uid "0_-fvi_hrnjywg5_-kf3"))
+($9 461 < 0_-fvi_hrnjywg5_-kf2 "baseName" 459
+(name "baseName"
+)
+(value "orderedAtom"
+)
+(uid "0_-fvi_hrnjywg5_-kf2"))
+($9 462 < 0_-fvi_hrnjywg5_-kf1 "guid" 459
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-06-17:18:19_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kf1"))
+($9 463 < 0_-fvi_hrnjywg5_-kf0 "isAutomatic" 457
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kf0"))
+($11 464 < 0_-dfu_ipuo4xda_-p97 "#<anon> (StructureEnsemble, Parameter)##," 370
+(name "")
+(uid "0_-dfu_ipuo4xda_-p97"))
+($12 465 < 0_-dfu_ipuo4xda_-p96 "#0" 464
+(changeability "frozen")
+(aggregation "composite")
+(uid "0_-dfu_ipuo4xda_-p96")
+(multiplicity "1"))
+($9 466 < 0_-dfu_ipuo4xda_-p8t "guid" 465
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-25-05:37:30_00003"
+)
+(uid "0_-dfu_ipuo4xda_-p8t"))
+($12 467 < 0_-dfu_ipuo4xda_-p95 "#1" 464
+(uid "0_-dfu_ipuo4xda_-p95")
+(multiplicity "*"))
+($9 468 < 0_-dfu_ipuo4xda_-p8u "guid" 467
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-25-05:37:30_00004"
+)
+(uid "0_-dfu_ipuo4xda_-p8u"))
+($9 469 < 0_-fvi_hrnjywg5_-kez "documentation" 370
+(name "documentation"
+)
+(value "Ensemble of three-dimensional structures (atomic coordinates) or trajectory for the MolSystem or part of it."
+)
+(uid "0_-fvi_hrnjywg5_-kez"))
+($9 470 < 0_-fvi_hrnjywg5_-key "guid" 370
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00032"
+)
+(uid "0_-fvi_hrnjywg5_-key"))
+($9 471 < 0_-fvi_hrnjywg5_-kex "keyNames" 370
+(name "keyNames"
+)
+(value "molSystem,ensembleId"
+)
+(uid "0_-fvi_hrnjywg5_-kex"))
+($6 472 < -hkpzxr_v5_f8zng6fd_-p91 "#<anon> (MolStructure, Validation)" 1
+(uid "-hkpzxr_v5_f8zng6fd_-p91"))
+($7 473 < 0_-fvi_hrnjywg5_-kev "Model" 1
+(name "Model"
+)
+(uid "0_-fvi_hrnjywg5_-kev"))
+($8 474 < 0_-fvi_hrnjywg5_-keu "serial" 473
+(changeability "frozen")
+(name "serial"
+)
+(uid "0_-fvi_hrnjywg5_-keu")
+(multiplicity "1"))
+($9 475 < 0_-fvi_hrnjywg5_-ket "isAutomatic" 474
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-ket"))
+($9 476 < 0_-fvi_hrnjywg5_-kes "guid" 474
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00005"
+)
+(uid "0_-fvi_hrnjywg5_-kes"))
+($8 477 < 0_-fvi_hrnjywg5_-ker "name" 473
+(name "name"
+)
+(uid "0_-fvi_hrnjywg5_-ker"))
+($9 478 < 0_-fvi_hrnjywg5_-keq "documentation" 477
+(name "documentation"
+)
+(value "Name of model"
+)
+(uid "0_-fvi_hrnjywg5_-keq"))
+($9 479 < 0_-fvi_hrnjywg5_-kep "guid" 477
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2008-07-11-16:03:09_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kep"))
+($8 480 < 0_-fvi_hrnjywg5_-keo "index" 473
+(changeability "frozen")
+(name "index"
+)
+(uid "0_-fvi_hrnjywg5_-keo")
+(multiplicity "1"))
+($9 481 < 0_-fvi_hrnjywg5_-ken "isAutomatic" 480
+(name "isAutomatic"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-ken"))
+($9 482 < 0_-fvi_hrnjywg5_-kem "documentation" 480
+(name "documentation"
+)
+(value "index of model in list of models.  Set by implementation."
+)
+(uid "0_-fvi_hrnjywg5_-kem"))
+($9 483 < 0_-fvi_hrnjywg5_-kel "guid" 480
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00013"
+)
+(uid "0_-fvi_hrnjywg5_-kel"))
+($8 484 < 0_-fvi_hrnjywg5_-kek "details" 473
+(name "details"
+)
+(uid "0_-fvi_hrnjywg5_-kek"))
+($9 485 < 0_-fvi_hrnjywg5_-kej "guid" 484
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2008-07-11-16:03:09_00002"
+)
+(uid "0_-fvi_hrnjywg5_-kej"))
+($8 486 < 0_-fvi_hrnjywg5_-kei "coordinates" 473
+(changeability "frozen")
+(name "coordinates"
+)
+(uid "0_-fvi_hrnjywg5_-kei")
+(multiplicity "*"))
+($9 487 < 0_-fvi_hrnjywg5_-keh "documentation" 486
+(name "documentation"
+)
+(value "Coordinates of Atoms in Model, given as [x1,y1,z1,x2,y2,z2, ...] in Atom index order."
+)
+(uid "0_-fvi_hrnjywg5_-keh"))
+($9 488 < 0_-fvi_hrnjywg5_-keg "baseName" 486
+(name "baseName"
+)
+(value "coordinate"
+)
+(uid "0_-fvi_hrnjywg5_-keg"))
+($9 489 < 0_-fvi_hrnjywg5_-kef "isDerived" 486
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kef"))
+($9 490 < 0_-fvi_hrnjywg5_-kee "guid" 486
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00014"
+)
+(uid "0_-fvi_hrnjywg5_-kee"))
+($8 491 < 0_-fvi_hrnjywg5_-ked "bFactors" 473
+(changeability "frozen")
+(name "bFactors"
+)
+(uid "0_-fvi_hrnjywg5_-ked")
+(multiplicity "*"))
+($9 492 < 0_-fvi_hrnjywg5_-kec "documentation" 491
+(name "documentation"
+)
+(value "B Factors of Atoms in Model, in Atom index order."
+)
+(uid "0_-fvi_hrnjywg5_-kec"))
+($9 493 < 0_-fvi_hrnjywg5_-keb "isDerived" 491
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-keb"))
+($9 494 < 0_-fvi_hrnjywg5_-kea "baseName" 491
+(name "baseName"
+)
+(value "bFactor"
+)
+(uid "0_-fvi_hrnjywg5_-kea"))
+($9 495 < 0_-fvi_hrnjywg5_-ke9 "guid" 491
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00018"
+)
+(uid "0_-fvi_hrnjywg5_-ke9"))
+($8 496 < 0_-fvi_hrnjywg5_-ke8 "occupancies" 473
+(changeability "frozen")
+(name "occupancies"
+)
+(uid "0_-fvi_hrnjywg5_-ke8")
+(multiplicity "*"))
+($9 497 < 0_-fvi_hrnjywg5_-ke7 "documentation" 496
+(name "documentation"
+)
+(value "Occupancies of Atoms in Model, in Atom index order."
+)
+(uid "0_-fvi_hrnjywg5_-ke7"))
+($9 498 < 0_-fvi_hrnjywg5_-ke6 "baseName" 496
+(name "baseName"
+)
+(value "occupancy"
+)
+(uid "0_-fvi_hrnjywg5_-ke6"))
+($9 499 < 0_-fvi_hrnjywg5_-ke5 "isDerived" 496
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-ke5"))
+($9 500 < 0_-fvi_hrnjywg5_-ke4 "guid" 496
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00020"
+)
+(uid "0_-fvi_hrnjywg5_-ke4"))
+($10 501 < 0_-fvi_hrnjywg5_-kdx "getCoordinates" 473
+(name "getCoordinates"
+)
+(uid "0_-fvi_hrnjywg5_-kdx")
+(isQuery true))
+($9 502 < 0_-fvi_hrnjywg5_-kdw "documentation" 501
+(name "documentation"
+)
+(value "getter for derived attribute coordinates"
+)
+(uid "0_-fvi_hrnjywg5_-kdw"))
+($9 503 < 0_-fvi_hrnjywg5_-kdv "opType" 501
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kdv"))
+($9 504 < 0_-fvi_hrnjywg5_-kdu "code:java" 501
+(name "code:java"
+)
+(value "result = null; /* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kdu"))
+($9 505 < 0_-fvi_hrnjywg5_-kdt "code:python" 501
+(name "code:python"
+)
+(value "dataMatrix = self.structureEnsemble.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  result = dataMatrix.getSubmatrixData(point=(self.index,), shape=(1,))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.structureEnsemble)"
+)
+(uid "0_-fvi_hrnjywg5_-kdt"))
+($9 506 < 0_-fvi_hrnjywg5_-kds "guid" 501
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00022"
+)
+(uid "0_-fvi_hrnjywg5_-kds"))
+($10 507 < 0_-fvi_hrnjywg5_-kdr "getBFactors" 473
+(name "getBFactors"
+)
+(uid "0_-fvi_hrnjywg5_-kdr")
+(isQuery true))
+($9 508 < 0_-fvi_hrnjywg5_-kdq "documentation" 507
+(name "documentation"
+)
+(value "getter for derived attribute bFactors"
+)
+(uid "0_-fvi_hrnjywg5_-kdq"))
+($9 509 < 0_-fvi_hrnjywg5_-kdp "opType" 507
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kdp"))
+($9 510 < 0_-fvi_hrnjywg5_-kdo "code:java" 507
+(name "code:java"
+)
+(value "result = null; /* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kdo"))
+($9 511 < 0_-fvi_hrnjywg5_-kdn "code:python" 507
+(name "code:python"
+)
+(value "dataMatrix = self.structureEnsemble.findFirstDataMatrix(name='bFactors')"
+"if dataMatrix:"
+"  result = dataMatrix.getSubmatrixData(point=(self.index,), shape=(1,))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'bFactors''\" % self.structureEnsemble)"
+)
+(uid "0_-fvi_hrnjywg5_-kdn"))
+($9 512 < 0_-fvi_hrnjywg5_-kdm "guid" 507
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00026"
+)
+(uid "0_-fvi_hrnjywg5_-kdm"))
+($10 513 < 0_-fvi_hrnjywg5_-kdl "getOccupancies" 473
+(name "getOccupancies"
+)
+(uid "0_-fvi_hrnjywg5_-kdl")
+(isQuery true))
+($9 514 < 0_-fvi_hrnjywg5_-kdk "documentation" 513
+(name "documentation"
+)
+(value "getter for derived attribute occupancies"
+)
+(uid "0_-fvi_hrnjywg5_-kdk"))
+($9 515 < 0_-fvi_hrnjywg5_-kdj "opType" 513
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-fvi_hrnjywg5_-kdj"))
+($9 516 < 0_-fvi_hrnjywg5_-kdi "code:java" 513
+(name "code:java"
+)
+(value "result = null; /* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kdi"))
+($9 517 < 0_-fvi_hrnjywg5_-kdh "code:python" 513
+(name "code:python"
+)
+(value "dataMatrix = self.structureEnsemble.findFirstDataMatrix(name='occupancies')"
+"if dataMatrix:"
+"  result = dataMatrix.getSubmatrixData(point=(self.index,), shape=(1,))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'occupancies''\" % self.structureEnsemble)"
+)
+(uid "0_-fvi_hrnjywg5_-kdh"))
+($9 518 < 0_-fvi_hrnjywg5_-kdg "guid" 513
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00028"
+)
+(uid "0_-fvi_hrnjywg5_-kdg"))
+($10 519 < 0_-fvi_hrnjywg5_-kdf "getSubmatrixData#Word##IeeeFloat*" 473
+(name "getSubmatrixData"
+)
+(uid "0_-fvi_hrnjywg5_-kdf")
+(isQuery true))
+($15 520 < 0_-fvi_hrnjywg5_-kde "name" 519
+(name "name"
+)
+(uid "0_-fvi_hrnjywg5_-kde"))
+($9 521 < 0_-fvi_hrnjywg5_-kdd "guid" 520
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00009"
+)
+(uid "0_-fvi_hrnjywg5_-kdd"))
+($15 522 < 0_-fvi_hrnjywg5_-kdc "result" 519
+(name "result"
+)
+(kind "return")
+(uid "0_-fvi_hrnjywg5_-kdc"))
+($9 523 < 0_-fvi_hrnjywg5_-kdb "guid" 522
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00010"
+)
+(uid "0_-fvi_hrnjywg5_-kdb"))
+($9 524 < 0_-fvi_hrnjywg5_-kda "documentation" 519
+(name "documentation"
+)
+(value "Get data from StructureEnsemble data matrix named 'name' relevant to Model"
+)
+(uid "0_-fvi_hrnjywg5_-kda"))
+($9 525 < 0_-fvi_hrnjywg5_-kd9 "opType" 519
+(name "opType"
+)
+(value "otherQuery"
+)
+(uid "0_-fvi_hrnjywg5_-kd9"))
+($9 526 < 0_-fvi_hrnjywg5_-kd8 "code:java" 519
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kd8"))
+($9 527 < 0_-fvi_hrnjywg5_-kd7 "code:python" 519
+(name "code:python"
+)
+(value "dataMatrix = self.structureEnsemble.findFirstDataMatrix(name=name)"
+"if dataMatrix:"
+"  result = dataMatrix.getSubmatrixData(point=(self.index,), shape=(1,))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named %s'\" % (self.structureEnsemble,name))"
+)
+(uid "0_-fvi_hrnjywg5_-kd7"))
+($9 528 < 0_-fvi_hrnjywg5_-kd6 "guid" 519
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00008"
+)
+(uid "0_-fvi_hrnjywg5_-kd6"))
+($10 529 < 0_-fvi_hrnjywg5_-kd5 "setSubmatrixData#Word#IeeeFloat*" 473
+(name "setSubmatrixData"
+)
+(uid "0_-fvi_hrnjywg5_-kd5"))
+($15 530 < 0_-fvi_hrnjywg5_-kd4 "name" 529
+(name "name"
+)
+(uid "0_-fvi_hrnjywg5_-kd4"))
+($9 531 < 0_-fvi_hrnjywg5_-kd3 "guid" 530
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00012"
+)
+(uid "0_-fvi_hrnjywg5_-kd3"))
+($15 532 < 0_-fvi_hrnjywg5_-kd2 "values" 529
+(name "values"
+)
+(uid "0_-fvi_hrnjywg5_-kd2"))
+($9 533 < 0_-fvi_hrnjywg5_-kd1 "guid" 532
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00013"
+)
+(uid "0_-fvi_hrnjywg5_-kd1"))
+($9 534 < 0_-fvi_hrnjywg5_-kd0 "documentation" 529
+(name "documentation"
+)
+(value "Set data from StructureEnsemble data matrix named 'name' relevant to Model"
+)
+(uid "0_-fvi_hrnjywg5_-kd0"))
+($9 535 < 0_-fvi_hrnjywg5_-kcz "opType" 529
+(name "opType"
+)
+(value "otherModify"
+)
+(uid "0_-fvi_hrnjywg5_-kcz"))
+($9 536 < 0_-fvi_hrnjywg5_-kcy "code:java" 529
+(name "code:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kcy"))
+($9 537 < 0_-fvi_hrnjywg5_-kcx "code:python" 529
+(name "code:python"
+)
+(value "dataMatrix = self.structureEnsemble.findFirstDataMatrix(name=name)"
+"if dataMatrix:"
+"  dataMatrix.setSubmatrixData(point=(self.index,), shape=(1,), values=values)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named %s'\" % (self.structureEnsemble,name))"
+)
+(uid "0_-fvi_hrnjywg5_-kcx"))
+($9 538 < 0_-fvi_hrnjywg5_-kcw "guid" 529
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:09:03_00011"
+)
+(uid "0_-fvi_hrnjywg5_-kcw"))
+($8 539 < ajvq9s_joo_iprhqro9_-p8k "specificAtomNames" 473
+(changeability "frozen")
+(name "specificAtomNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8k")
+(multiplicity "*"))
+($9 540 < ajvq9s_joo_iprhqro9_-p8j "documentation" 539
+(name "documentation"
+)
+(value "Model-specific atom names for atoms in order. Equal to standard atomn names if no alternative value has been set."
+)
+(uid "ajvq9s_joo_iprhqro9_-p8j"))
+($9 541 < ajvq9s_joo_iprhqro9_-p85 "isDerived" 539
+(name "isDerived"
+)
+(value "True"
+)
+(uid "ajvq9s_joo_iprhqro9_-p85"))
+($9 542 < ajvq9s_joo_iprhqro9_-p84 "baseName" 539
+(name "baseName"
+)
+(value "specificAtomName"
+)
+(uid "ajvq9s_joo_iprhqro9_-p84"))
+($9 543 < ajvq9s_joo_iprhqro9_-p7r "guid" 539
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00010"
+)
+(uid "ajvq9s_joo_iprhqro9_-p7r"))
+($10 544 < ajvq9s_joo_iprhqro9_-p8i "getSpecificAtomNames" 473
+(name "getSpecificAtomNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8i")
+(isQuery true))
+($9 545 < ajvq9s_joo_iprhqro9_-p8h "documentation" 544
+(name "documentation"
+)
+(value "getter for derived attribute specificAtomNames"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8h"))
+($9 546 < ajvq9s_joo_iprhqro9_-p8g "opType" 544
+(name "opType"
+)
+(value "get"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8g"))
+($9 547 < ajvq9s_joo_iprhqro9_-p8f "code:python" 544
+(name "code:python"
+)
+(value "index = self.index"
+"result = self.structureEnsemble.nAtoms * [None]"
+"for ii, atom in enumerate(self.structureEnsemble.orderedAtoms):"
+"  ll = atom.__dict__['implSpecificNames']"
+"  if ll:"
+"    result[ii] = ll[index]"
+"  else:"
+"    result[ii] = atom.name"
+"#"
+"result = tuple(result)"
+)
+(uid "ajvq9s_joo_iprhqro9_-p8f"))
+($9 548 < ajvq9s_joo_iprhqro9_-p81 "guid" 544
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-23-02:54:31_00011"
+)
+(uid "ajvq9s_joo_iprhqro9_-p81"))
+($10 549 < 0_-f39_izajw27c_-p6q "getCoords" 473
+(name "getCoords"
+)
+(uid "0_-f39_izajw27c_-p6q")
+(isQuery true))
+($9 550 < 0_-f39_izajw27c_-p6p "code:python" 549
+(name "code:python"
+)
+(value "structureEnsemble = dataDict['structureEnsemble']"
+"atoms = structureEnsemble.orderedAtoms"
+"coords = dataDict['coords']"
+"if len(coords) < len(atoms):"
+"  missing = set(atoms).difference(x.atom for x in coords)"
+"  for atom in missing:"
+"    Coord(atom, model=self)"
+"result = frozenset(coords)"
+)
+(uid "0_-f39_izajw27c_-p6p"))
+($9 551 < 0_-f39_izajw27c_-p6o "opType" 549
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-f39_izajw27c_-p6o"))
+($9 552 < 0_-f39_izajw27c_-p6n "guid" 549
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-11-17:36:15_00002"
+)
+(uid "0_-f39_izajw27c_-p6n"))
+($13 553 < 0_-fvi_hrnjywg5_-kcv "#<anon> (Model, DataObject)" 473
+(uid "0_-fvi_hrnjywg5_-kcv"))
+($11 554 < 0_-fvi_hrnjywg5_-kcn "#<anon> (Model, ViolationList)##molStructures," 473
+(name "")
+(uid "0_-fvi_hrnjywg5_-kcn"))
+($12 555 < 0_-fvi_hrnjywg5_-kcm "molStructures#0" 554
+(name "molStructures"
+)
+(uid "0_-fvi_hrnjywg5_-kcm")
+(multiplicity "*"))
+($9 556 < 0_-fvi_hrnjywg5_-kcl "documentation" 555
+(name "documentation"
+)
+(value "MolStructure.Models used for calculating ViolationList"
+)
+(uid "0_-fvi_hrnjywg5_-kcl"))
+($9 557 < 0_-fvi_hrnjywg5_-kck "baseName" 555
+(name "baseName"
+)
+(value "molStructure"
+)
+(uid "0_-fvi_hrnjywg5_-kck"))
+($9 558 < 0_-fvi_hrnjywg5_-kcj "guid" 555
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00003"
+)
+(uid "0_-fvi_hrnjywg5_-kcj"))
+($12 559 < 0_-fvi_hrnjywg5_-kci "#1" 554
+(uid "0_-fvi_hrnjywg5_-kci")
+(multiplicity "*"))
+($9 560 < 0_-fvi_hrnjywg5_-kch "documentation" 559
+(name "documentation"
+)
+(value "NmrConstraint.ViolationLists calculated using Model"
+)
+(uid "0_-fvi_hrnjywg5_-kch"))
+($9 561 < 0_-fvi_hrnjywg5_-kcg "guid" 559
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00004"
+)
+(uid "0_-fvi_hrnjywg5_-kcg"))
+($11 562 < 0_-f39_izajw27c_-p72 "#<anon> (Model, Coord)##," 473
+(name "")
+(uid "0_-f39_izajw27c_-p72"))
+($12 563 < 0_-f39_izajw27c_-p70 "#0" 562
+(changeability "frozen")
+(uid "0_-f39_izajw27c_-p70")
+(multiplicity "1"))
+($9 564 < 0_-f39_izajw27c_-p6s "guid" 563
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00001"
+)
+(uid "0_-f39_izajw27c_-p6s"))
+($12 565 < 0_-f39_izajw27c_-p6z "#1" 562
+(uid "0_-f39_izajw27c_-p6z")
+(multiplicity "*"))
+($9 566 < 0_-f39_izajw27c_-p6r "guid" 565
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:15_00002"
+)
+(uid "0_-f39_izajw27c_-p6r"))
+($9 567 < 0_-fvi_hrnjywg5_-kcf "documentation" 473
+(name "documentation"
+)
+(value "A single structure instance that is part of the structure ensemble. Corresponds to a PDB MODEL."
+)
+(uid "0_-fvi_hrnjywg5_-kcf"))
+($9 568 < 0_-fvi_hrnjywg5_-kce "keyNames" 473
+(name "keyNames"
+)
+(value "serial"
+)
+(uid "0_-fvi_hrnjywg5_-kce"))
+($9 569 < 0_-fvi_hrnjywg5_-kcd "guid" 473
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2007-11-23-12:00:10_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kcd"))
+($9 570 < 0_-fvi_hrnjywg5_-kcc "constructorCode:python" 473
+(name "constructorCode:python"
+)
+(value "structureEnsemble = self.structureEnsemble"
+"nModels = len(structureEnsemble.models)"
+"dataDict['index'] = nModels - 1"
+"matrices = structureEnsemble.dataMatrices"
+"if matrices:"
+"  for matrix in structureEnsemble.dataMatrices:"
+"    matrix.sizeFirstDim(nModels)"
+"if structureEnsemble.findFirstDataMatrix(name='coordinates') is None:"
+"  structureEnsemble.newDataMatrix(name='coordinates', shape=(nModels,structureEnsemble.nAtoms,3))"
+"for tag in ('bFactors','occupancies'):"
+"  if structureEnsemble.findFirstDataMatrix(name=tag) is None:"
+"    structureEnsemble.newDataMatrix(name=tag, shape=(nModels,structureEnsemble.nAtoms))"
+"for atom in self.structureEnsemble.orderedAtoms:"
+"  ll = atom.__dict__['implSpecificNames']"
+"  if ll:"
+"    ll.append(atom.name)"
+)
+(uid "0_-fvi_hrnjywg5_-kcc"))
+($9 571 < 0_-fvi_hrnjywg5_-kcb "constructorCode:java" 473
+(name "constructorCode:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kcb"))
+($9 572 < 0_-fvi_hrnjywg5_-kca "postDestructorCode:java" 473
+(name "postDestructorCode:java"
+)
+(value "/* NBNB TBD */"
+)
+(uid "0_-fvi_hrnjywg5_-kca"))
+($9 573 < 0_-fvi_hrnjywg5_-kc9 "postDestructorCode:python" 473
+(name "postDestructorCode:python"
+)
+(value "structureEnsemble = self.structureEnsemble"
+"if not structureEnsemble in objsToBeDeleted:"
+"  index = self.index"
+"  for matrix in self.structureEnsemble.dataMatrices:"
+"    matrix.removeSlice(index)"
+"  for atom in self.structureEnsemble.orderedAtoms:"
+"    ll = atom.__dict__['implSpecificNames']"
+"    if ll:"
+"      del ll[index]"
+"  for model in self.structureEnsemble.models:"
+"    ii = model.index"
+"    if ii > index:"
+"      model.__dict__['index'] = ii - 1"
+)
+(uid "0_-fvi_hrnjywg5_-kc9"))
+($7 574 < 0_-fvi_hrnjywg5_-kc8 "DataMatrix" 1
+(name "DataMatrix"
+)
+(uid "0_-fvi_hrnjywg5_-kc8"))
+($8 575 < 0_-fvi_hrnjywg5_-kc7 "name" 574
+(changeability "frozen")
+(name "name"
+)
+(uid "0_-fvi_hrnjywg5_-kc7")
+(multiplicity "1"))
+($9 576 < 0_-fvi_hrnjywg5_-kc6 "documentation" 575
+(name "documentation"
+)
+(value "name of DataMatrix. Names  should use spellings in EnsembleDataNames when relevant."
+)
+(uid "0_-fvi_hrnjywg5_-kc6"))
+($9 577 < 0_-fvi_hrnjywg5_-kc5 "guid" 575
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00012"
+)
+(uid "0_-fvi_hrnjywg5_-kc5"))
+($8 578 < 0_-fvi_hrnjywg5_-kc4 "unit" 574
+(name "unit"
+)
+(uid "0_-fvi_hrnjywg5_-kc4"))
+($9 579 < 0_-fvi_hrnjywg5_-kc3 "documentation" 578
+(name "documentation"
+)
+(value "Unit for values in data. If not set, data are assumed to be in default units, which are:"
+"coordinates: Angstrom"
+"velocities: Angstrom/s"
+"times: s"
+"temperatures: K"
+"partialCharges: electron charge unit"
+)
+(uid "0_-fvi_hrnjywg5_-kc3"))
+($9 580 < 0_-fvi_hrnjywg5_-kc2 "guid" 578
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-06-10:33:05_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kc2"))
+($8 581 < 0_-fvi_hrnjywg5_-kc1 "details" 574
+(name "details"
+)
+(uid "0_-fvi_hrnjywg5_-kc1"))
+($9 582 < 0_-fvi_hrnjywg5_-kc0 "guid" 581
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-06-10:33:05_00002"
+)
+(uid "0_-fvi_hrnjywg5_-kc0"))
+($13 583 < 0_-fvi_hrnjywg5_-kbz "#<anon> (DataMatrix, DataObject)" 574
+(uid "0_-fvi_hrnjywg5_-kbz"))
+($13 584 < 0_-fvi_hrnjywg5_-kby "#<anon> (DataMatrix, FloatMatrixObject)" 574
+(uid "0_-fvi_hrnjywg5_-kby"))
+($9 585 < 0_-fvi_hrnjywg5_-kbx "documentation" 574
+(name "documentation"
+)
+(value "Matrix of per-atom, per-model data. Data matrices named 'coordinates', 'bFactors', and 'occupancies' are created when the first Model object is created"
+)
+(uid "0_-fvi_hrnjywg5_-kbx"))
+($9 586 < 0_-fvi_hrnjywg5_-kbw "keyNames" 574
+(name "keyNames"
+)
+(value "name"
+)
+(uid "0_-fvi_hrnjywg5_-kbw"))
+($9 587 < 0_-fvi_hrnjywg5_-kbv "guid" 574
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:55:16_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kbv"))
+($6 588 < 0_-fvi_hrnjywg5_-kbu "#<anon> (MolStructure, Template)" 1
+(uid "0_-fvi_hrnjywg5_-kbu"))
+($7 589 < 0_-fvi_hrnjywg5_-kbt "EnsembleDataNames" 1
+(name "EnsembleDataNames"
+)
+(uid "0_-fvi_hrnjywg5_-kbt"))
+($13 590 < 0_-fvi_hrnjywg5_-kbs "#<anon> (EnsembleDataNames, Word)" 589
+(uid "0_-fvi_hrnjywg5_-kbs"))
+($9 591 < 0_-fvi_hrnjywg5_-kbr "documentation" 589
+(name "documentation"
+)
+(value "DataMatrix names. Open enumeration, serves to standardise spelling."
+)
+(uid "0_-fvi_hrnjywg5_-kbr"))
+($9 592 < 0_-fvi_hrnjywg5_-kbq "isOpen" 589
+(name "isOpen"
+)
+(value "True"
+)
+(uid "0_-fvi_hrnjywg5_-kbq"))
+($9 593 < 0_-fvi_hrnjywg5_-kbp "enumeration" 589
+(name "enumeration"
+)
+(value "('coordinates','bFactors','occupancies','velocities','partialCharges','temperatures','pressures','times')"
+)
+(uid "0_-fvi_hrnjywg5_-kbp"))
+($9 594 < 0_-fvi_hrnjywg5_-kbo "guid" 589
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-05-18:06:52_00001"
+)
+(uid "0_-fvi_hrnjywg5_-kbo"))
+($2 595 < 0_-fvi_hrnjywg5_-kbn "Hinxton_MolStructure" 1
+(name "Hinxton_MolStructure"
+)
+(uid "0_-fvi_hrnjywg5_-kbn")
+(diagramType "class"))
+($3 596 < 0_-fvi_hrnjywg5_-kbm "StructureEnsemble" 595
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kbm")
+(bbx 10 10 170 140))
+($3 597 < 0_-fvi_hrnjywg5_-kbl "Residue" 595
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kbl")
+(bbx 240 250 160 90))
+($3 598 < 0_-fvi_hrnjywg5_-kbk "Chain" 595
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kbk")
+(bbx 280 140 80 60))
+($4 599 < 0_-fvi_hrnjywg5_-kbj "" 595
+(toMultiplicityPosition 305 235)
+(uid "0_-fvi_hrnjywg5_-kbj")
+(points 315 200 315 250)
+(fromMultiplicityPosition 325 205))
+($4 600 < 0_-fvi_hrnjywg5_-kbi "" 595
+(toMultiplicityPosition 265 170)
+(toRolePosition 195 150)
+(uid "0_-fvi_hrnjywg5_-kbi")
+(points 180 145 280 145)
+(fromMultiplicityPosition 185 160))
+($3 601 < 0_-fvi_hrnjywg5_-kbh "Atom" 595
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kbh")
+(bbx 230 380 170 160))
+($4 602 < 0_-fvi_hrnjywg5_-kbg "" 595
+(toMultiplicityPosition 305 365)
+(uid "0_-fvi_hrnjywg5_-kbg")
+(points 315 340 315 380)
+(fromMultiplicityPosition 325 345))
+($4 603 < 0_-fvi_hrnjywg5_-kbf "" 595
+(toMultiplicityPosition 220 395)
+(toRolePosition 175 365)
+(uid "0_-fvi_hrnjywg5_-kbf")
+(points 155 150 155 385 230 385)
+(toOrderedPosition 180 350))
+($3 604 < 0_-fvi_hrnjywg5_-kbc "DataMatrix" 595
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kbc")
+(bbx 230 20 190 90))
+($4 605 < 0_-fvi_hrnjywg5_-kbb "" 595
+(toMultiplicityPosition 220 30)
+(toRolePosition 220 5)
+(uid "0_-fvi_hrnjywg5_-kbb")
+(points 180 25 230 25)
+(fromMultiplicityPosition 185 5))
+($3 606 < 0_-fvi_hrnjywg5_-kba "Model" 595
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kba")
+(bbx 10 200 130 160))
+($4 607 < 0_-fvi_hrnjywg5_-kb8 "" 595
+(toMultiplicityPosition 65 185)
+(uid "0_-fvi_hrnjywg5_-kb8")
+(points 75 150 75 200)
+(fromMultiplicityPosition 85 150))
+($3 608 < 0_-fvi_hrnjywg5_-kb7 "MolSystem" 595
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kb7")
+(bbx 440 100 230 30))
+($4 609 < 0_-fvi_hrnjywg5_-kb6 "" 595
+(toMultiplicityPosition 185 95)
+(uid "0_-fvi_hrnjywg5_-kb6")
+(points 440 120 180 120)
+(fromMultiplicityPosition 430 125))
+($3 610 < 0_-fvi_hrnjywg5_-kb5 "Chain" 595
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kb5")
+(bbx 460 170 200 30))
+($4 611 < 0_-fvi_hrnjywg5_-kb4 "" 595
+(uid "0_-fvi_hrnjywg5_-kb4")
+(points 360 185 460 185))
+($4 612 < 0_-fvi_hrnjywg5_-kb3 "" 595
+(toMultiplicityPosition 565 155)
+(uid "0_-fvi_hrnjywg5_-kb3")
+(points 560 130 560 170)
+(fromMultiplicityPosition 540 135))
+($3 613 < 0_-fvi_hrnjywg5_-kb2 "Residue" 595
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kb2")
+(bbx 450 260 210 30))
+($4 614 < 0_-fvi_hrnjywg5_-kb1 "" 595
+(uid "0_-fvi_hrnjywg5_-kb1")
+(points 400 275 450 275))
+($4 615 < 0_-fvi_hrnjywg5_-kb0 "" 595
+(toMultiplicityPosition 550 245)
+(uid "0_-fvi_hrnjywg5_-kb0")
+(points 560 200 560 260)
+(fromMultiplicityPosition 545 205))
+($3 616 < 0_-fvi_hrnjywg5_-kaz "Atom" 595
+(showAttributeCompartment false)
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kaz")
+(bbx 460 370 200 30))
+($4 617 < 0_-fvi_hrnjywg5_-kay "" 595
+(uid "0_-fvi_hrnjywg5_-kay")
+(points 400 385 460 385))
+($4 618 < 0_-fvi_hrnjywg5_-kax "" 595
+(toMultiplicityPosition 550 350)
+(uid "0_-fvi_hrnjywg5_-kax")
+(points 560 290 560 370)
+(fromMultiplicityPosition 540 295))
+($3 619 < 0_-fvi_hrnjywg5_-kaw "FloatMatrixObject" 595
+(showOperationCompartment false)
+(uid "0_-fvi_hrnjywg5_-kaw")
+(bbx 430 410 260 130))
+($5 620 < 0_-fvi_hrnjywg5_-kav "" 595
+(uid "0_-fvi_hrnjywg5_-kav")
+(points 420 65 685 65 685 410))
+($7 621 < 0_-dfu_ipuo4xda_-p98 "Parameter" 1
+(name "Parameter"
+)
+(uid "0_-dfu_ipuo4xda_-p98"))
+($8 622 < 0_-dfu_ipuo4xda_-p91 "name" 621
+(changeability "frozen")
+(name "name"
+)
+(uid "0_-dfu_ipuo4xda_-p91")
+(multiplicity "1"))
+($9 623 < 0_-dfu_ipuo4xda_-p8w "guid" 622
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-25-05:37:30_00001"
+)
+(uid "0_-dfu_ipuo4xda_-p8w"))
+($8 624 < 0_-dfu_ipuo4xda_-p90 "value" 621
+(name "value"
+)
+(uid "0_-dfu_ipuo4xda_-p90"))
+($9 625 < 0_-dfu_ipuo4xda_-p8z "documentation" 624
+(name "documentation"
+)
+(value "Data vale. Can be any type representable in JSON< including std. PYthon collections, OrdereDict, numpy ndarray, and Pandas."
+)
+(uid "0_-dfu_ipuo4xda_-p8z"))
+($9 626 < 0_-dfu_ipuo4xda_-p8s "guid" 624
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-25-05:37:30_00002"
+)
+(uid "0_-dfu_ipuo4xda_-p8s"))
+($13 627 < 0_-dfu_ipuo4xda_-p8q "#<anon> (Parameter, DataObject)" 621
+(uid "0_-dfu_ipuo4xda_-p8q"))
+($9 628 < 0_-dfu_ipuo4xda_-p93 "documentation" 621
+(name "documentation"
+)
+(value "Keyword-value multiple-type data. For geneal use - and possibly for replacing DataMatrices"
+)
+(uid "0_-dfu_ipuo4xda_-p93"))
+($9 629 < 0_-dfu_ipuo4xda_-p92 "keyNames" 621
+(name "keyNames"
+)
+(value "name"
+)
+(uid "0_-dfu_ipuo4xda_-p92"))
+($9 630 < 0_-dfu_ipuo4xda_-p8r "guid" 621
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2016-06-25-05:37:23_00001"
+)
+(uid "0_-dfu_ipuo4xda_-p8r"))
+($7 631 < 0_-f39_izajw27c_-p98 "Coord" 1
+(name "Coord"
+)
+(uid "0_-f39_izajw27c_-p98"))
+($8 632 < 0_-f39_izajw27c_-p8z "altLocationCode" 631
+(initialValue " "
+)
+(name "altLocationCode"
+)
+(uid "0_-f39_izajw27c_-p8z")
+(multiplicity "1"))
+($9 633 < 0_-f39_izajw27c_-p8t "guid" 632
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00042"
+)
+(uid "0_-f39_izajw27c_-p8t"))
+($9 634 < 0_-f39_izajw27c_-p8s "isDerived" 632
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-f39_izajw27c_-p8s"))
+($8 635 < 0_-f39_izajw27c_-p8y "x" 631
+(initialValue "0.0"
+)
+(name "x"
+)
+(uid "0_-f39_izajw27c_-p8y")
+(multiplicity "1"))
+($9 636 < 0_-f39_izajw27c_-p8r "guid" 635
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00043"
+)
+(uid "0_-f39_izajw27c_-p8r"))
+($9 637 < 0_-f39_izajw27c_-p8q "isDerived" 635
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-f39_izajw27c_-p8q"))
+($8 638 < 0_-f39_izajw27c_-p8x "y" 631
+(initialValue "0.0"
+)
+(name "y"
+)
+(uid "0_-f39_izajw27c_-p8x")
+(multiplicity "1"))
+($9 639 < 0_-f39_izajw27c_-p8p "guid" 638
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00044"
+)
+(uid "0_-f39_izajw27c_-p8p"))
+($9 640 < 0_-f39_izajw27c_-p8m "isDerived" 638
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-f39_izajw27c_-p8m"))
+($8 641 < 0_-f39_izajw27c_-p8w "z" 631
+(initialValue "0.0"
+)
+(name "z"
+)
+(uid "0_-f39_izajw27c_-p8w")
+(multiplicity "1"))
+($9 642 < 0_-f39_izajw27c_-p8o "guid" 641
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00045"
+)
+(uid "0_-f39_izajw27c_-p8o"))
+($9 643 < 0_-f39_izajw27c_-p8n "isDerived" 641
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-f39_izajw27c_-p8n"))
+($8 644 < 0_-f39_izajw27c_-p8v "bFactor" 631
+(initialValue "0.0"
+)
+(name "bFactor"
+)
+(uid "0_-f39_izajw27c_-p8v")
+(multiplicity "1"))
+($9 645 < 0_-f39_izajw27c_-p8l "guid" 644
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00046"
+)
+(uid "0_-f39_izajw27c_-p8l"))
+($9 646 < 0_-f39_izajw27c_-p8k "isDerived" 644
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-f39_izajw27c_-p8k"))
+($8 647 < 0_-f39_izajw27c_-p8u "occupancy" 631
+(initialValue "1.0"
+)
+(name "occupancy"
+)
+(uid "0_-f39_izajw27c_-p8u")
+(multiplicity "1"))
+($9 648 < 0_-f39_izajw27c_-p8j "guid" 647
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-18:23:36_00047"
+)
+(uid "0_-f39_izajw27c_-p8j"))
+($9 649 < 0_-f39_izajw27c_-p8i "isDerived" 647
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-f39_izajw27c_-p8i"))
+($10 650 < 0_-f39_izajw27c_-p8h "getAltLocationCode" 631
+(name "getAltLocationCode"
+)
+(uid "0_-f39_izajw27c_-p8h")
+(isQuery true))
+($9 651 < 0_-f39_izajw27c_-p8g "opType" 650
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-f39_izajw27c_-p8g"))
+($9 652 < 0_-f39_izajw27c_-p7t "code:python" 650
+(name "code:python"
+)
+(value "result = self.atom.altLocationCode"
+)
+(uid "0_-f39_izajw27c_-p7t"))
+($9 653 < 0_-f39_izajw27c_-p7s "guid" 650
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00001"
+)
+(uid "0_-f39_izajw27c_-p7s"))
+($10 654 < 0_-f39_izajw27c_-p8f "setAltLocationCode" 631
+(name "setAltLocationCode"
+)
+(uid "0_-f39_izajw27c_-p8f"))
+($9 655 < 0_-f39_izajw27c_-p8e "opType" 654
+(name "opType"
+)
+(value "set"
+)
+(uid "0_-f39_izajw27c_-p8e"))
+($9 656 < 0_-f39_izajw27c_-p7r "code:python" 654
+(name "code:python"
+)
+(value "if value != self.atom.altLocationCode:"
+"  raise ApiError(\"%s altlocation code differs from parent altLocationCode %s\" % (self, value, self.atom.altLocationCode))"
+)
+(uid "0_-f39_izajw27c_-p7r"))
+($9 657 < 0_-f39_izajw27c_-p7q "guid" 654
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-04-20-11:39:37_00001"
+)
+(uid "0_-f39_izajw27c_-p7q"))
+($10 658 < 0_-f39_izajw27c_-p8d "getX" 631
+(name "getX"
+)
+(uid "0_-f39_izajw27c_-p8d")
+(isQuery true))
+($9 659 < 0_-f39_izajw27c_-p8c "opType" 658
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-f39_izajw27c_-p8c"))
+($9 660 < 0_-f39_izajw27c_-p7p "code:python" 658
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  result = dataMatrix.getPointValue(point=(self.model.index,self.atom.index,0))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p7p"))
+($9 661 < 0_-f39_izajw27c_-p7m "guid" 658
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00002"
+)
+(uid "0_-f39_izajw27c_-p7m"))
+($10 662 < 0_-f39_izajw27c_-p8b "setX" 631
+(name "setX"
+)
+(uid "0_-f39_izajw27c_-p8b"))
+($9 663 < 0_-f39_izajw27c_-p8a "opType" 662
+(name "opType"
+)
+(value "set"
+)
+(uid "0_-f39_izajw27c_-p8a"))
+($9 664 < 0_-f39_izajw27c_-p7i "code:python" 662
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  dataMatrix.setPointValue(point=(self.model.index,self.atom.index,0), value=value)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p7i"))
+($9 665 < 0_-f39_izajw27c_-p7f "guid" 662
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00003"
+)
+(uid "0_-f39_izajw27c_-p7f"))
+($10 666 < 0_-f39_izajw27c_-p89 "getY" 631
+(name "getY"
+)
+(uid "0_-f39_izajw27c_-p89")
+(isQuery true))
+($9 667 < 0_-f39_izajw27c_-p88 "opType" 666
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-f39_izajw27c_-p88"))
+($9 668 < 0_-f39_izajw27c_-p7o "code:python" 666
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  result = dataMatrix.getPointValue(point=(self.model.index,self.atom.index,1))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p7o"))
+($9 669 < 0_-f39_izajw27c_-p7l "guid" 666
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00004"
+)
+(uid "0_-f39_izajw27c_-p7l"))
+($10 670 < 0_-f39_izajw27c_-p87 "setY" 631
+(name "setY"
+)
+(uid "0_-f39_izajw27c_-p87"))
+($9 671 < 0_-f39_izajw27c_-p86 "opType" 670
+(name "opType"
+)
+(value "set"
+)
+(uid "0_-f39_izajw27c_-p86"))
+($9 672 < 0_-f39_izajw27c_-p7h "code:python" 670
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  dataMatrix.setPointValue(point=(self.model.index,self.atom.index,1), value=value)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p7h"))
+($9 673 < 0_-f39_izajw27c_-p7e "guid" 670
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00005"
+)
+(uid "0_-f39_izajw27c_-p7e"))
+($10 674 < 0_-f39_izajw27c_-p85 "getZ" 631
+(name "getZ"
+)
+(uid "0_-f39_izajw27c_-p85")
+(isQuery true))
+($9 675 < 0_-f39_izajw27c_-p84 "opType" 674
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-f39_izajw27c_-p84"))
+($9 676 < 0_-f39_izajw27c_-p7n "code:python" 674
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  result = dataMatrix.getPointValue(point=(self.model.index,self.atom.index,2))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p7n"))
+($9 677 < 0_-f39_izajw27c_-p7j "guid" 674
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00006"
+)
+(uid "0_-f39_izajw27c_-p7j"))
+($10 678 < 0_-f39_izajw27c_-p83 "setZ" 631
+(name "setZ"
+)
+(uid "0_-f39_izajw27c_-p83"))
+($9 679 < 0_-f39_izajw27c_-p82 "opType" 678
+(name "opType"
+)
+(value "set"
+)
+(uid "0_-f39_izajw27c_-p82"))
+($9 680 < 0_-f39_izajw27c_-p7g "code:python" 678
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='coordinates')"
+"if dataMatrix:"
+"  dataMatrix.setPointValue(point=(self.model.index,self.atom.index,2), value=value)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'coordinates''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p7g"))
+($9 681 < 0_-f39_izajw27c_-p7d "guid" 678
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00007"
+)
+(uid "0_-f39_izajw27c_-p7d"))
+($10 682 < 0_-f39_izajw27c_-p81 "getBFactor" 631
+(name "getBFactor"
+)
+(uid "0_-f39_izajw27c_-p81")
+(isQuery true))
+($9 683 < 0_-f39_izajw27c_-p80 "opType" 682
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-f39_izajw27c_-p80"))
+($9 684 < 0_-f39_izajw27c_-p7c "code:python" 682
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='bFactors')"
+"if dataMatrix:"
+"  result = dataMatrix.getPointValue(point=(self.model.index,self.atom.index))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'bFactors''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p7c"))
+($9 685 < 0_-f39_izajw27c_-p7b "guid" 682
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00008"
+)
+(uid "0_-f39_izajw27c_-p7b"))
+($10 686 < 0_-f39_izajw27c_-p7z "setBFactor" 631
+(name "setBFactor"
+)
+(uid "0_-f39_izajw27c_-p7z"))
+($9 687 < 0_-f39_izajw27c_-p7y "opType" 686
+(name "opType"
+)
+(value "set"
+)
+(uid "0_-f39_izajw27c_-p7y"))
+($9 688 < 0_-f39_izajw27c_-p7a "code:python" 686
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='bFactors')"
+"if dataMatrix:"
+"  dataMatrix.setPointValue(point=(self.model.index,self.atom.index), value=value)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'bFactors''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p7a"))
+($9 689 < 0_-f39_izajw27c_-p79 "guid" 686
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00009"
+)
+(uid "0_-f39_izajw27c_-p79"))
+($10 690 < 0_-f39_izajw27c_-p7x "getOccupancy" 631
+(name "getOccupancy"
+)
+(uid "0_-f39_izajw27c_-p7x")
+(isQuery true))
+($9 691 < 0_-f39_izajw27c_-p7w "opType" 690
+(name "opType"
+)
+(value "get"
+)
+(uid "0_-f39_izajw27c_-p7w"))
+($9 692 < 0_-f39_izajw27c_-p78 "code:python" 690
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='occupancies')"
+"if dataMatrix:"
+"  result = dataMatrix.getPointValue(point=(self.model.index,self.atom.index))"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'occupancies''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p78"))
+($9 693 < 0_-f39_izajw27c_-p77 "guid" 690
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00010"
+)
+(uid "0_-f39_izajw27c_-p77"))
+($10 694 < 0_-f39_izajw27c_-p7v "setOccupancy" 631
+(name "setOccupancy"
+)
+(uid "0_-f39_izajw27c_-p7v"))
+($9 695 < 0_-f39_izajw27c_-p7u "opType" 694
+(name "opType"
+)
+(value "set"
+)
+(uid "0_-f39_izajw27c_-p7u"))
+($9 696 < 0_-f39_izajw27c_-p76 "code:python" 694
+(name "code:python"
+)
+(value "dataMatrix = self.topObject.findFirstDataMatrix(name='occupancies')"
+"if dataMatrix:"
+"  dataMatrix.setPointValue(point=(self.model.index,self.atom.index), value=value)"
+"else:"
+"  raise ApiError(\"%s lacks DataMatrix named 'occupancies''\" % self.structureEnsemble)"
+)
+(uid "0_-f39_izajw27c_-p76"))
+($9 697 < 0_-f39_izajw27c_-p75 "guid" 694
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2011-03-30-17:56:39_00011"
+)
+(uid "0_-f39_izajw27c_-p75"))
+($13 698 < 0_-f39_izajw27c_-p93 "#<anon> (Coord, DataObject)" 631
+(uid "0_-f39_izajw27c_-p93"))
+($9 699 < 0_-f39_izajw27c_-p97 "documentation" 631
+(name "documentation"
+)
+(value "Obsolete coordinate class - but required for backwards compatibility"
+)
+(uid "0_-f39_izajw27c_-p97"))
+($9 700 < 0_-f39_izajw27c_-p92 "keyNames" 631
+(name "keyNames"
+)
+(value "model"
+)
+(uid "0_-f39_izajw27c_-p92"))
+($9 701 < 0_-f39_izajw27c_-p91 "isDerived" 631
+(name "isDerived"
+)
+(value "True"
+)
+(uid "0_-f39_izajw27c_-p91"))
+($9 702 < 0_-f39_izajw27c_-p90 "guid" 631
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:55_00001"
+)
+(uid "0_-f39_izajw27c_-p90"))
+($9 703 < 0_-fvi_hrnjywg5_-kau "shortName" 1
+(name "shortName"
+)
+(value "COOR"
+)
+(uid "0_-fvi_hrnjywg5_-kau"))
+($9 704 < 0_-fvi_hrnjywg5_-kat "documentation" 1
+(name "documentation"
+)
+(value "Three-dimensional structures and their atomic coordinates, corresponding to the ATOM and HETATM records in a PDB file."
+)
+(uid "0_-fvi_hrnjywg5_-kat"))
+($9 705 < 0_-fvi_hrnjywg5_-kas "packageGroup" 1
+(name "packageGroup"
+)
+(value "nmr"
+)
+(uid "0_-fvi_hrnjywg5_-kas"))
+($9 706 < 0_-fvi_hrnjywg5_-kar "guid" 1
+(name "guid"
+)
+(value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00065"
+)
+(uid "0_-fvi_hrnjywg5_-kar"))
+($17 708)
+($17 710)
+($17 713)
+($19 716)
+($19 718)
+($19 720)
+($19 721)
+($19 723)
+($19 726)
+($19 728)
+($19 730)
+($19 731)
+($19 732)
+($19 733)
+($19 734)
+($19 735)
+($19 737)
+($19 738
+(body "*"
+))
+($19 739
+(body "*"
+))
+($19 740
+(body "3"
+))
+($19 741)
+($19 742
+(body "*"
+))
+($19 743)
+($19 744)
+($19 745)
+($19 746)
+($19 747
+(body "*"
+))
+($19 748
+(body "*"
+))
+($19 750)
+($19 762)
+($19 763)
+($17 764)
+($17 766)
+($17 767)
+($17 768)
+($17 769)
+($17 770)
+($17 771)
+($17 772)
+($17 773)
+($17 775)
+($17 776)
+($17 778)
+($17 780)
+($17 781)
+($17 782)
+($17 784)
+($17 785)
+($17 787)
+($17 788)
+($17 790)
+($17 792)
+($17 793)
+($17 794)
+($17 796)
+($17 797)
+($17 798)
+($17 799)
+($17 800)
+($17 801)
+($17 802)
+($17 803)
+($17 804)
+($17 805)
+($17 806)
+($17 807)
+($17 809)
+($17 811)
+($17 813)
+($17 814)
+($17 815)
+($17 816)
+($17 817)
+($17 818)
+($17 819)
+($17 820)
+($17 821)
+($17 822)
+($17 823)
+($17 824)
+($17 825)
+($17 826)
+($17 827)
+($17 828)
+($17 829)
+($17 830)
+($17 831)
+($17 832)
+($17 833)
+($17 834)
+($17 835)
+($17 836)
+($17 837)
+($17 838)
+($17 839)
+($17 840)
+($17 846)
+($17 847)
+($17 848)
+($17 849)
+($17 850)
+($17 851)
+($17 852)
+($17 853)
+($17 854)
+($17 855)
+($17 856)
+($17 857)
+($17 858)
+($17 859)
+($17 860)
+($17 861)
+($17 862)
+($17 863)
+($17 864)
+($17 865)
+($17 866)
+($17 867)
+($17 868)
+($17 869)
+($17 870)
+($16 707 @ -yk94ms_-e3s_e41656c6_-fvn 2 "styles" objectdomain.uml.mechanisms.StylePackage-owns "MolSystem" $16)
+($7 709 @ 0_-fvi_hrnjywg5_-k0g 5 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "Atom" $7)
+($7 711 @ 0_-fvi_hrnjywg5_-k7s 5 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "MolSystem" $7)
+($16 712 @ -yk94ms_-e3s_e41656c6_-fvs 2 "styles" objectdomain.uml.mechanisms.StylePackage-owns "Coordinates" $16)
+($7 714 @ 0_-fvi_hrnjywg5_-dbb 4 "Logical" $1 "memops" $1 "Implementation" $1 "TopObject" $7)
+($7 715 @ 0_-fvi_hrnjywg5_-dl3 4 "Logical" $1 "memops" $1 "Implementation" $1 "Int" $7)
+($7 717 @ 0_-fvi_hrnjywg5_-dkb 4 "Logical" $1 "memops" $1 "Implementation" $1 "Word" $7)
+($7 719 @ 0_-fvi_hrnjywg5_-dkx 4 "Logical" $1 "memops" $1 "Implementation" $1 "Line" $7)
+($7 722 @ 0_-fvi_hrnjywg5_-dcf 4 "Logical" $1 "memops" $1 "Implementation" $1 "PathString" $7)
+($7 724 @ ajvq9s_joo_ikxbcnnd_-p98 4 "Logical" $1 "memops" $1 "Implementation" $1 "Multiple" $7)
+($7 725 @ 0_-fvi_hrnjywg5_-dkm 4 "Logical" $1 "memops" $1 "Implementation" $1 "String" $7)
+($7 727 @ 0_-fvi_hrnjywg5_-d9g 4 "Logical" $1 "memops" $1 "Implementation" $1 "DataObject" $7)
+($7 729 @ 0_-fvi_hrnjywg5_-m5f 5 "Logical" $1 "ccp" $1 "molecule" $1 "ChemComp" $1 "ThreeLetterCode" $7)
+($7 736 @ 0_6e6_ig7sn6om_-p98 4 "Logical" $1 "memops" $1 "Implementation" $1 "IeeeFloat" $7)
+($7 749 @ -yk94ms_-e3s_e41656c6_-ld4 5 "Logical" $1 "ccp" $1 "nmr" $1 "NmrConstraint" $1 "ViolationList" $7)
+($7 751 @ 0_-fvi_hrnjywg5_-dlb 4 "Logical" $1 "memops" $1 "Implementation" $1 "Float" $7)
+($7 752 @ 0_-fvi_hrnjywg5_-m17 5 "Logical" $1 "ccp" $1 "molecule" $1 "ChemComp" $1 "ChemAtom" $7)
+($7 753 @ 0_-fvi_hrnjywg5_-jzp 5 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "Residue" $7)
+($7 754 @ 0_-fvi_hrnjywg5_-jmn 5 "Logical" $1 "ccp" $1 "molecule" $1 "Validation" $1 "ResidueValidation" $7)
+($7 755 @ 0_-fvi_hrnjywg5_-k4a 5 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "Chain" $7)
+($7 756 @ 0_-fvi_hrnjywg5_-jmj 5 "Logical" $1 "ccp" $1 "molecule" $1 "Validation" $1 "ChainValidation" $7)
+($7 757 @ 0_-fvi_hrnjywg5_-jom 5 "Logical" $1 "ccp" $1 "molecule" $1 "Validation" $1 "ValidationStore" $7)
+($7 758 @ 0_-fvi_hrnjywg5_-jk5 5 "Logical" $1 "ccp" $1 "molecule" $1 "Validation" $1 "EnsembleValidation" $7)
+($7 759 @ 0_-fvi_hrnjywg5_-gr9 5 "Logical" $1 "ccp" $1 "nmr" $1 "Nmr" $1 "StructureAnalysis" $7)
+($7 760 @ 0_-fvi_hrnjywg5_-nhc 5 "Logical" $1 "ccp" $1 "general" $1 "Template" $1 "FloatMatrixObject" $7)
+($20 761 @ -yk94ms_-e3s_e41656c6_-fw7 2 "stereotypes" objectdomain.uml.mechanisms.StereotypePackage-owns "DataType" $20)
+($11 765 @ 0_-fvi_hrnjywg5_-k5j 6 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "MolSystem" $7 "#<anon> (MolSystem, StructureEnsemble)##," $11)
+($11 774 @ 0_-fvi_hrnjywg5_-k6a 6 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "MolSystem" $7 "#<anon> (MolSystem, Chain)##," $11)
+($11 777 @ 0_-fvi_hrnjywg5_-jy8 6 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "Residue" $7 "#<anon> (Residue, Atom)##," $11)
+($11 779 @ 0_-fvi_hrnjywg5_-k2k 6 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "Chain" $7 "#<anon> (Chain, Residue)##," $11)
+($16 783 @ -yk94ms_-e3s_e41656c6_-fvu 2 "styles" objectdomain.uml.mechanisms.StylePackage-owns "ChemComp" $16)
+($11 786 @ 0_-fvi_hrnjywg5_-k05 6 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "Atom" $7 "#<anon> (Atom, ChemAtom)##," $11)
+($7 789 @ 0_-fvi_hrnjywg5_-jwi 5 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "StructureGroup" $7)
+($11 791 @ 0_-fvi_hrnjywg5_-k5b 6 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "MolSystem" $7 "#<anon> (MolSystem, StructureGroup)##," $11)
+($11 795 @ 0_-fvi_hrnjywg5_-jw6 6 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1 "StructureGroup" $7 "#<anon> (StructureGroup, Model)##," $11)
+($7 808 @ 0_-fvi_hrnjywg5_-g3y 5 "Logical" $1 "ccp" $1 "nmr" $1 "NmrCalc" $1 "StructureEnsembleData" $7)
+($11 810 @ 0_-fvi_hrnjywg5_-g2y 6 "Logical" $1 "ccp" $1 "nmr" $1 "NmrCalc" $1 "StructureEnsembleData" $7 "#<anon> (StructureEnsembleData, StructureEnsemble)##," $11)
+($11 812 @ 0_-fvi_hrnjywg5_-g2s 6 "Logical" $1 "ccp" $1 "nmr" $1 "NmrCalc" $1 "StructureEnsembleData" $7 "#<anon> (StructureEnsembleData, Model)##," $11)
+($20 841 @ -yk94ms_-e3s_e41656c6_-fwy 2 "stereotypes" objectdomain.uml.mechanisms.StereotypePackage-owns "import" $20)
+($1 842 @ -yk94ms_-e3s_e41656c6_-ibf 4 "Logical" $1 "ccp" $1 "molecule" $1 "MolSystem" $1)
+($1 843 @ -yk94ms_-e3s_e41656c6_-p0n 4 "Logical" $1 "ccp" $1 "molecule" $1 "ChemComp" $1)
+($1 844 @ 0_-fvi_hrnjywg5_-ote 4 "Logical" $1 "ccp" $1 "molecule" $1 "Validation" $1)
+($1 845 @ -yk94ms_-e3s_e41656c6_-jt9 4 "Logical" $1 "ccp" $1 "general" $1 "Template" $1)
+(styleAssn 3 707)
+(projectionAssn 3 709 708)
+(styleAssn 4 707)
+(projectionAssn 4 711 710)
+(styleAssn 5 712)
+(typeAssn 416 370)
+(assocEndAssn 370 416)
+(typeAssn 423 370)
+(assocEndAssn 370 423)
+(typeAssn 428 370)
+(assocEndAssn 370 428)
+(typeAssn 436 370)
+(assocEndAssn 370 436)
+(typeAssn 444 370)
+(assocEndAssn 370 444)
+(typeAssn 452 370)
+(assocEndAssn 370 452)
+(typeAssn 458 370)
+(assocEndAssn 370 458)
+(typeAssn 465 370)
+(assocEndAssn 370 465)
+(subtypeAssn 421 370)
+(supertypeAssn 421 714)
+(generalizationAssn 370 421)
+(typeRefAssn 371 715)
+(typeExpression 371 716)
+(typeRefAssn 374 717)
+(typeExpression 374 718)
+(typeRefAssn 377 719)
+(typeExpression 377 716)
+(typeRefAssn 380 719)
+(typeExpression 380 716)
+(typeRefAssn 389 715)
+(typeExpression 389 720)
+(typeRefAssn 393 717)
+(typeExpression 393 721)
+(typeRefAssn 396 722)
+(typeExpression 396 723)
+(typeRefAssn 399 724)
+(typeExpression 399 723)
+(typeRefAssn 401 725)
+(typeExpression 401 726)
+(typeAssn 84 73)
+(assocEndAssn 73 84)
+(typeAssn 90 73)
+(assocEndAssn 73 90)
+(assocEndAssn 73 418)
+(typeAssn 96 73)
+(assocEndAssn 73 96)
+(subtypeAssn 88 73)
+(supertypeAssn 88 727)
+(generalizationAssn 73 88)
+(typeRefAssn 74 719)
+(typeExpression 74 728)
+(assocEndAssn 109 86)
+(typeAssn 129 109)
+(assocEndAssn 109 129)
+(typeAssn 135 109)
+(assocEndAssn 109 135)
+(typeAssn 141 109)
+(assocEndAssn 109 141)
+(subtypeAssn 133 109)
+(supertypeAssn 133 727)
+(generalizationAssn 109 133)
+(typeRefAssn 110 715)
+(typeExpression 110 728)
+(typeRefAssn 113 719)
+(typeExpression 113 728)
+(typeRefAssn 116 729)
+(typeExpression 116 730)
+(typeRefAssn 119 715)
+(typeExpression 119 731)
+(assocEndAssn 154 131)
+(typeAssn 343 154)
+(assocEndAssn 154 343)
+(typeAssn 350 154)
+(assocEndAssn 154 350)
+(typeAssn 459 154)
+(assocEndAssn 154 459)
+(typeAssn 356 154)
+(assocEndAssn 154 356)
+(subtypeAssn 341 154)
+(supertypeAssn 341 727)
+(generalizationAssn 154 341)
+(typeRefAssn 155 717)
+(typeExpression 155 728)
+(typeRefAssn 164 719)
+(typeExpression 164 732)
+(typeRefAssn 167 715)
+(typeExpression 167 733)
+(typeRefAssn 173 717)
+(typeExpression 173 731)
+(typeRefAssn 178 717)
+(typeExpression 178 734)
+(typeRefAssn 194 717)
+(typeExpression 194 735)
+(typeRefAssn 198 736)
+(typeExpression 198 733)
+(typeRefAssn 203 736)
+(typeExpression 203 733)
+(typeRefAssn 208 736)
+(typeExpression 208 733)
+(typeAssn 232 717)
+(typeExpression 232 737)
+(typeAssn 234 736)
+(typeExpression 234 738)
+(typeAssn 242 717)
+(typeExpression 242 737)
+(typeAssn 244 736)
+(typeExpression 244 739)
+(typeAssn 252 715)
+(typeExpression 252 733)
+(typeAssn 254 736)
+(typeExpression 254 740)
+(typeAssn 262 715)
+(typeExpression 262 733)
+(typeAssn 264 736)
+(typeExpression 264 733)
+(typeAssn 272 715)
+(typeExpression 272 733)
+(typeAssn 274 736)
+(typeExpression 274 733)
+(typeAssn 282 717)
+(typeExpression 282 741)
+(typeAssn 284 717)
+(typeExpression 284 741)
+(typeAssn 286 736)
+(typeExpression 286 742)
+(typeRefAssn 293 719)
+(typeExpression 293 743)
+(typeRefAssn 297 719)
+(typeExpression 297 743)
+(typeAssn 425 473)
+(assocEndAssn 473 425)
+(typeAssn 555 473)
+(assocEndAssn 473 555)
+(typeAssn 563 473)
+(assocEndAssn 473 563)
+(subtypeAssn 553 473)
+(supertypeAssn 553 727)
+(generalizationAssn 473 553)
+(typeRefAssn 474 715)
+(typeExpression 474 744)
+(typeRefAssn 477 719)
+(typeExpression 477 745)
+(typeRefAssn 480 715)
+(typeExpression 480 720)
+(typeRefAssn 484 725)
+(typeExpression 484 745)
+(typeRefAssn 486 736)
+(typeExpression 486 720)
+(typeRefAssn 491 736)
+(typeExpression 491 746)
+(typeRefAssn 496 736)
+(typeExpression 496 720)
+(typeAssn 520 717)
+(typeExpression 520 737)
+(typeAssn 522 736)
+(typeExpression 522 747)
+(typeAssn 530 717)
+(typeExpression 530 737)
+(typeAssn 532 736)
+(typeExpression 532 748)
+(typeRefAssn 539 719)
+(typeExpression 539 743)
+(typeAssn 559 749)
+(typeAssn 358 631)
+(assocEndAssn 631 358)
+(assocEndAssn 631 565)
+(subtypeAssn 698 631)
+(supertypeAssn 698 727)
+(generalizationAssn 631 698)
+(typeRefAssn 632 719)
+(typeExpression 632 750)
+(typeRefAssn 635 751)
+(typeExpression 635 750)
+(typeRefAssn 638 751)
+(typeExpression 638 750)
+(typeRefAssn 641 751)
+(typeExpression 641 750)
+(typeRefAssn 644 751)
+(typeExpression 644 750)
+(typeRefAssn 647 751)
+(typeExpression 647 750)
+(typeAssn 565 631)
+(typeAssn 313 473)
+(typeExpression 313 743)
+(typeAssn 316 719)
+(typeExpression 316 743)
+(typeAssn 324 473)
+(typeExpression 324 743)
+(typeAssn 327 719)
+(typeExpression 327 743)
+(typeAssn 345 709)
+(typeAssn 351 752)
+(typeAssn 131 154)
+(typeAssn 136 753)
+(typeAssn 144 754)
+(typeAssn 86 109)
+(typeAssn 91 755)
+(typeAssn 99 756)
+(typeAssn 418 73)
+(typeAssn 431 757)
+(typeAssn 439 758)
+(typeAssn 447 759)
+(assocEndAssn 574 454)
+(subtypeAssn 583 574)
+(supertypeAssn 583 727)
+(generalizationAssn 574 583)
+(subtypeAssn 584 574)
+(supertypeAssn 584 760)
+(generalizationAssn 574 584)
+(stereotypeAssn 589 761)
+(subtypeAssn 590 589)
+(supertypeAssn 590 717)
+(generalizationAssn 589 590)
+(typeRefAssn 575 589)
+(typeExpression 575 762)
+(typeRefAssn 578 717)
+(typeExpression 578 721)
+(typeRefAssn 581 725)
+(typeExpression 581 721)
+(typeAssn 454 574)
+(assocEndAssn 621 467)
+(subtypeAssn 627 621)
+(supertypeAssn 627 727)
+(generalizationAssn 621 627)
+(typeRefAssn 622 719)
+(typeExpression 622 763)
+(typeRefAssn 624 724)
+(typeExpression 624 763)
+(typeAssn 467 621)
+(projectionAssn 5 370 713)
+(to 6 5)
+(from 6 4)
+(projectionAssn 6 765 764)
+(styleAssn 7 712)
+(projectionAssn 7 73 766)
+(to 8 7)
+(from 8 5)
+(projectionAssn 8 415 767)
+(styleAssn 9 712)
+(projectionAssn 9 109 768)
+(to 10 9)
+(from 10 7)
+(projectionAssn 10 83 769)
+(styleAssn 11 712)
+(projectionAssn 11 154 770)
+(to 12 11)
+(from 12 9)
+(projectionAssn 12 128 771)
+(styleAssn 13 707)
+(projectionAssn 13 755 772)
+(to 14 13)
+(from 14 4)
+(projectionAssn 14 774 773)
+(styleAssn 15 707)
+(projectionAssn 15 753 775)
+(to 16 3)
+(from 16 15)
+(projectionAssn 16 777 776)
+(to 17 15)
+(from 17 13)
+(projectionAssn 17 779 778)
+(to 18 13)
+(from 18 7)
+(projectionAssn 18 89 780)
+(to 19 15)
+(from 19 9)
+(projectionAssn 19 134 781)
+(to 20 3)
+(from 20 11)
+(projectionAssn 20 342 782)
+(styleAssn 21 783)
+(projectionAssn 21 752 784)
+(to 22 21)
+(from 22 3)
+(projectionAssn 22 786 785)
+(to 23 21)
+(from 23 11)
+(projectionAssn 23 349 787)
+(styleAssn 24 707)
+(projectionAssn 24 789 788)
+(to 25 24)
+(from 25 4)
+(projectionAssn 25 791 790)
+(styleAssn 26 712)
+(projectionAssn 26 473 792)
+(to 27 26)
+(from 27 5)
+(projectionAssn 27 422 793)
+(to 28 26)
+(from 28 24)
+(projectionAssn 28 795 794)
+(styleAssn 29 712)
+(projectionAssn 29 574 796)
+(to 30 29)
+(from 30 5)
+(projectionAssn 30 451 797)
+(projectionAssn 31 589 798)
+(to 32 11)
+(from 32 5)
+(projectionAssn 32 457 799)
+(projectionAssn 33 760 800)
+(to 34 33)
+(from 34 29)
+(projectionAssn 34 584 801)
+(styleAssn 35 712)
+(projectionAssn 35 621 802)
+(to 36 35)
+(from 36 5)
+(projectionAssn 36 464 803)
+(projectionAssn 37 631 804)
+(to 38 37)
+(from 38 11)
+(projectionAssn 38 355 805)
+(to 39 37)
+(from 39 26)
+(projectionAssn 39 562 806)
+(projectionAssn 40 808 807)
+(to 41 5)
+(from 41 40)
+(projectionAssn 41 810 809)
+(to 42 26)
+(from 42 40)
+(projectionAssn 42 812 811)
+(styleAssn 44 707)
+(projectionAssn 44 709 813)
+(styleAssn 45 707)
+(projectionAssn 45 711 814)
+(styleAssn 46 712)
+(projectionAssn 46 370 815)
+(to 47 46)
+(from 47 45)
+(projectionAssn 47 765 816)
+(styleAssn 48 712)
+(projectionAssn 48 73 817)
+(to 49 48)
+(from 49 46)
+(projectionAssn 49 415 818)
+(styleAssn 50 712)
+(projectionAssn 50 109 819)
+(to 51 50)
+(from 51 48)
+(projectionAssn 51 83 820)
+(styleAssn 52 712)
+(projectionAssn 52 154 821)
+(to 53 52)
+(from 53 50)
+(projectionAssn 53 128 822)
+(styleAssn 54 707)
+(projectionAssn 54 755 823)
+(to 55 54)
+(from 55 45)
+(projectionAssn 55 774 824)
+(styleAssn 56 707)
+(projectionAssn 56 753 825)
+(to 57 44)
+(from 57 56)
+(projectionAssn 57 777 826)
+(to 58 56)
+(from 58 54)
+(projectionAssn 58 779 827)
+(to 59 54)
+(from 59 48)
+(projectionAssn 59 89 828)
+(to 60 56)
+(from 60 50)
+(projectionAssn 60 134 829)
+(to 61 44)
+(from 61 52)
+(projectionAssn 61 342 830)
+(styleAssn 62 783)
+(projectionAssn 62 752 831)
+(to 63 62)
+(from 63 44)
+(projectionAssn 63 786 832)
+(to 64 62)
+(from 64 52)
+(projectionAssn 64 349 833)
+(styleAssn 65 712)
+(projectionAssn 65 473 834)
+(to 66 65)
+(from 66 46)
+(projectionAssn 66 422 835)
+(styleAssn 67 707)
+(projectionAssn 67 789 836)
+(to 68 65)
+(from 68 67)
+(projectionAssn 68 795 837)
+(to 69 67)
+(from 69 45)
+(projectionAssn 69 791 838)
+(styleAssn 70 712)
+(projectionAssn 70 574 839)
+(to 71 70)
+(from 71 46)
+(projectionAssn 71 451 840)
+(stereotypeAssn 72 841)
+(clientAssn 72 1)
+(supplierAssn 72 842)
+(stereotypeAssn 369 841)
+(clientAssn 369 1)
+(supplierAssn 369 843)
+(stereotypeAssn 472 841)
+(clientAssn 472 1)
+(supplierAssn 472 844)
+(stereotypeAssn 588 841)
+(clientAssn 588 1)
+(supplierAssn 588 845)
+(styleAssn 596 712)
+(projectionAssn 596 370 846)
+(styleAssn 597 712)
+(projectionAssn 597 109 847)
+(styleAssn 598 712)
+(projectionAssn 598 73 848)
+(to 599 597)
+(from 599 598)
+(projectionAssn 599 83 849)
+(to 600 598)
+(from 600 596)
+(projectionAssn 600 415 850)
+(styleAssn 601 712)
+(projectionAssn 601 154 851)
+(to 602 601)
+(from 602 597)
+(projectionAssn 602 128 852)
+(to 603 601)
+(from 603 596)
+(projectionAssn 603 457 853)
+(styleAssn 604 712)
+(projectionAssn 604 574 854)
+(to 605 604)
+(from 605 596)
+(projectionAssn 605 451 855)
+(styleAssn 606 712)
+(projectionAssn 606 473 856)
+(to 607 606)
+(from 607 596)
+(projectionAssn 607 422 857)
+(styleAssn 608 707)
+(projectionAssn 608 711 858)
+(to 609 596)
+(from 609 608)
+(projectionAssn 609 765 859)
+(styleAssn 610 707)
+(projectionAssn 610 755 860)
+(to 611 610)
+(from 611 598)
+(projectionAssn 611 89 861)
+(to 612 610)
+(from 612 608)
+(projectionAssn 612 774 862)
+(styleAssn 613 707)
+(projectionAssn 613 753 863)
+(to 614 613)
+(from 614 597)
+(projectionAssn 614 134 864)
+(to 615 613)
+(from 615 610)
+(projectionAssn 615 779 865)
+(styleAssn 616 707)
+(projectionAssn 616 709 866)
+(to 617 616)
+(from 617 601)
+(projectionAssn 617 342 867)
+(to 618 616)
+(from 618 613)
+(projectionAssn 618 777 868)
+(projectionAssn 619 760 869)
+(to 620 619)
+(from 620 604)
+(projectionAssn 620 584 870)
