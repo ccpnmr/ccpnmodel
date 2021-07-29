@@ -120,7 +120,13 @@ for %s, %s in sorted(%s.items()):
     if self.dataRoot in supertypes:
       self.writeOne('self.root._logger.error("ERROR in %s.__init__")' % inClass.qualifiedName())
     else:
-      self.writeOne('self.root._logger.debug("in %s.__init__")' % inClass.qualifiedName())
+      ll = [xx.name for xx in inClass.getAllElements(clazz=MetaModel.MetaRole)]
+      if 'root' in ll:
+        # if MetaRole exists it should contain 'root' but check to make sure
+        self.writeOne('self.root._logger.debug("in %s.__init__")' % inClass.qualifiedName())
+      else:
+        self.writeOne('# NOTE:ED strange bug in autogenerate - superclass has no "root"')
+        self.writeOne('# self.root._logger.debug("in %s.__init__")' % inClass.qualifiedName())
     self.setImplAttr(self.varNames['self'], 'inConstructor', False)
     self.writeOne('raise')
     self.indent -= self.INDENT
