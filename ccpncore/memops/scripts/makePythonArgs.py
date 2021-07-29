@@ -4,8 +4,19 @@ Module Documentation here
 Set flags from command line arguments
 e.g.
 
-    --single_warning            to show these warnings (default)
-    --ignore-single-warning     toignore these warnings
+    --single-input-parameter            to show these warnings (default)
+    --ignore-single-input-parameter     to ignore these warnings
+    --all                               show all warnings (default)
+    --ignore-all                        ignore all warnings (defined in list)
+
+current warnings supported:
+    single-input-parameter
+    start-with-upper-case
+    start-with-lower-case
+    dissimilar-to-name
+    elementpairings-not-found
+    elementpairings-found
+    does-not-descend-from
 """
 #=========================================================================================
 # Licence, Reference and Credits
@@ -21,7 +32,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2021-07-23 17:56:01 +0100 (Fri, July 23, 2021) $"
+__dateModified__ = "$dateModified: 2021-07-29 20:02:25 +0100 (Thu, July 29, 2021) $"
 __version__ = "$Revision: 3.0.4 $"
 #=========================================================================================
 # Created
@@ -31,6 +42,9 @@ __date__ = "$Date: 2021-07-23 13:23:25 +0100 (Fri, July 23, 2021) $"
 #=========================================================================================
 # Start of code
 #=========================================================================================
+
+import sys
+
 
 # quick method to define command line arguments
 IGNORE_PREFIX = '--ignore-'
@@ -63,7 +77,9 @@ argSettings = {}  # set to global below
 def setMakeArguments():
     """Read the command line arguments - series of flags to enable/disable warnings
     """
-    import sys
+    if sys.version_info[0] == 2:
+        # override for python running from ObjectDomain - skip this bit
+        return
 
     global argSettings
 
@@ -72,8 +88,8 @@ def setMakeArguments():
     if len(_args) != len(set(_args)):
         raise RuntimeError('multiple default command line arguments found: %s' % str(_args))
 
-    _defaultArgs = tuple(val.lower() for val in _args if val in DEFAULT_ALL)
-    _otherArgs = tuple(val.lower() for val in _args if val not in DEFAULT_ALL)
+    _defaultArgs = [val.lower() for val in _args if val in DEFAULT_ALL]
+    _otherArgs = [val.lower() for val in _args if val not in DEFAULT_ALL]
 
     # set the default flags if required (defaults to True)
     defaultToSet = True
@@ -81,11 +97,16 @@ def setMakeArguments():
         # contains valid arguments; either one or both (ALL)
         if len(_defaultArgs) > 1:
             raise RuntimeError('conflicting default command line arguments found: %s' % str(_args))
-        defaultToSet = True if (_defaultArgs[0] == SET_PREFIX + ALL) else False
+        if _defaultArgs[0] == IGNORE_PREFIX + ALL:
+            defaultToSet = False
+        # defaultToSet = True if (_defaultArgs[0] == SET_PREFIX + ALL) else False
         print('set default arguments = %s' % defaultToSet)
 
     # store all arguments to the default value
-    argSettings = {k.lower(): defaultToSet for k in VALID_ARGS}
+    argSettings = {}
+    for k in VALID_ARGS:
+        argSettings[k] = defaultToSet
+    # argSettings = {k.lower(): defaultToSet for k in VALID_ARGS}
 
     # check the other arguments
     for arg in _otherArgs:
@@ -111,6 +132,10 @@ def getArgument(arg):
     """Return the state of a given argument
     Raise an error if the argument does not exist
     """
+    if sys.version_info[0] == 2:
+        # override for python running from ObjectDomain - skip and return <equivalent to True>
+        return not 0
+
     if arg not in VALID_ARGS:
         raise RuntimeError('command line argument %s not recognised' % repr(arg))
 
