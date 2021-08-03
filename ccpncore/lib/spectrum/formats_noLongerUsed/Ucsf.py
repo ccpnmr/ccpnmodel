@@ -28,7 +28,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
 import os, sys
 
-from ccpn.util.Common import checkIsotope
+# from ccpn.util.Common import checkIsotope
 from ccpn.util.Logging import getLogger
 
 # from memops.qtgui.MessageDialog import showError
@@ -117,7 +117,7 @@ def readParams(fileName):
     n = isotope.find(0)
     if n >= 0:
       isotope = (isotope[:n])
-    isotopes.append( checkIsotope(isotope.decode("utf-8")) )
+    # isotopes.append( checkIsotope(isotope.decode("utf-8")) )
    
   fileObj.close()
   

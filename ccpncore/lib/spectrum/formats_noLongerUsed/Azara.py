@@ -29,6 +29,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 import os, sys
 
 from ccpn.util import Common as commonUtil
+from ccpn.util.isotopes import checkIsotope
 
 # from memops.qtgui.MessageDialog import showError
 
@@ -154,8 +155,8 @@ def readParams(filePath):
       elif keyword == 'refpt':
         refPoints[dim] = float(data[1])
 
-      elif keyword == 'nuc':
-        isotopes[dim] = commonUtil.checkIsotope(data[1])
+      # elif keyword == 'nuc':
+      #   isotopes[dim] = checkIsotope(data[1])
 
       elif keyword == 'params':
         sampledValues[dim] = [float(x) for x in data[1:]]

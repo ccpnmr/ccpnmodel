@@ -28,7 +28,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
 import os, sys
 
-from ccpn.util.Common import checkIsotope
+# from ccpn.util.Common import checkIsotope
 
 # from memops.qtgui.MessageDialog import showError
 

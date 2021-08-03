@@ -95,10 +95,13 @@ def readModelRecords(fil) -> Tuple[List[PdbLib.PDBRecord], List[List[PdbLib.PDBR
   #
   return header, data
 
+
 def loadStructureEnsemble(molSystem:"MolSystem", fil) -> "StructureEnsemble":
   """Load PDB file into new structure ensemble matching MolSystem
   NB MolSystem is a required parameter for the data model,
-  but there is no requirement that the data match"""
+  but there is no requirement that the data match
+  """
+  from ccpn.util.isotopes import name2ElementSymbol
 
   # TBD further data extraction, use of header, match chains to existing one, make new chains?? ...
 
@@ -127,7 +130,7 @@ def loadStructureEnsemble(molSystem:"MolSystem", fil) -> "StructureEnsemble":
                                   code3Letter=rec.get('resName')))
 
       # NBNB Heuristic. We need an elementName
-      elementName = (rec.get('element') or commonUtil.name2ElementSymbol(rec.get('name'))
+      elementName = (rec.get('element') or name2ElementSymbol(rec.get('name'))
                      or 'Unknown')
       # NBNB wil likely break with altLocated atoms. Meanwhile do it right
       residue.newAtom(name=rec.get('name'), altLocationCode=rec.get('altLoc', ' '),
@@ -164,7 +167,7 @@ def loadStructureEnsemble(molSystem:"MolSystem", fil) -> "StructureEnsemble":
     return apiEnsemble
 
   else:
-    print("WARNING, no ATOM data in PDB file %s - loading aborted" % fil)
+    raise RuntimeError("no ATOM data in PDB file %s - loading aborted" % fil)
 
 
 

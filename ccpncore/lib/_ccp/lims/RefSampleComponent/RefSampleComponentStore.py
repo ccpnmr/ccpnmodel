@@ -26,7 +26,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
 
 from ccpnmodel.ccpncore.api.ccp.molecule.Molecule import Molecule
-from ccpn.util.Constants import DEFAULT_LABELLING
+
 
 
 def fetchMolComponent(self: "RefSampleComponentStore", molecule: Molecule,
@@ -36,6 +36,9 @@ def fetchMolComponent(self: "RefSampleComponentStore", molecule: Molecule,
     NB pre-existing RefComponents returned may be of other types (Cell, Substance or Composite)
     if their names match the molecule
     """
+    # GWV local import to prevent cycles
+    from ccpn.util.Constants import DEFAULT_LABELLING
+
     name = molecule.name
     if labeling is None:
         labeling = DEFAULT_LABELLING
@@ -66,6 +69,8 @@ def getMolComponent(self: "RefSampleComponentStore", molecule: Molecule,
                       labeling: str = None) -> "AbstractComponent":
     """fetch existing MolComponent matching Molecule name and (if not None) labeling
     """
+    # GWV local import to prevent cycles
+    from ccpn.util.Constants import DEFAULT_LABELLING
     name = molecule.name
     if labeling is None:
         labeling = DEFAULT_LABELLING

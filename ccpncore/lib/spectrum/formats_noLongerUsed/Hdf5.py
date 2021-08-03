@@ -32,7 +32,7 @@ from typing import Sequence
 import h5py
 import numpy
 
-from ccpn.util.Common import checkIsotope
+# from ccpn.util.Common import checkIsotope
 
 FILE_TYPE = 'Hdf5'
 
@@ -75,7 +75,7 @@ def readParams(filePath):
   refPoints = [float(refPoint) for refPoint in refPoints]
   specWidths = [float(specWidth) for specWidth in specWidths]
   specFreqs = [float(specFreq) for specFreq in specFreqs]
-  isotopes = [checkIsotope(isotope.decode("utf-8")) for isotope in isotopes]
+  # isotopes = [checkIsotope(isotope.decode("utf-8")) for isotope in isotopes]
 
   hdf5file.close()
 

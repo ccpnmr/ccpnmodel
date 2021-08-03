@@ -30,7 +30,7 @@ from typing import Sequence
 
 import numpy
 
-from ccpn.util.Common import checkIsotope
+# from ccpn.util.Common import checkIsotope
 from ccpn.util.Logging import getLogger
 
 # from memops.qtgui.MessageDialog import showError
