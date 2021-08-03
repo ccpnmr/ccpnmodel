@@ -26,7 +26,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
 
 from typing import Tuple, List
-from ccpnmodel.ccpncore.lib.molecule import Labeling
+# from ccpnmodel.ccpncore.lib.molecule import Labeling
 
 
 def findLinkedResidue(self: "Residue", linkCode: str = 'prev'):

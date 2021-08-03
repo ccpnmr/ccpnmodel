@@ -4,8 +4,6 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-from ccpn.util.Constants import DEFAULT_LABELLING
-
 __copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
 __credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
 __licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
@@ -344,6 +342,7 @@ def sampleChainLabeling(sample, chainCode:str) -> str:
   Heuristics: If there is only one SampleComponent, use that labeling
   If all SampleComponents with explicit chainCodes have the same labeling, use that labeling"""
 
+  from ccpn.util.Constants import DEFAULT_LABELLING
   labeling = DEFAULT_LABELLING
 
   sampleComponents = sample.sortedSampleComponents()
