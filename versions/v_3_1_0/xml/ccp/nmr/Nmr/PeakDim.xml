@@ -553,16 +553,16 @@ decayRate - fitted decay rate (in Hz)</documentation>
    container="www.ccpn.ac.uk_Fogh_2006-08-16-14:22:46_00013"
    isAbstract="false" isImplicit="false" isQuery="false" opType="set"
    scope="instance_level" visibility="public_vis">
-    <documentation>setter for dataDimRef - includes call to dataDimRef</documentation>
+    <documentation>setter for dataDimRef - (NOT including call to shift averaging)</documentation>
     <target>www.ccpn.ac.uk_Fogh_2006-08-16-18:20:00_00010</target>
     <codeStubs>
       <item tag="python">dataDict['dataDimRef'] = value
-if notIsReading and notInConstructor and self.topObject.shiftAveraging:
-  shiftList = self.peak.peakList.dataSource.experiment.shiftList
-  if shiftList is not None and shiftList.autoUpdate:
-    for peakDimContrib in self.findAllPeakDimContribs(className='PeakDimContrib'):
-      shift = shiftList.findFirstMeasurement(resonance=peakDimContrib.resonance)
-      shift.recalculateValue()</item>
+#if notIsReading and notInConstructor and self.topObject.shiftAveraging:
+#  shiftList = self.peak.peakList.dataSource.experiment.shiftList
+#  if shiftList is not None and shiftList.autoUpdate:
+#    for peakDimContrib in self.findAllPeakDimContribs(className='PeakDimContrib'):
+#      shift = shiftList.findFirstMeasurement(resonance=peakDimContrib.resonance)
+#      shift.recalculateValue()</item>
     </codeStubs>
   </MetaOperation>
 
@@ -571,16 +571,16 @@ if notIsReading and notInConstructor and self.topObject.shiftAveraging:
    container="www.ccpn.ac.uk_Fogh_2006-08-16-14:22:46_00013"
    isAbstract="false" isImplicit="false" isQuery="false" opType="set"
    scope="instance_level" visibility="public_vis">
-    <documentation>setter for numAliasing - ioncluding call to shift averaging</documentation>
+    <documentation>setter for numAliasing - (NOT including call to shift averaging)</documentation>
     <target>www.ccpn.ac.uk_Fogh_2006-08-16-18:20:00_00014</target>
     <codeStubs>
       <item tag="python">dataDict['numAliasing'] = value
-if notIsReading and notInConstructor and self.topObject.shiftAveraging:
-  shiftList = self.peak.peakList.dataSource.experiment.shiftList
-  if shiftList is not None and shiftList.autoUpdate:
-    for peakDimContrib in self.findAllPeakDimContribs(className='PeakDimContrib'):
-      shift = shiftList.findFirstMeasurement(resonance=peakDimContrib.resonance)
-      shift.recalculateValue()</item>
+#if notIsReading and notInConstructor and self.topObject.shiftAveraging:
+#  shiftList = self.peak.peakList.dataSource.experiment.shiftList
+#  if shiftList is not None and shiftList.autoUpdate:
+#    for peakDimContrib in self.findAllPeakDimContribs(className='PeakDimContrib'):
+#      shift = shiftList.findFirstMeasurement(resonance=peakDimContrib.resonance)
+#      shift.recalculateValue()</item>
     </codeStubs>
   </MetaOperation>
 
@@ -589,16 +589,16 @@ if notIsReading and notInConstructor and self.topObject.shiftAveraging:
    container="www.ccpn.ac.uk_Fogh_2006-08-16-14:22:46_00013"
    isAbstract="false" isImplicit="false" isQuery="false" opType="set"
    scope="instance_level" visibility="public_vis">
-    <documentation>Position setter, including call to shift averaging</documentation>
+    <documentation>Position setter, (NOT including call to shift averaging)</documentation>
     <target>www.ccpn.ac.uk_Fogh_2006-08-16-18:20:01_00001</target>
     <codeStubs>
       <item tag="python">dataDict['position'] = value
-if notIsReading and notInConstructor and self.topObject.shiftAveraging:
-  shiftList = self.peak.peakList.dataSource.experiment.shiftList
-  if shiftList is not None and shiftList.autoUpdate:
-    for peakDimContrib in self.findAllPeakDimContribs(className='PeakDimContrib'):
-      shift = shiftList.findFirstMeasurement(resonance=peakDimContrib.resonance)
-      shift.recalculateValue()</item>
+#if notIsReading and notInConstructor and self.topObject.shiftAveraging:
+#  shiftList = self.peak.peakList.dataSource.experiment.shiftList
+#  if shiftList is not None and shiftList.autoUpdate:
+#    for peakDimContrib in self.findAllPeakDimContribs(className='PeakDimContrib'):
+#      shift = shiftList.findFirstMeasurement(resonance=peakDimContrib.resonance)
+#      shift.recalculateValue()</item>
     </codeStubs>
   </MetaOperation>
 
@@ -621,16 +621,16 @@ if notIsReading and notInConstructor and self.topObject.shiftAveraging:
    container="www.ccpn.ac.uk_Fogh_2006-08-16-14:22:46_00013"
    isAbstract="false" isImplicit="false" isQuery="false" opType="set"
    scope="instance_level" visibility="public_vis">
-    <documentation>setter for realValue Impol, including call to shift averaging</documentation>
+    <documentation>setter for realValue Impol, (NOT including call to shift averaging)</documentation>
     <target>www.ccpn.ac.uk_Fogh_2010-04-30-17:48:48_00002</target>
     <codeStubs>
       <item tag="python">dataDict['realValueImpl'] = value
-if notIsReading and notInConstructor and self.topObject.shiftAveraging:
-  shiftList = self.peak.peakList.dataSource.experiment.shiftList
-  if shiftList is not None and shiftList.autoUpdate:
-    for peakDimContrib in self.findAllPeakDimContribs(className='PeakDimContrib'):
-      shift = shiftList.findFirstMeasurement(resonance=peakDimContrib.resonance)
-      shift.recalculateValue()</item>
+#if notIsReading and notInConstructor and self.topObject.shiftAveraging:
+#  shiftList = self.peak.peakList.dataSource.experiment.shiftList
+#  if shiftList is not None and shiftList.autoUpdate:
+#    for peakDimContrib in self.findAllPeakDimContribs(className='PeakDimContrib'):
+#      shift = shiftList.findFirstMeasurement(resonance=peakDimContrib.resonance)
+#      shift.recalculateValue()</item>
     </codeStubs>
   </MetaOperation>
 
