@@ -3157,7 +3157,7 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
 
     # TBD: is this good enough if element.hicard != 1, with isUnique and isOrdered...
     # NBNB This try - Except stuff is necessary because it otherwise fails when
-    #  value is a numpy array. Hate that shit.
+    #  value is a numpy array. Hate that ****.
     self.startTry()
     self.startIf(self.equals(newvar, oldvar))
     self.returnStatement()
