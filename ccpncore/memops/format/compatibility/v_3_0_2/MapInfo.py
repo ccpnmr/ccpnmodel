@@ -18,6 +18,8 @@ newConstraints = [
 # New ClassElements with locard !=0, no default, not derived or Implementation
 # (prefix, typeName, elemName, newGuid)
 newMandatories = [
+ ('NMR', 'Collection', 'collectionParent', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:39_00001'), 
+ ('NMR', 'Collection', 'serial', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:38_00001'), 
 ]
 
 # Packages, classElements and AbstractDataTypes added in new model
@@ -25,9 +27,16 @@ newMandatories = [
 # (prefix, typeName, elemName, newGuid)
 newElements = [
  ('IMPL', 'DataObject', '_uniqueId', 'www.ccpn.ac.uk_EJB_2021-03-07-09:38:33_00001'), 
+ ('IMPL', 'DataObject', 'collectionItems', 'www.ccpn.ac.uk_Fogh_2021-03-09-13:55:41_00002'), 
+ ('IMPL', 'DataObject', 'collections', 'www.ccpn.ac.uk_Fogh_2021-03-09-13:55:41_00001'), 
+ ('NMR', 'Collection', None, 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:37_00001'), 
+ ('NMR', 'Collection', 'details', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:38_00003'), 
+ ('NMR', 'Collection', 'name', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:38_00002'), 
  ('NMR', 'NmrProject', '_nextUniqueIdValues', 'www.ccpn.ac.uk_EJB_2021-03-07-09:38:33_00002'), 
  ('NMR', 'NmrProject', 'data', 'www.ccpn.ac.uk_EJB_2021-03-06-08:22:02_00001'), 
+ ('NMR', 'NmrProject', 'primaryCollections', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:39_00002'), 
  ('NMR', 'NmrProject', 'versionHistory', 'www.ccpn.ac.uk_EJB_2021-03-08-10:02:41_00001'), 
+ ('NMR', 'Peak', 'clusterId', 'www.ccpn.ac.uk_Fogh_2021-03-12-10:21:50_00001'), 
  ('NMR', 'ShiftList', 'data', 'www.ccpn.ac.uk_EJB_2021-03-05-22:58:20_00001'), 
 ]
 
