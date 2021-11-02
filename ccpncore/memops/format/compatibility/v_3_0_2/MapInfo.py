@@ -36,6 +36,7 @@ newElements = [
  ('NMR', 'Collection', None, 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:37_00001'), 
  ('NMR', 'Collection', 'details', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:38_00003'), 
  ('NMR', 'Collection', 'name', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:38_00002'), 
+ ('NMR', 'DataSource', 'data', 'www.ccpn.ac.uk_Fogh_2021-11-02-18:52:21_00001'), 
  ('NMR', 'DataTable', None, 'www.ccpn.ac.uk_Fogh_2021-03-13-19:38:20_00001'), 
  ('NMR', 'DataTable', 'data', 'www.ccpn.ac.uk_Fogh_2021-03-13-19:38:21_00006'), 
  ('NMR', 'DataTable', 'dataPath', 'www.ccpn.ac.uk_Fogh_2021-03-13-19:38:21_00005'), 
