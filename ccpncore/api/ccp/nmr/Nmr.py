@@ -42680,7 +42680,7 @@ of ExpDims as well.
       else:
         sampleStore = self.topObject.sampleStore
         if sampleStore is None:
-          raise VaueError("sampleStore is not set for %s" % self.topObject)
+          raise ValueError("sampleStore is not set for %s" % self.topObject)
         refSampleComponentStore = sampleStore.refSampleComponentStore
         if refSampleComponentStore is None:
           sampleStore.refSampleComponentStore = value.topObject
@@ -102216,7 +102216,7 @@ entire group without necesarily assigning the individual Resonances.
       else:
         offset = self.relativeOffset
         if offset is None:
-          self.root._logger.warning("ResonanceGroup @%s is satellite of ResonanceGroup %s%s. but has no relativeOffset, Reset sequenceCode to correct value." % (self.serial, seqCode, seqInsertCode))
+          self.root._logger.warning("ResonanceGroup @%s is satellite of ResonanceGroup %s%s. but has no relativeOffset, Reset sequenceCode to correct value." % (self.serial, self.seqCode, self.seqInsertCode))
           result = '@%s' % self.serial
         else:
           result = '%s%+d' % (mainGroup.sequenceCode, offset)
@@ -116894,9 +116894,9 @@ class SpectrumHit(ccpnmodel.ccpncore.api.memops.Implementation.DataObject):
     if sample is None:
       result = None
     else:
-      result = sample.findFirstSampleComponent(name=name, labeling='std')
+      result = sample.findFirstSampleComponent(name=sample.name, labeling='std')
       if result is None:
-        result = sample.findFirstSampleComponent(name=name)
+        result = sample.findFirstSampleComponent(name=sample.name)
     return result
   
   def getSampledDimension(self):

@@ -216,9 +216,9 @@ if result is None:
 if sample is None:
   result = None
 else:
-  result = sample.findFirstSampleComponent(name=name, labeling='std')
+  result = sample.findFirstSampleComponent(name=sample.name, labeling='std')
   if result is None:
-    result = sample.findFirstSampleComponent(name=name)</item>
+    result = sample.findFirstSampleComponent(name=sample.name)</item>
     </codeStubs>
   </MetaOperation>
 
