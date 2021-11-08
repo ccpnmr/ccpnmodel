@@ -1991,6 +1991,50 @@ class FileApiGen(ApiGen, FileApiInterface):
 
   # overrides ApiGen
   # Working on internal collection. For optimisation spare obj.elem=value step.
+  def setIndexedInsert(self, owner, element, var, collection, indexVar, dictVar):
+
+    # _ind = <collection>.index(self)
+    # _dd[id(<collection>)] = _ind
+    self.setVar(indexVar, self.indexInCollection(var, collection, **self.collectionParams(element)))
+    self.setByIndexInCollection(self.callFunc('id', None, collection, doWrite=False),
+                                indexVar, dictVar,
+                                **self.collectionParams(element))
+
+  ###########################################################################
+
+  ###########################################################################
+
+  # overrides ApiGen
+  # Working on internal collection. For optimisation spare obj.elem=value step.
+  def addIndexedInsert(self, owner, element, var, collection, setVar, defaultVar):
+
+    # _ind = _dd.pop(id(<collection>>), None)
+    # <collection>.insert(_ind if _ind is not None else len(<collection>), self)
+    _func = self.callFunc('id', None, collection, doWrite=False)
+    _val = self.callFunc('pop', var, [_func, f'{defaultVar}'],
+                         doWrite=False)
+    self.setVar(setVar, _val)
+    _val = self.optionalValue(setVar, self.stackSize(collection), defaultVar, **self.collectionParams(element))
+    self.callFunc('insert', collection, [_val, self.varNames['self']])
+
+  ###########################################################################
+
+  ###########################################################################
+
+  # overrides ApiGen
+  # Working on internal collection. For optimisation spare obj.elem=value step.
+  def setDefaultDict(self, owner, element, var, collection, setVar, defaultVar):
+
+    # _dd = dataDict.setdefault('_<collection>Indexing', {})
+    _key = f"'_{collection}Indexing'"
+    self.setVar(setVar, self.callFunc('setdefault', var, [_key, f'{defaultVar}'], doWrite=False))
+
+  ###########################################################################
+
+  ###########################################################################
+
+  # overrides ApiGen
+  # Working on internal collection. For optimisation spare obj.elem=value step.
   def addValue(self, owner, element, var, collection):
 
     self.addCollection(var, collection, **self.collectionParams(element))

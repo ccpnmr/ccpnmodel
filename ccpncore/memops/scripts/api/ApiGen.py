@@ -823,6 +823,13 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
     
     thatVar = role.baseName
     var = otherRole.name
+
+    # necessary to flag items that need index storage
+    _params = self.collectionParams(otherRole)
+    _ordered = not (_params.get('isUnique') and not _params.get('isOrdered'))
+    _dictVar = '_dd'
+    _indexVar = '_ind'
+
     if var == thatVar:
       var += '_2'
 
@@ -875,6 +882,10 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
           # MANY-TO-ONE
 
           #self.write('HERE3')
+          if _ordered:
+            # retrieve the dict containing the indexing of any deleted items
+            self.setDefaultDict(thatVar, otherRole, self.varNames['dataDict'], var, _dictVar, {})
+
           self.getValue(self.varNames['self'], role, thatVar, lenient=True,
                         inClass=inClass)
           self.startIf(self.logicalOp(self.valueIsNotNone(thatVar), 'and',
@@ -882,16 +893,24 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
            **self.stdCollectionParams['objsToBeUnDeleted'])))
           )
           self.getValue(thatVar, otherRole, var, lenient=True, inClass=inClass)
-          # NBNB addValue is not quite the reverse of removeValue
-          # # The order can be different for ordered backlinks, but it would be
-          # a LOT of work to store teh information needed to undo that correctly, so...
-          self.addValue(thatVar, otherRole, self.varNames['self'], var)
+
+          if _ordered:
+            # add code to insert item back into the correct indexed position
+            self.addIndexedInsert(thatVar, otherRole, _dictVar, var, _indexVar, None)
+          else:
+            # append to the end of the list
+            self.addValue(thatVar, otherRole, self.varNames['self'], var)
+
           self.endIf()
 
         else:
           # MANY-TO-MANY
  
           #self.write('HERE4')
+          if _ordered:
+            # retrieve the dict containing the indexing of any deleted items
+            self.setDefaultDict(thatVar, otherRole, self.varNames['dataDict'], var, _dictVar, {})
+
           self.startLoop(thatVar, self.getValue(self.varNames['self'], role,
            lenient=True, inClass=inClass), **self.collectionParams(role)
           )
@@ -899,10 +918,14 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
            thatVar, **self.stdCollectionParams['objsToBeUnDeleted']))
           )
           self.getValue(thatVar, otherRole, var, lenient=True, inClass=inClass)
-          # NBNB addValue is not quite the reverse of removeValue
-          # # The order can be different for ordered backlinks, but it would be
-          # a LOT of work to store teh information needed to undo that correctly, so...
-          self.addValue(thatVar, otherRole, self.varNames['self'], var)
+
+          if _ordered:
+            # add code to insert item back into the correct indexed position
+            self.addIndexedInsert(thatVar, otherRole, _dictVar, var, _indexVar, None)
+          else:
+            # append to the end of the list
+            self.addValue(thatVar, otherRole, self.varNames['self'], var)
+
           self.endIf() 
           self.endLoop()
           
@@ -937,6 +960,13 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
 
     thatVar = role.baseName
     var = otherRole.name
+
+    # necessary to flag items that need index storage
+    _params = self.collectionParams(otherRole)
+    _ordered = not (_params.get('isUnique') and not _params.get('isOrdered'))
+    _dictVar = '_dd'
+    _indexVar = '_ind'
+
     if var == thatVar:
       var += '_2'
 
@@ -979,6 +1009,10 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
           # MANY-TO-ONE
 
           #self.write('HERE3')
+          if _ordered:
+            # create a dict to store the indexing of any deleted items
+            self.setDefaultDict(thatVar, otherRole, self.varNames['dataDict'], var, _dictVar, {})
+
           self.getValue(self.varNames['self'], role, thatVar, lenient=True,
                         inClass=inClass)
           self.startIf(self.logicalOp(self.valueIsNotNone(thatVar), 'and',
@@ -986,6 +1020,11 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
            **self.stdCollectionParams['objsToBeDeleted'])))
           )
           self.getValue(thatVar, otherRole, var, lenient=True, inClass=inClass)
+
+          if _ordered:
+            # store the index of the deleted item in the storage dict
+            self.setIndexedInsert(thatVar, otherRole, self.varNames['self'], var, _indexVar, _dictVar)
+
           self.removeValue(thatVar, otherRole, self.varNames['self'], var)
           self.endIf()
 
@@ -993,6 +1032,10 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
           # MANY-TO-MANY
 
           #self.write('HERE4')
+          if _ordered:
+            # create a dict to store the indexing of any deleted items
+            self.setDefaultDict(thatVar, otherRole, self.varNames['dataDict'], var, _dictVar, {})
+
           self.startLoop(thatVar, self.getValue(self.varNames['self'], role,
            lenient=True, inClass=inClass), **self.collectionParams(role)
           )
@@ -1000,6 +1043,11 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
            thatVar, **self.stdCollectionParams['objsToBeDeleted']))
           )
           self.getValue(thatVar, otherRole, var, lenient=True, inClass=inClass)
+
+          if _ordered:
+            # store the index of the deleted item in the storage dict
+            self.setIndexedInsert(thatVar, otherRole, self.varNames['self'], var, _indexVar, _dictVar)
+
           self.removeValue(thatVar, otherRole, self.varNames['self'], var)
           self.endIf()
           self.endLoop()
@@ -1551,6 +1599,30 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
 
     # TBD: should this be before endTransaction?
     self.doNotifies(op, inClass)
+
+  ###########################################################################
+
+  ###########################################################################
+
+  def setIndexedInsert(self, owner, element, var, collection, setVar, defaultVar):
+
+    raise NotImplementedError("Should be overridden")
+
+  ###########################################################################
+
+  ###########################################################################
+
+  def addIndexedInsert(self, owner, element, var, collection, setVar, defaultVar):
+
+    raise NotImplementedError("Should be overridden")
+
+  ###########################################################################
+
+  ###########################################################################
+
+  def setDefaultDict(self, owner, element, var, collection, setVar, defaultVar):
+
+    raise NotImplementedError("Should be overridden")
 
   ###########################################################################
 
