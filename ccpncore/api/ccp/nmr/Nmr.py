@@ -102385,8 +102385,9 @@ entire group without necesarily assigning the individual Resonances.
         result = '@%s' % self.serial
       else:
         offset = self.relativeOffset
+        seqInsertCode = (mainGroup.seqInsertCode or '').strip()
         if offset is None:
-          self.root._logger.warning("ResonanceGroup @%s is satellite of ResonanceGroup %s%s. but has no relativeOffset, Reset sequenceCode to correct value." % (self.serial, self.seqCode, self.seqInsertCode))
+          self.root._logger.warning("ResonanceGroup @%s is satellite of ResonanceGroup %s%s. but has no relativeOffset, Reset sequenceCode to correct value." % (self.serial, mainGroup.seqCode, seqInsertCode))
           result = '@%s' % self.serial
         else:
           result = '%s%+d' % (mainGroup.sequenceCode, offset)

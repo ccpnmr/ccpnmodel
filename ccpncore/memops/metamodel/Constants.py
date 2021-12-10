@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2021-07-29 20:04:13 +0100 (Thu, July 29, 2021) $"
+__dateModified__ = "$dateModified: 2021-12-10 13:41:58 +0000 (Fri, December 10, 2021) $"
 __version__ = "$Revision: 3.0.4 $"
 #=========================================================================================
 # Created
@@ -204,11 +204,13 @@ lastid_attribute = '_lastId'
 serial_attribute = 'serial'
 uniqueid_attribute = '_uniqueId'
 nextuniqueidvalues_attributes = '_nextUniqueIdValues'
+objectversion_attribute = '_objectVersion'
 serialdict_attribute = 'serialDict'
 details_attribute = 'details'
 timestamp_attribute = 'timestamp'
 guid_attribute = 'guid'
-           
+special_attributes = (id_attribute, lastid_attribute, uniqueid_attribute, nextuniqueidvalues_attributes, objectversion_attribute)
+
 # Implementation directory, file, and class names:
 rootPackageDirName = 'RootPackage'
 modellingPackageName = 'memops'
