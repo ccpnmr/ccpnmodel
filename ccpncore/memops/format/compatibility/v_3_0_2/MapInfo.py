@@ -30,6 +30,7 @@ newMandatories = [
 # Optional, i.e. excluding mandatory classElements given above
 # (prefix, typeName, elemName, newGuid)
 newElements = [
+ ('IMPL', 'DataObject', '_objectVersion', 'www.ccpn.ac.uk_EJB_2021-11-03-01:18:04_00001'), 
  ('IMPL', 'DataObject', '_uniqueId', 'www.ccpn.ac.uk_EJB_2021-03-07-09:38:33_00001'), 
  ('IMPL', 'DataObject', 'collectionItems', 'www.ccpn.ac.uk_Fogh_2021-03-09-13:55:41_00002'), 
  ('IMPL', 'DataObject', 'collections', 'www.ccpn.ac.uk_Fogh_2021-03-09-13:55:41_00001'), 
@@ -123,6 +124,7 @@ allDiffs = [
  ('ccp.nmr.NmrCalc.Status', 'Status', 'www.ccpn.ac.uk_Fogh_2009-04-16-16:23:57_00005', 'www.ccpn.ac.uk_Fogh_2009-04-16-16:23:57_00005', {'length'}), 
  ('ccp.nmr.NmrConstraint.ConstraintOrigin', 'ConstraintOrigin', 'www.ccpn.ac.uk_Fogh_2015-03-09-10:31:14_00001', 'www.ccpn.ac.uk_Fogh_2015-03-09-10:31:14_00001', {'length'}), 
  ('ccp.nmr.NmrExpPrototype.ConstantTimeType', 'ConstantTimeType', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00031', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00031', {'length'}), 
+ ('ccp.nmr.NmrExpPrototype.ExpMeasurementType', 'ExpMeasurementType', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00030', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00030', {'enumeration'}), 
  ('ccp.nmr.NmrExpPrototype.ExpTransferType', 'ExpTransferType', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00029', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00029', {'length'}), 
  ('ccpnmr.gui.Task.StripDirection', 'StripDirection', 'www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00017', 'www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00017', {'length'}), 
  ('memops.Implementation.KeyWord', 'KeyWord', 'www.ccpn.ac.uk_Fogh_2014-03-07-15:48:27_00001', 'www.ccpn.ac.uk_Fogh_2014-03-07-15:48:27_00001', {'documentation', 'length'}), 
