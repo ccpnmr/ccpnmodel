@@ -18,6 +18,7 @@ newConstraints = [
 # New ClassElements with locard !=0, no default, not derived or Implementation
 # (prefix, typeName, elemName, newGuid)
 newMandatories = [
+ ('GUIT', 'SpectrumView', 'index', 'www.ccpn.ac.uk_EJB_2021-11-08-08:05:42_00001'), 
  ('NMR', 'Collection', 'collectionParent', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:39_00001'), 
  ('NMR', 'Collection', 'serial', 'www.ccpn.ac.uk_Fogh_2021-03-09-12:46:38_00001'), 
  ('NMR', 'DataTable', 'nmrProject', 'www.ccpn.ac.uk_Fogh_2021-03-13-19:38:22_00001'), 
@@ -127,12 +128,12 @@ allDiffs = [
  ('ccp.nmr.NmrExpPrototype.ExpMeasurementType', 'ExpMeasurementType', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00030', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00030', {'enumeration'}), 
  ('ccp.nmr.NmrExpPrototype.ExpTransferType', 'ExpTransferType', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00029', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:45_00029', {'length'}), 
  ('ccpnmr.gui.Task.StripDirection', 'StripDirection', 'www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00017', 'www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00017', {'length'}), 
- ('memops.Implementation.KeyWord', 'KeyWord', 'www.ccpn.ac.uk_Fogh_2014-03-07-15:48:27_00001', 'www.ccpn.ac.uk_Fogh_2014-03-07-15:48:27_00001', {'documentation', 'length'}), 
- ('memops.Implementation.LongWord', 'LongWord', 'www.ccpn.ac.uk_Fogh_2007-09-12-18:31:28_00003', 'www.ccpn.ac.uk_Fogh_2007-09-12-18:31:28_00003', {'documentation', 'length'}), 
+ ('memops.Implementation.KeyWord', 'KeyWord', 'www.ccpn.ac.uk_Fogh_2014-03-07-15:48:27_00001', 'www.ccpn.ac.uk_Fogh_2014-03-07-15:48:27_00001', {'length', 'documentation'}), 
+ ('memops.Implementation.LongWord', 'LongWord', 'www.ccpn.ac.uk_Fogh_2007-09-12-18:31:28_00003', 'www.ccpn.ac.uk_Fogh_2007-09-12-18:31:28_00003', {'length', 'documentation'}), 
  ('memops.Implementation.StorageFormat', 'StorageFormat', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00054', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00054', {'length'}), 
  ('memops.Implementation.ThreeValueAnswer', 'ThreeValueAnswer', 'www.ccpn.ac.uk_Fogh_2010-11-17-16:21:33_00001', 'www.ccpn.ac.uk_Fogh_2010-11-17-16:21:33_00001', {'length'}), 
  ('memops.Implementation.UrlProtocol', 'UrlProtocol', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00050', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00050', {'length'}), 
- ('memops.Implementation.Word', 'Word', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00037', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00037', {'documentation', 'length'}), 
+ ('memops.Implementation.Word', 'Word', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00037', 'www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00037', {'length', 'documentation'}), 
  ('molsim.AnnealProtocol.ScaleFunction', 'ScaleFunction', 'www.ccpn.ac.uk_Fogh_2007-06-05-13:42:05_00008', 'www.ccpn.ac.uk_Fogh_2007-06-05-13:42:05_00008', {'length'}), 
  ('utrecht.Haddock.DielectricType', 'DielectricType', 'www.ccpn.ac.uk_Fogh_2008-02-19-14:00:58_00001', 'www.ccpn.ac.uk_Fogh_2008-02-19-14:00:58_00001', {'length'}), 
  ('utrecht.Haddock.ForceFieldCode', 'ForceFieldCode', 'www.ccpn.ac.uk_Fogh_2008-02-18-17:38:39_00004', 'www.ccpn.ac.uk_Fogh_2008-02-18-17:38:39_00004', {'length'}), 

@@ -162,7 +162,10 @@ else:
     <documentation>getter for derived link spectrumViews</documentation>
     <target>www.ccpn.ac.uk_Fogh_2014-12-02-18:39:42_00004</target>
     <codeStubs>
-      <item tag="python">result = tuple(x.spectrumView for x in self.sortedStripSpectrumViews() )</item>
+      <item tag="python">dd = [(x.spectrumView.index or 0, x.spectrumView) for x in dataDict.get('stripSpectrumViews').values()]
+result = tuple(x[1] for x in sorted(dd))
+# result = tuple(x.spectrumView for x in self.sortedStripSpectrumViews() )
+</item>
     </codeStubs>
   </MetaOperation>
 
