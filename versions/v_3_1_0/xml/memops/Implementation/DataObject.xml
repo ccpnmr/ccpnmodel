@@ -137,29 +137,16 @@ and contains original contributions embedded in the framework
     <!-- End constraints for <MetaAttribute: memops.Implementation.DataObject.ccpnInternalData>: -->
   </MetaAttribute>
 
-  <MetaRole name="collectionItems"
-   guid="www.ccpn.ac.uk_Fogh_2021-03-09-13:55:41_00002"
+  <MetaAttribute name="collectionData"
+   guid="www.ccpn.ac.uk_EJB_2022-01-07-21:58:06_00001"
    container="www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00005"
-   baseName="collectionItem" changeability="changeable" forceUndoNotify="true"
-   hicard="-1" isAbstract="false" isAutomatic="false" isDerived="false"
-   isImplementation="false" isImplicit="false" isOrdered="true" isUnique="true"
-   locard="0" noDeleteIfSet="false" partitionsChildren="false"
-   scope="instance_level" visibility="public_vis">
-    <otherRole>www.ccpn.ac.uk_Fogh_2021-03-09-13:55:41_00001</otherRole>
-    <valueType>www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00005</valueType>
-  </MetaRole>
-
-  <MetaRole name="collections"
-   guid="www.ccpn.ac.uk_Fogh_2021-03-09-13:55:41_00001"
-   container="www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00005"
-   baseName="collection" changeability="changeable" forceUndoNotify="true"
-   hicard="-1" isAbstract="false" isAutomatic="false" isDerived="false"
+   baseName="collectionData" changeability="changeable" forceUndoNotify="true"
+   hicard="1" isAbstract="false" isAutomatic="false" isDerived="false"
    isImplementation="false" isImplicit="false" isOrdered="false" isUnique="true"
-   locard="0" noDeleteIfSet="false" partitionsChildren="false"
-   scope="instance_level" visibility="public_vis">
-    <otherRole>www.ccpn.ac.uk_Fogh_2021-03-09-13:55:41_00002</otherRole>
-    <valueType>www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00005</valueType>
-  </MetaRole>
+   locard="0" scope="instance_level" visibility="public_vis">
+    <documentation>holds information about collection linkages - list of pids or pandas dataframe</documentation>
+    <valueType>www.ccpn.ac.uk_Fogh_2016-02-21-22:03:00_00001</valueType>
+  </MetaAttribute>
 
   <MetaRole name="topObject"
    guid="www.ccpn.ac.uk_Fogh_2006-12-31-09:00:59_00001"
