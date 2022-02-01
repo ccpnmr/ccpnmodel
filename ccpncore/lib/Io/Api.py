@@ -14,8 +14,8 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2022-01-26 10:43:25 +0000 (Wed, January 26, 2022) $"
+__modifiedBy__ = "$modifiedBy: Geerten Vuister $"
+__dateModified__ = "$dateModified: 2022-02-01 15:30:11 +0000 (Tue, February 01, 2022) $"
 __version__ = "$Revision: 3.0.4 $"
 #=========================================================================================
 # Created
@@ -25,8 +25,6 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
 # Start of code
 #=========================================================================================
-"""Io-related utilities
-"""
 
 import glob
 import os
@@ -37,6 +35,9 @@ import posixpath
 from ccpn.util import Common as commonUtil
 from ccpn.util import Logging
 from ccpn.util import Path
+from ccpn.framework.PathsAndUrls import CCPN_DIRECTORY_SUFFIX, CCPN_ARCHIVES_DIRECTORY, \
+  CCPN_STATE_DIRECTORY
+
 from ccpnmodel.ccpncore.api.memops import Implementation
 from ccpnmodel.ccpncore.lib import ApiPath
 from ccpnmodel.ccpncore.memops.ApiError import ApiError
@@ -50,11 +51,11 @@ from ccpnmodel.ccpncore.api.ccp.general.DataLocation import AbstractDataStore
 # and the error is not properly caught on some VMs.
 import ccpn.util.LocalShutil as shutil
 
-CCPN_DIRECTORY_SUFFIX = ApiPath.CCPN_DIRECTORY_SUFFIX
+# CCPN_DIRECTORY_SUFFIX = ApiPath.CCPN_DIRECTORY_SUFFIX
 addCcpnDirectorySuffix = ApiPath.addCcpnDirectorySuffix
 removeCcpnDirectorySuffix = ApiPath.removeCcpnDirectorySuffix
 
-CCPN_ARCHIVES_DIRECTORY = ApiPath.CCPN_ARCHIVES_DIRECTORY
+# CCPN_ARCHIVES_DIRECTORY = ApiPath.CCPN_ARCHIVES_DIRECTORY
 
 class DefaultIoHandler:
   """Class to handle interactions with user and logging
@@ -1106,89 +1107,90 @@ def modifyPackageLocators(project,repositoryName,repositoryPath,packageNames,res
 
   return repository
 
-def packageProject(project, filePrefix=None, includeBackups=False, includeData=False, includeLogs=False,
-                   includeArchives=False, includeSummaries=False):
-  """
-  Package up project userData into one gzipped tar file.
-  If filePrefix is None then instead use the userData path.
-  The tar file is filePrefix+".tgz".
-  By default only \*.xml files are packaged up.
-  If includeBackups then also \*.xml.bak files are included.
-  If includeData then also dataStores located inside project directory are included.
-  If includeLogs then logs are included.
-  If includeArchives then archives are included.
-  If includeSummaries then summaries are included.
-  """
-
-  # NBNB TBD FIXME check how many dataLocations to package (and make sure you reset first)
-
-  import datetime
-  import tarfile
-
-  projectPath = getRepositoryPath(project, 'userData')
-
-  if not filePrefix:
-    now = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-    filePrefix = '%s-%s' % (os.path.basename(projectPath)[:-len(CCPN_DIRECTORY_SUFFIX)], now)
-    filePrefix = os.path.join(projectPath, CCPN_ARCHIVES_DIRECTORY, filePrefix)
-
-  if includeData:
-    projectPathP = projectPath + '/'
-    n = len(projectPath) + 1
-    includedDataPaths = set()
-    for dataLocationStore in project.dataLocationStores:
-      for dataStore in dataLocationStore.dataStores:
-        fullPath = dataStore.fullPath
-        if fullPath.startswith(projectPathP):
-          includedDataPaths.add(fullPath[n:])
-
-  def visitDir(directory):
-    tarFiles = []
-    for relfile in os.listdir(directory):
-      fullfile = os.path.join(directory, relfile)
-      include = False
-      if os.path.isdir(fullfile):
-        if relfile != CCPN_ARCHIVES_DIRECTORY or includeArchives:
-          tarFiles.extend(visitDir(fullfile))
-      elif relfile.endswith('.xml'):
-        include = True
-      elif includeBackups and relfile.endswith('.xml.bak'):
-        include = True
-      elif includeLogs and relfile.endswith('.txt') and os.path.basename(directory) == ApiPath.CCPN_LOGS_DIRECTORY:
-        include = True
-      elif includeSummaries and os.path.basename(directory) == ApiPath.CCPN_SUMMARIES_DIRECTORY:
-        include = True
-      elif includeData and fullfile in includedDataPaths:
-        include = True
-
-      if include:
-        project._logger.info(fullfile)
-        tarFiles.append(fullfile)
-
-    if tarFiles:
-      tarFiles.insert(0, directory)
-
-    return tarFiles
-
-  tarFileName = '%s.tgz' % filePrefix
-  tarDirectory = os.path.dirname(tarFileName)
-  if not os.path.exists(tarDirectory):
-    os.makedirs(tarDirectory)
-  tarFp = tarfile.open(tarFileName, 'w:gz')
-
-  cwd = os.getcwd()
-  os.chdir(os.path.dirname(projectPath))
-
-  try:
-    project._logger.info('Files included in tar file:')
-    files = visitDir(os.path.basename(projectPath))
-    for tarFile in files:
-      tarFp.add(tarFile, recursive=False)
-  finally:
-    os.chdir(cwd)
-    tarFp.close()
-
-  return tarFileName
+# GWV 20Jan2022: replaced by ProjectArchiver class
+# def packageProject(project, filePrefix=None, includeBackups=False, includeData=False, includeLogs=False,
+#                    includeArchives=False, includeSummaries=False):
+#   """
+#   Package up project userData into one gzipped tar file.
+#   If filePrefix is None then instead use the userData path.
+#   The tar file is filePrefix+".tgz".
+#   By default only \*.xml files are packaged up.
+#   If includeBackups then also \*.xml.bak files are included.
+#   If includeData then also dataStores located inside project directory are included.
+#   If includeLogs then logs are included.
+#   If includeArchives then archives are included.
+#   If includeSummaries then summaries are included.
+#   """
+#
+#   # NBNB TBD FIXME check how many dataLocations to package (and make sure you reset first)
+#
+#   import datetime
+#   import tarfile
+#
+#   projectPath = getRepositoryPath(project, 'userData')
+#
+#   if not filePrefix:
+#     now = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+#     filePrefix = '%s-%s' % (os.path.basename(projectPath)[:-len(CCPN_DIRECTORY_SUFFIX)], now)
+#     filePrefix = os.path.join(projectPath, CCPN_ARCHIVES_DIRECTORY, filePrefix)
+#
+#   if includeData:
+#     projectPathP = projectPath + '/'
+#     n = len(projectPath) + 1
+#     includedDataPaths = set()
+#     for dataLocationStore in project.dataLocationStores:
+#       for dataStore in dataLocationStore.dataStores:
+#         fullPath = dataStore.fullPath
+#         if fullPath.startswith(projectPathP):
+#           includedDataPaths.add(fullPath[n:])
+#
+#   def visitDir(directory):
+#     tarFiles = []
+#     for relfile in os.listdir(directory):
+#       fullfile = os.path.join(directory, relfile)
+#       include = False
+#       if os.path.isdir(fullfile):
+#         if relfile != CCPN_ARCHIVES_DIRECTORY or includeArchives:
+#           tarFiles.extend(visitDir(fullfile))
+#       elif relfile.endswith('.xml'):
+#         include = True
+#       elif includeBackups and relfile.endswith('.xml.bak'):
+#         include = True
+#       elif includeLogs and relfile.endswith('.txt') and os.path.basename(directory) == ApiPath.CCPN_LOGS_DIRECTORY:
+#         include = True
+#       elif includeSummaries and os.path.basename(directory) == ApiPath.CCPN_SUMMARIES_DIRECTORY:
+#         include = True
+#       elif includeData and fullfile in includedDataPaths:
+#         include = True
+#
+#       if include:
+#         project._logger.info(fullfile)
+#         tarFiles.append(fullfile)
+#
+#     if tarFiles:
+#       tarFiles.insert(0, directory)
+#
+#     return tarFiles
+#
+#   tarFileName = '%s.tgz' % filePrefix
+#   tarDirectory = os.path.dirname(tarFileName)
+#   if not os.path.exists(tarDirectory):
+#     os.makedirs(tarDirectory)
+#   tarFp = tarfile.open(tarFileName, 'w:gz')
+#
+#   cwd = os.getcwd()
+#   os.chdir(os.path.dirname(projectPath))
+#
+#   try:
+#     project._logger.info('Files included in tar file:')
+#     files = visitDir(os.path.basename(projectPath))
+#     for tarFile in files:
+#       tarFp.add(tarFile, recursive=False)
+#   finally:
+#     os.chdir(cwd)
+#     tarFp.close()
+#
+#   return tarFileName
 
 
 def findCcpXmlFile(project,packageName,fileSearchString):
