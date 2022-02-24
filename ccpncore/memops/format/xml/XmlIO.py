@@ -208,10 +208,13 @@ def loadProjectFile(filePath, partialLoad=False):
   
   filePath = os.path.abspath(filePath)
   lowestDir = os.path.dirname(filePath)
-  
-  project = loadFromStream(open(filePath), topObjId=topObjId, 
-                           partialLoad=partialLoad)
-  
+
+  with open(filePath) as fp:
+    project = loadFromStream(fp, topObjId=topObjId, partialLoad=partialLoad)
+
+  if project is None:
+      raise RuntimeError(f'Failed to open project from xml file "{filePath}"')
+
   activeRepositories = project.__dict__['activeRepositories']
   if not activeRepositories:
     for repository in project.packageLocator.repositories:
@@ -224,49 +227,59 @@ def loadProjectFile(filePath, partialLoad=False):
 
 
 def loadTopObject(repositoryPath, topObject):
-  """ Load given topObject 
-  """
-  filePath = ApiPath.findTopObjectPath(repositoryPath, topObject)
-  topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
+    """ Load given topObject
+    """
+    filePath = ApiPath.findTopObjectPath(repositoryPath, topObject)
+    topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
 
-  try:
-    stream = open(filePath)
-  except FileNotFoundError:
-    if len(filePath) > 256:
-      print ("""ERROR FileNotFoundError
-  - if on a Windows file system, the error may be caused by a file path length of %s,
-  longer than the 256 chars Windows file systems can handle
-  Moving the project to directory with a shorter path may help.""" % len(filePath))
-      raise
-  
-  return loadFromStream(stream, topObjId=topObjId, topObject=topObject)
+    with open(filePath) as stream:
+        result = loadFromStream(stream, topObjId=topObjId, topObject=topObject)
+    return result
+
+  # try:
+  #   stream = open(filePath)
+  # except FileNotFoundError:
+  #   if len(filePath) > 256:
+  #     print ("""ERROR FileNotFoundError
+  # - if on a Windows file system, the error may be caused by a file path length of %s,
+  # longer than the 256 chars Windows file systems can handle
+  # Moving the project to directory with a shorter path may help.""" % len(filePath))
+  #     raise
+  #
+  # return loadFromStream(stream, topObjId=topObjId, topObject=topObject)
 
 
 def loadFromFile(memopsRoot, filePath, partialLoad=False):
-  """ Load topObject from filePath and MemopsRoot
-  """
-  
-  # open file
-  try:
-    stream = open(filePath)
-  except FileNotFoundError:
-    if len(filePath) > 256:
-      print ("""ERROR FileNotFoundError
-  - if on a Windows file system, the error may be caused by a file path length of %s,
-  longer than the 256 chars Windows file systems can handle
-  Moving the project to directory with a shorter path may help.""" % len(filePath))
-      raise
-   
-  # load file
-  try:
-    topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
-    topObject = loadFromStream(stream, topObject=memopsRoot,
+    """ Load topObject from filePath and MemopsRoot
+    """
+    with open(filePath) as stream:
+        topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
+        topObject = loadFromStream(stream, topObject=memopsRoot,
                                      topObjId=topObjId,
                                      partialLoad=partialLoad)
-  finally:
-    stream.close()
+    return topObject
   
-  return topObject
+  # # open file
+  # try:
+  #   stream = open(filePath)
+  # except FileNotFoundError:
+  #   if len(filePath) > 256:
+  #     print ("""ERROR FileNotFoundError
+  # - if on a Windows file system, the error may be caused by a file path length of %s,
+  # longer than the 256 chars Windows file systems can handle
+  # Moving the project to directory with a shorter path may help.""" % len(filePath))
+  #     raise
+  #
+  # # load file
+  # try:
+  #   topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
+  #   topObject = loadFromStream(stream, topObject=memopsRoot,
+  #                                    topObjId=topObjId,
+  #                                    partialLoad=partialLoad)
+  # finally:
+  #   stream.close()
+  #
+  # return topObject
 
 
 def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
@@ -286,6 +299,6 @@ def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
                                            topObject=topObject, 
                                            partialLoad=partialLoad)
 
-  stream.close()    # ejb - temp
+  # stream.close()    # ejb - temp
   return result
    
