@@ -4,10 +4,10 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2021"
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2022"
 __credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
                "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
+__licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
                  "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
@@ -16,8 +16,8 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2021-12-10 13:41:58 +0000 (Fri, December 10, 2021) $"
-__version__ = "$Revision: 3.0.4 $"
+__dateModified__ = "$dateModified: 2022-02-25 11:52:05 +0000 (Fri, February 25, 2022) $"
+__version__ = "$Revision: 3.1.0 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -203,13 +203,16 @@ id_attribute = '_ID'
 lastid_attribute = '_lastId'
 serial_attribute = 'serial'
 uniqueid_attribute = '_uniqueId'
+nefid_attribute = '_nefId'
+peaknefids_attribute = '_peakNefIds'
 nextuniqueidvalues_attributes = '_nextUniqueIdValues'
 objectversion_attribute = '_objectVersion'
 serialdict_attribute = 'serialDict'
 details_attribute = 'details'
 timestamp_attribute = 'timestamp'
 guid_attribute = 'guid'
-special_attributes = (id_attribute, lastid_attribute, uniqueid_attribute, nextuniqueidvalues_attributes, objectversion_attribute)
+special_attributes = (id_attribute, lastid_attribute, uniqueid_attribute, nefid_attribute, peaknefids_attribute,
+                      nextuniqueidvalues_attributes, objectversion_attribute)
 
 # Implementation directory, file, and class names:
 rootPackageDirName = 'RootPackage'
