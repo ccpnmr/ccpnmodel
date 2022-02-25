@@ -34,6 +34,7 @@ newMandatories = [
 # (prefix, typeName, elemName, newGuid)
 newElements = [
  ('GUIT', 'StripAxis', 'details', 'www.ccpn.ac.uk_EJB_2022-01-08-03:32:52_00001'), 
+ ('IMPL', 'DataObject', '_nefId', 'www.ccpn.ac.uk_EJB_2022-01-12-13:21:08_00001'), 
  ('IMPL', 'DataObject', '_objectVersion', 'www.ccpn.ac.uk_EJB_2021-11-03-01:18:04_00001'), 
  ('IMPL', 'DataObject', '_uniqueId', 'www.ccpn.ac.uk_EJB_2021-03-07-09:38:33_00001'), 
  ('IMPL', 'DataObject', 'collectionData', 'www.ccpn.ac.uk_EJB_2022-01-07-21:58:06_00001'), 
@@ -56,6 +57,7 @@ newElements = [
  ('NMR', 'ShiftList', 'autoChangeStatic', 'www.ccpn.ac.uk_EJB_2022-01-09-13:36:00_00002'), 
  ('NMR', 'ShiftList', 'data', 'www.ccpn.ac.uk_EJB_2021-03-05-22:58:20_00001'), 
  ('NMR', 'ShiftList', 'static', 'www.ccpn.ac.uk_EJB_2022-01-09-13:36:00_00001'), 
+ ('NMRC', 'AbstractConstraint', '_peakNefIds', 'www.ccpn.ac.uk_EJB_2022-01-12-13:21:10_00001'), 
  ('NMRC', 'NmrConstraintStore', 'violationTables', 'www.ccpn.ac.uk_EJB_2022-01-07-01:31:29_00002'), 
  ('NMRC', 'ViolationTable', None, 'www.ccpn.ac.uk_EJB_2022-01-06-18:06:14_00001'), 
  ('NMRC', 'ViolationTable', 'data', 'www.ccpn.ac.uk_EJB_2022-01-06-18:06:16_00006'), 
