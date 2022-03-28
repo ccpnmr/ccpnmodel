@@ -302,6 +302,11 @@ def mapAssignedResonances(topObject, molSystem=None, chainMap=None):
                   # Anyway the real atom names are caught before this
                   indx = 1
                 else:
+                  if not hasattr(resonance, 'resonance'):
+                    from ccpn.util.Logging import getLogger
+                    getLogger().warn(
+                      f'Impossible to convert to new nomenclature. resonance:{resonance} has not attribute resonance.')
+                    continue
                   realResonance = resonance.resonance
                   if realResonance:
                     # We can not be sure that assignments have not changed, but
