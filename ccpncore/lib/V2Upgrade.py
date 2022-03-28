@@ -232,7 +232,11 @@ def mapAssignedResonances(topObject, molSystem=None, chainMap=None):
         else:
           for ii, newChar in enumerate('xy'):
             chars = list(atomSetNames[ii])
-            chars[starpos] = newChar
+            try:
+              chars[starpos] = newChar
+            except Exception as err:
+              from ccpn.util.Logging import getLogger
+              getLogger().warn(f'Impossible to convert to new nomenclature. AtomSet:{atomSetNames[ii]}, Error:{err}')
             newNames.append(''.join(chars))
 
         # select new name to use
