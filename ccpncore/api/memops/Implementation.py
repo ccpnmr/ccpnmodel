@@ -64,6 +64,7 @@ import types
 import operator
 import functools
 import collections
+import posixpath
 
 # special function for fast whitespace checking.
 # used in DataType Word and Token handcode
@@ -1339,11 +1340,11 @@ class Url(MemopsDataTypeObject):
          + ": %s" % (value,)
         )
 
-      if (not (value.find(chr(92)) == -1)):
-        raise ApiError("""%s.checkValid: path:
-         PathString constraint contains_no_backslash violated by value""" % self.qualifiedName
-         + ": %s" % (value,)
-        )
+      # if (not (value.find(chr(92)) == -1)):
+      #   raise ApiError("""%s.checkValid: path:
+      #    PathString constraint contains_no_backslash violated by value""" % self.qualifiedName
+      #    + ": %s" % (value,)
+      #   )
 
       if (not (len(value.splitlines()) <= 1)):
         raise ApiError("""%s.checkValid: path:
@@ -1697,11 +1698,14 @@ class Url(MemopsDataTypeObject):
        + ": %s" % (value,)
       )
 
-    if (not (value.find(chr(92)) == -1)):
-      raise ApiError("""%s.setPath:
-       PathString constraint contains_no_backslash violated by value""" % self.qualifiedName
-       + ": %s" % (value,)
-      )
+    # NOTE:ED - make sure that windows path is converted to posix path
+    value = value.replace('\\', posixpath.sep)
+
+    # if (not (value.find(chr(92)) == -1)):
+    #   raise ApiError("""%s.setPath:
+    #    PathString constraint contains_no_backslash violated by value""" % self.qualifiedName
+    #    + ": %s" % (value,)
+    #   )
 
     if (not (len(value.splitlines()) <= 1)):
       raise ApiError("""%s.setPath:
