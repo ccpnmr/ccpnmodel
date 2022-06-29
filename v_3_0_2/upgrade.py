@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2022-02-15 14:58:28 +0000 (Tue, February 15, 2022) $"
+__dateModified__ = "$dateModified: 2022-06-29 15:12:01 +0100 (Wed, June 29, 2022) $"
 __version__ = "$Revision: 3.1.0 $"
 #=========================================================================================
 # Created
@@ -197,7 +197,16 @@ def correctFinalResult(memopsRoot):
             replaceSpaceCode = '_'
         spaceChain = mainMolSystem.findFirstChain(code=' ')
         if spaceChain is not None:
+            oldCode = spaceChain.code
             spaceChain.renameChain(replaceSpaceCode)
+
+            # Fix NmrChains - Done outside override to trigger rename notifiers for NmrChains
+            #   moved from renameChain
+            molSystem = spaceChain.molSystem
+            for proj in molSystem.nmrProjects:
+                nmrChain = proj.findFirstNmrChain(code=oldCode)
+                if nmrChain:
+                    nmrChain.code = replaceSpaceCode
 
         # print ('@~@~ in molSystems 2', time.time() - time0)
 
