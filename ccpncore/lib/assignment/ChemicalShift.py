@@ -4,9 +4,10 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2020"
-__credits__ = ("Ed Brooksbank, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2022"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
                  "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
@@ -14,9 +15,9 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2020-10-16 14:38:51 +0100 (Fri, October 16, 2020) $"
-__version__ = "$Revision: 3.0.1 $"
+__modifiedBy__ = "$modifiedBy: VickyAH $"
+__dateModified__ = "$dateModified: 2022-08-09 12:15:38 +0100 (Tue, August 09, 2022) $"
+__version__ = "$Revision: 3.1.0 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -752,15 +753,11 @@ ALL_ATOMS_SORTED = {'alphas'      : ['CA', 'HA', 'HAx', 'HAy', 'HA2', 'HA3'],
 # End moved-in data - functions from original ChemicalShift
 
 
-def _getResidueProbability(ppms, ccpCode, elements, shiftNames=None, ppmsBound=None,
+def _getResidueProbability(ppms, ccpCode, elements, elementTypes, shiftNames=None, ppmsBound=None,
                            prior=0.05, molType=PROTEIN_MOLTYPE, cutoff=1e-10):
-    """Probability that data match a given ccpCode and molType
-    NBNB unassigned (unnamed) resonances make no differences, but named resonances
-    that do not fit a residue type WILL GIVE PROBABILITY ZERO!"""
+    """Probability that data match a given ccpCode and molType"""
 
     # Use refExperiment info
-    # Use bound resonances info
-
     shiftRefs = REFDB_SD_MEAN.get((molType, ccpCode))
 
     if not shiftRefs:
@@ -769,114 +766,61 @@ def _getResidueProbability(ppms, ccpCode, elements, shiftNames=None, ppmsBound=N
     if not shiftNames:
         shiftNames = [None] * len(ppms)
 
-    # if not ppmsBound:
-    #     ppmsBound = [None] * len(ppms)
-
     atomData = REFDB_SD_MEAN_LIST.get((molType, ccpCode))
-    # atomData = [(x, shiftRefs[x]) for x in shiftRefs.keys()]
 
-    if ppms:
-        pass
+    # Set probability to 0.0 if the number of atoms of a particular isotope type is greater in the observed shifts
+    # than in the reference data.
+    for element in elementTypes:
+        numRefAtoms = 0
+        for atomName, stats in atomData:
+            if atomName.startswith(element):
+                numRefAtoms += 1
+        if elements.count(element) > numRefAtoms:
+            return 0.0
 
-    # data = []
-    # dataAppend = data.append
     probTot = 1.0
     for i, ppm in enumerate(ppms):
         element = elements[i]
         shiftName = shiftNames[i]
-        # ppmB = ppmsBound[i]
         n = 0
+        m = 0
+        probTotTemp = 1.0
 
         for atomName, stats in atomData:
             if not atomName.startswith(element):
                 continue
 
-            if shiftName and not _isAssignmentCompatible(shiftName, atomName):
-                continue
-
             mean, sd, _, _ = stats
-            # probTot *= multivariate_normal.pdf(ppm, mean, sd)
 
             d = ppm - mean
 
-            if (not shiftName) and (abs(d) > 5 * sd):
+            # Move to next reference atom if measured ppm is > 5sd from reference ppm
+            if (abs(d) > 5 * sd):
+                # If atom name assignments are compatible, this AA can't be a match, so return probability 0.0
+                if shiftName and _isAssignmentCompatible(shiftName, atomName):
+                    return 0.0
                 continue
 
-            # probTot *= _wit(d, sd)
             e = d / sd
-            probTot *= exp(-0.5 * e * e) / (sd * ROOT_TWO_PI)
-            #
-            # # if bound and (ppmB is not None):
-            # #     boundData = shiftRefs.get(bound)
-            # #
-            # #     if boundData:
-            # #         meanB, sdB, pMissingB, boundB = boundData
-            # #         dB = ppmB - meanB
-            # #         eB = dB / sdB
-            # #         pB = exp(-0.5 * eB * eB) / (sdB * ROOT_TWO_PI)
-            # #
-            # #         p = (p * pB) ** 0.5
-            #
-            # if (not shiftName) and (p < cutoff):
-            #     continue
-            #
-            # # dataAppend((i, j, p))
-            # probTot *= p
+
+            # If atom name assignments are compatible, use this probability and move on to next measured atom/ppm
+            if shiftName and _isAssignmentCompatible(shiftName, atomName):
+                probTot *= exp(-0.5 * e * e) / (sd * ROOT_TWO_PI)
+                n += 1
+                m += 1
+                break
+            # Otherwise contribute to temp probability for use if no compatible assignment is found.
+            else:
+                probTotTemp *= exp(-0.5 * e * e) / (sd * ROOT_TWO_PI)
             n += 1
 
         if n == 0:
+            # At least one measured shift does not have a reference shift within 5SD, so this AA type can't be a match.
             return 0.0
 
-    # groups = [set([node, ]) for node in data if node[0] == 0]
-    #
-    # # print('>>> data {}'.format(data))
-    # _data = data.copy()
-    # while data:
-    #     node = data.pop()
-    #     i, j, p = node
-    #
-    #     for group in groups[:]:
-    #         for node2 in group:
-    #             i2, j2, p2 = node2
-    #
-    #             if (i == i2) or (j == j2):
-    #                 break
-    #
-    #         else:
-    #             newGroup = group.copy()
-    #             newGroup.add(node)
-    #             groups.append(newGroup)
-    #
-    # probTot = 0.0
-    # _lens = [True for group in groups if len(group) == len(ppms)]
-    # # if _lens and len(_lens) > 1:
-    # #     print('>>> TOO MANY?')
-    # #     print('>>> data {}'.format(_data))
-    # #     print('>>> attributes {}  {}  {}  {}'.format(ppms, ccpCode, elements, shiftNames))
-    # #     print('>>> groups {}  {}'.format(len(_lens), groups))
-    #
-    # for group in groups:
-    #
-    #     if len(group) != len(ppms):
-    #         continue
-    #
-    #     found = set([])
-    #     prob = 1.0
-    #     for i, j, p in group:
-    #         found.add(j)
-    #         prob *= p
-    #
-    #     #for k, datum in enumerate(atomData:
-    #     #  atomName, stats = datum
-    #     #  pMissing = stats[2]
-    #     #
-    #     #  if k in found:
-    #     #    prob *= 1-pMissing
-    #     #  else:
-    #     #    prob *= pMissing
-    #
-    #     if found:
-    #         probTot += prob
+        if m == 0:
+            # No match of assigned names, so use the temp probability from shifts with unmatched assignment names
+            probTot *= probTotTemp
 
     return probTot
 
@@ -955,9 +899,11 @@ def getSpinSystemResidueProbability(spinSystem, shiftList, ccpCode,
     ppms = []
     elements = []
     atomNames = []
+    elementTypes = []
     ppmsAppend = ppms.append
     elementsAppend = elements.append
     atomNamesAppend = atomNames.append
+    elementTypesAppend = elementTypes.append
 
     for resonance, shift in resShifts:
     # for resonance in spinSystem.resonances:
@@ -969,10 +915,12 @@ def getSpinSystemResidueProbability(spinSystem, shiftList, ccpCode,
     #         if shift:
             ppmsAppend(shift.value)
             elementsAppend(isotope.chemElement.symbol)
-            # NB, use implName to avoid default (unassigned) names.
+            # NB, implName can be anything now, so will simply the return nmrAtom.name
             atomNamesAppend(resonance.implName)
+            if isotope.chemElement.symbol not in elementTypes:
+                elementTypesAppend(isotope.chemElement.symbol)
 
-    prob = _getResidueProbability(ppms, ccpCode, elements,
+    prob = _getResidueProbability(ppms, ccpCode, elements, elementTypes,
                                   atomNames, prior=prior, molType=molType)
 
     return prob
