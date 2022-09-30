@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2022-09-30 09:56:10 +0100 (Fri, September 30, 2022) $"
+__dateModified__ = "$dateModified: 2022-09-30 14:39:50 +0100 (Fri, September 30, 2022) $"
 __version__ = "$Revision: 3.1.0 $"
 #=========================================================================================
 # Created
@@ -31,6 +31,7 @@ import os
 import sys
 import tempfile
 import posixpath
+import re
 
 from ccpn.util import Common as commonUtil
 from ccpn.util import Logging
@@ -56,6 +57,7 @@ addCcpnDirectorySuffix = ApiPath.addCcpnDirectorySuffix
 removeCcpnDirectorySuffix = ApiPath.removeCcpnDirectorySuffix
 
 # CCPN_ARCHIVES_DIRECTORY = ApiPath.CCPN_ARCHIVES_DIRECTORY
+_MAX_PROJECT_NAME_LENGTH = 32
 
 class DefaultIoHandler:
   """Class to handle interactions with user and logging
@@ -77,17 +79,7 @@ def _createLogger(project, applicationName=None, useFileLogger=None):
   project._logger = logger
   
   return logger
-  
-# def ccpnProjectPath(path:str):
-#   if not path.endswith(CCPN_DIRECTORY_SUFFIX):
-#     path += CCPN_DIRECTORY_SUFFIX
-#   return path
-#
-# def ccpnProjectPathPrefix(path:str):
-#   if path.endswith(CCPN_DIRECTORY_SUFFIX):
-#     path = path[:-len(CCPN_DIRECTORY_SUFFIX)]
-#
-#   return path
+
   
 def newProject(projectName, path:str=None, overwriteExisting:bool=False, applicationName='ccpn',
                useFileLogger:bool=True) -> Implementation.MemopsRoot:
@@ -529,6 +521,28 @@ def deleteTemporaryDirectory(project):
     del project._temporaryDirectory 
 
 
+def _checkProjectName(name, correctName=True):
+    """Checks name
+
+    :param name: name to be checked
+    :param correctName: flag to correct
+    :return: name (optionally corrected) or None
+    """
+    newName = re.sub('[^0-9a-zA-Z]+', '_', name)
+    if name != newName:
+        if not correctName:
+            return None
+        Logging.getLogger().warning(f'Subsituting non-alpha-numeric characters; newName = "{newName}" (api-model limitation!)')
+
+    #TODO: do we still have this limitation?
+    if len(newName) > _MAX_PROJECT_NAME_LENGTH:
+        if not correctName:
+            return None
+        Logging.getLogger().warning(f'Truncating "{newName}" to 32 characters (api-model limitation!)')
+        newName = newName[0:32]
+    return newName
+
+
 def saveProject(project, newPath=None, changeBackup=True,
                 createFallback=False, overwriteExisting=False,
                 checkValid=False, changeDataLocations=False,
@@ -611,20 +625,6 @@ def saveProject(project, newPath=None, changeBackup=True,
   # below is because of data model limit
   newProjectName = newProjectName[:32]
 
-  # if newProjectName != oldProjectName:
-  #   _renameProject(project, newProjectName)
-
-  # if newPath same as oldPath, check if newProjectName already exists if it's not same as oldProjectName
-  # if newPath == oldPath:
-  #   if newProjectName != oldProjectName:
-  #     location = ApiPath.getTopObjectPath(project)
-  #     if not absentOrRemoved(location, overwriteExisting, showYesNo):
-  #       project.__dict__['name'] = oldProjectName  # TBD: for now name is frozen so change this way
-  #       # deleteTemporaryDirectory(project)
-  #       if undo is not None:
-  #         undo.decreaseBlocking()
-  #       return False
-  # else: # check instead if newPath already exists
   if newPath != oldPath:
     if absentOrRemoved(newPath, overwriteExisting):
       upDir = os.path.dirname(newPath)
@@ -903,45 +903,37 @@ def createTopObjectFallback(topObject):
 
 def _renameProject(project, newProjectName):
   """ Rename project.
+  :param project: a api-project instance!
+  :param newProjectName: the new name for the project
   """
   oldProjectName = project.name
+  if newProjectName == oldProjectName:
+    return
+
+  if (_newProjectName := _checkProjectName(newProjectName, correctName=False)) is None:
+    # invalid name; should be checked before
+    raise ValueError(f'Invalid project name "{newProjectName}"; check console/log for details')
 
   undo = project._undo
   if undo is not None:
     undo.increaseBlocking()
 
   logger = Logging.getLogger()
+  logger.debug('Renaming project %s to %s' % (project.name, newProjectName))
 
-  # logger.warning('Renaming project %s to %s' % (project.name, newProjectName))
+  project.override = True # TBD: for now name is frozen so change this way
 
-  # change project name
-  if newProjectName == oldProjectName:
-    return
+  try:
+    # below checks for length of name as well
+    project.name = newProjectName
+    project.touch()
 
-  else:
-    project.override = True # TBD: for now name is frozen so change this way
-    try:
-      # below constraint is not checked in setName() if override is True so repeat here
-      isValid = newProjectName.isalnum()  # superfluous but faster in most cases
-      if not isValid:
-        for cc in newProjectName:
-          if cc != '_' and not cc.isalnum():
-            isValid = False
-            break
-        else:
-          isValid = True
-      if not isValid:
-        raise ApiError(f'Illegal project name: "{newProjectName}"; Only alphanumeric or underscore allowed')
-
-      # below checks for length of name as well
-      project.name = newProjectName
-      project.touch()
-    finally:
-      project.override = False
-      if undo is not None:
-        undo.decreaseBlocking()
-        undo.newItem(_renameProject, _renameProject, undoArgs=(project,oldProjectName),
-                     redoArgs=(project, newProjectName))
+  finally:
+    project.override = False
+    if undo is not None:
+      undo.decreaseBlocking()
+      undo.newItem(_renameProject, _renameProject, undoArgs=(project,oldProjectName),
+                   redoArgs=(project, newProjectName))
 
 
 def _downlinkTagsByImport(root):
@@ -1109,88 +1101,6 @@ def modifyPackageLocators(project,repositoryName,repositoryPath,packageNames,res
 # GWV 20Jan2022: replaced by ProjectArchiver class
 # def packageProject(project, filePrefix=None, includeBackups=False, includeData=False, includeLogs=False,
 #                    includeArchives=False, includeSummaries=False):
-#   """
-#   Package up project userData into one gzipped tar file.
-#   If filePrefix is None then instead use the userData path.
-#   The tar file is filePrefix+".tgz".
-#   By default only \*.xml files are packaged up.
-#   If includeBackups then also \*.xml.bak files are included.
-#   If includeData then also dataStores located inside project directory are included.
-#   If includeLogs then logs are included.
-#   If includeArchives then archives are included.
-#   If includeSummaries then summaries are included.
-#   """
-#
-#   # NBNB TBD FIXME check how many dataLocations to package (and make sure you reset first)
-#
-#   import datetime
-#   import tarfile
-#
-#   projectPath = getRepositoryPath(project, 'userData')
-#
-#   if not filePrefix:
-#     now = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-#     filePrefix = '%s-%s' % (os.path.basename(projectPath)[:-len(CCPN_DIRECTORY_SUFFIX)], now)
-#     filePrefix = os.path.join(projectPath, CCPN_ARCHIVES_DIRECTORY, filePrefix)
-#
-#   if includeData:
-#     projectPathP = projectPath + '/'
-#     n = len(projectPath) + 1
-#     includedDataPaths = set()
-#     for dataLocationStore in project.dataLocationStores:
-#       for dataStore in dataLocationStore.dataStores:
-#         fullPath = dataStore.fullPath
-#         if fullPath.startswith(projectPathP):
-#           includedDataPaths.add(fullPath[n:])
-#
-#   def visitDir(directory):
-#     tarFiles = []
-#     for relfile in os.listdir(directory):
-#       fullfile = os.path.join(directory, relfile)
-#       include = False
-#       if os.path.isdir(fullfile):
-#         if relfile != CCPN_ARCHIVES_DIRECTORY or includeArchives:
-#           tarFiles.extend(visitDir(fullfile))
-#       elif relfile.endswith('.xml'):
-#         include = True
-#       elif includeBackups and relfile.endswith('.xml.bak'):
-#         include = True
-#       elif includeLogs and relfile.endswith('.txt') and os.path.basename(directory) == ApiPath.CCPN_LOGS_DIRECTORY:
-#         include = True
-#       elif includeSummaries and os.path.basename(directory) == ApiPath.CCPN_SUMMARIES_DIRECTORY:
-#         include = True
-#       elif includeData and fullfile in includedDataPaths:
-#         include = True
-#
-#       if include:
-#         project._logger.info(fullfile)
-#         tarFiles.append(fullfile)
-#
-#     if tarFiles:
-#       tarFiles.insert(0, directory)
-#
-#     return tarFiles
-#
-#   tarFileName = '%s.tgz' % filePrefix
-#   tarDirectory = os.path.dirname(tarFileName)
-#   if not os.path.exists(tarDirectory):
-#     os.makedirs(tarDirectory)
-#   tarFp = tarfile.open(tarFileName, 'w:gz')
-#
-#   cwd = os.getcwd()
-#   os.chdir(os.path.dirname(projectPath))
-#
-#   try:
-#     project._logger.info('Files included in tar file:')
-#     files = visitDir(os.path.basename(projectPath))
-#     for tarFile in files:
-#       tarFp.add(tarFile, recursive=False)
-#   finally:
-#     os.chdir(cwd)
-#     tarFp.close()
-#
-#   return tarFileName
-
 
 def findCcpXmlFile(project,packageName,fileSearchString):
 
