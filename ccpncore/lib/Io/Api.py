@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2022-02-24 12:37:10 +0000 (Thu, February 24, 2022) $"
+__dateModified__ = "$dateModified: 2022-09-30 09:56:10 +0100 (Fri, September 30, 2022) $"
 __version__ = "$Revision: 3.1.0 $"
 #=========================================================================================
 # Created
@@ -931,8 +931,7 @@ def _renameProject(project, newProjectName):
         else:
           isValid = True
       if not isValid:
-        raise ApiError('Illegal project name: %s\n Only alphanumeric or underscore allowed'
-                       % newProjectName)
+        raise ApiError(f'Illegal project name: "{newProjectName}"; Only alphanumeric or underscore allowed')
 
       # below checks for length of name as well
       project.name = newProjectName
