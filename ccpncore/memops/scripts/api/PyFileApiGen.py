@@ -66,6 +66,23 @@ class PyFileApiGen(FileApiGen, PyApiGen):
       self.setDictEntry(self.getDataDict(self.varNames['self']),
                         self.toLiteral('_undo'), 'None')
 
+      self.writeNewline()
+      self.writeComment("Add logger attribute")
+      self.writeOne("try:")
+      self.indent += self.INDENT
+      self.writeOne("from ccpn.util.Logging import getLogger")
+      # Initialise _logger to getLogger
+      self.setDictEntry(self.getDataDict(self.varNames['self']),
+                        self.toLiteral('_logger'), 'getlogger()')
+      self.indent -= self.INDENT
+      self.writeOne("except ImportError:")
+      self.indent += self.INDENT
+      # Initialise _logger to None
+      self.setDictEntry(self.getDataDict(self.varNames['self']),
+                        self.toLiteral('_logger'), 'None')
+      self.indent -= self.INDENT
+      self.writeNewline()
+
     # Unnecessary - done elsewhere:
     # # Add _lastId attribute to topObject
     # if inClass is inClass.container.topObjectClass:
@@ -531,12 +548,12 @@ for (targetName,repository) in inData:
 from ccpnmodel.ccpncore.lib.Io.Api import _initialiseStandardDataLocationStore
 _initialiseStandardDataLocationStore(self)
 
-# Add logger attribute
-try:
-  from ccpn.util.Logging import getLogger
-  self._logger = getLogger()
-except ImportError:
-  self._logger = None
+# # Add logger attribute - moved to top to catch first except
+#try:
+#  from ccpn.util.Logging import getLogger
+#  self._logger = getLogger()
+#except ImportError:
+#  self._logger = None
 """)
       self.endIf()
     

@@ -5798,6 +5798,14 @@ Implementations
       # Hack for handling the root implementation attribute
       dataDict['memopsRoot'] = self
       dataDict['_undo'] = None
+
+      # Add logger attribute
+      try:
+        from ccpn.util.Logging import getLogger
+        dataDict['_logger'] = getLogger()
+      except ImportError:
+        dataDict['_logger'] = None
+
       try:
         
         for key, value in sorted(attrlinks.items()):
@@ -5878,12 +5886,12 @@ Implementations
         from ccpnmodel.ccpncore.lib.Io.Api import _initialiseStandardDataLocationStore
         _initialiseStandardDataLocationStore(self)
         
-        # Add logger attribute
-        try:
-          from ccpn.util.Logging import getLogger
-          self._logger = getLogger()
-        except ImportError:
-          self._logger = None
+        # # Add logger attribute - moved to top to catch first except
+        # try:
+        #   from ccpn.util.Logging import getLogger
+        #   self._logger = getLogger()
+        # except ImportError:
+        #   self._logger = None
 
       if (notOverride):
         self.checkValid()
