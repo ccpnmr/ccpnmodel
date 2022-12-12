@@ -10,12 +10,12 @@ __credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliz
 __licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
-                 "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
+                 "J.Biomol.Nmr (2016), 66, 111-124, https://doi.org/10.1007/s10858-016-0060-y")
 #=========================================================================================
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2022-09-30 14:39:50 +0100 (Fri, September 30, 2022) $"
+__dateModified__ = "$dateModified: 2022-12-12 09:03:46 +0000 (Mon, December 12, 2022) $"
 __version__ = "$Revision: 3.1.0 $"
 #=========================================================================================
 # Created
@@ -99,52 +99,54 @@ def newProject(projectName, path:str=None, overwriteExisting:bool=False, applica
   Else:
     Raise an IOError
   """
+  raise RuntimeError(f'Obsolete: use Project._newProject to get a valid V3 project and derive'
+                     f'apiRoot as myProject._wrappedData.root ')
 
-  # relies on knowing that repositories to move have these names, and these values for path suffix
-  repositoryNameMap = {'userData': '', 'backup': Path.CCPN_BACKUP_SUFFIX}
-
-  if path:
-    for name in repositoryNameMap.keys():
-      fullPath = Path.joinPath(path, projectName) + repositoryNameMap[name]
-      fullPath = addCcpnDirectorySuffix(fullPath)
-      if not absentOrRemoved(Path.joinPath(fullPath, 'memops', 'Implementation'),
-                             overwriteExisting):
-        errMsg = 'Path ("%s") contains existing project.' % fullPath
-        Logging.getLogger().warning(errMsg)
-        raise Exception(errMsg)
-    temporaryDirectory = None
-    path = addCcpnDirectorySuffix(path)
-  else:
-    temporaryDirectory = tempfile.TemporaryDirectory(prefix='CcpnProject_',
-                                                     suffix=CCPN_DIRECTORY_SUFFIX)
-    path = temporaryDirectory.name
-    
-  project = Implementation.MemopsRoot(name=projectName)
-  
-  if temporaryDirectory:
-    project._temporaryDirectory = temporaryDirectory
-  
-  for name in repositoryNameMap.keys():
-    fullPath = Path.normalisePath(Path.joinPath(path, projectName)
-                             + repositoryNameMap[name], makeAbsolute=True)
-    repository = project.findFirstRepository(name=name)
-    repository.url = Implementation.Url(path=fullPath)
-
-  # Reset DataLocations
-  _initialiseStandardDataLocationStore(project)
-
-  # NBNB PREFERENCES
-  # Put here code to set remotedata location from preferences:
+  # # relies on knowing that repositories to move have these names, and these values for path suffix
+  # repositoryNameMap = {'userData': '', 'backup': Path.CCPN_BACKUP_SUFFIX}
   #
-  # remotePath = SOMETHING
-  # obj = project.findFirstDataLocationStore(name='standard').findFirstDataUrl(name='remoteData')
-  # obj.url = Implementation.Url(path=remotePath)
-
-  # create logger
-  logger = _createLogger(project, applicationName, useFileLogger)
-  logger.info("Located at %s" % path)
-
-  return project
+  # if path:
+  #   for name in repositoryNameMap.keys():
+  #     fullPath = Path.joinPath(path, projectName) + repositoryNameMap[name]
+  #     fullPath = addCcpnDirectorySuffix(fullPath)
+  #     if not absentOrRemoved(Path.joinPath(fullPath, 'memops', 'Implementation'),
+  #                            overwriteExisting):
+  #       errMsg = 'Path ("%s") contains existing project.' % fullPath
+  #       Logging.getLogger().warning(errMsg)
+  #       raise Exception(errMsg)
+  #   temporaryDirectory = None
+  #   path = addCcpnDirectorySuffix(path)
+  # else:
+  #   temporaryDirectory = tempfile.TemporaryDirectory(prefix='CcpnProject_',
+  #                                                    suffix=CCPN_DIRECTORY_SUFFIX)
+  #   path = temporaryDirectory.name
+  #
+  # project = Implementation.MemopsRoot(name=projectName)
+  #
+  # if temporaryDirectory:
+  #   project._temporaryDirectory = temporaryDirectory
+  #
+  # for name in repositoryNameMap.keys():
+  #   fullPath = Path.normalisePath(Path.joinPath(path, projectName)
+  #                            + repositoryNameMap[name], makeAbsolute=True)
+  #   repository = project.findFirstRepository(name=name)
+  #   repository.url = Implementation.Url(path=fullPath)
+  #
+  # # Reset DataLocations
+  # _initialiseStandardDataLocationStore(project)
+  #
+  # # NBNB PREFERENCES
+  # # Put here code to set remotedata location from preferences:
+  # #
+  # # remotePath = SOMETHING
+  # # obj = project.findFirstDataLocationStore(name='standard').findFirstDataUrl(name='remoteData')
+  # # obj.url = Implementation.Url(path=remotePath)
+  #
+  # # create logger
+  # logger = _createLogger(project, applicationName, useFileLogger)
+  # logger.info("Located at %s" % path)
+  #
+  # return project
 
 def absentOrRemoved(path:str, overwriteExisting:bool=False) -> bool:
   """Check if file is present, possibly removing it first.
@@ -492,8 +494,8 @@ def cleanupProject(project):
   # clear log handlers before deleting
   _clearLogHandlers(project)
 
-  # delete temporary project directory, if there is one
-  deleteTemporaryDirectory(project)
+  # # delete temporary project directory, if there is one
+  # deleteTemporaryDirectory(project)
 
 
 def _clearLogHandlers(project):
@@ -504,21 +506,26 @@ def _clearLogHandlers(project):
       logger.removeHandler(handler)
 
 
-def _cleanupTemporaryLogging(project):
-  """remove any logging pointing to the temporary directory"""
-  if hasattr(project, '_logger') and hasattr(project, '_temporaryDirectory'):
-    logger = project._logger
-    if logger.logPath.startswith(project._temporaryDirectory.name):
-      _clearLogHandlers(project)
+# def _cleanupTemporaryLogging(project):
+#   """remove any logging pointing to the temporary directory
+#   """
+#   # GWV 20221212: no longer needed (!?); projects are created as
+#   # complete project in the application._temporaryDirectory,
+#   # which is cleared automatically on project closure.
+#   pass
+#   # if hasattr(project, '_logger') and hasattr(project, '_temporaryDirectory'):
+#   #   logger = project._logger
+#   #   if logger.logPath.startswith(project._temporaryDirectory.name):
+#   #     _clearLogHandlers(project)
 
 
-def deleteTemporaryDirectory(project):
-  """delete temporary project directory, if there is one"""
-  if hasattr(project, '_temporaryDirectory'):
-    _cleanupTemporaryLogging(project)
-    project._temporaryDirectory.cleanup()
-
-    del project._temporaryDirectory 
+# def deleteTemporaryDirectory(project):
+#   """delete temporary project directory, if there is one"""
+#   if hasattr(project, '_temporaryDirectory'):
+#     _cleanupTemporaryLogging(project)
+#     project._temporaryDirectory.cleanup()
+#
+#     del project._temporaryDirectory
 
 
 def _checkProjectName(name, correctName=True):
@@ -844,10 +851,10 @@ def saveProject(project, newPath=None, changeBackup=True,
     # create a new logger if the path has changed
     logger = _createLogger(project, useFileLogger=useFileLogger)
 
-  if result and (newProjectName != oldProjectName or
-                   removeCcpnDirectorySuffix(newPath) != removeCcpnDirectorySuffix(oldPath)):
-    # save in newlocation succeeded - remove temporary directories
-    deleteTemporaryDirectory(project)
+  # if result and (newProjectName != oldProjectName or
+  #                  removeCcpnDirectorySuffix(newPath) != removeCcpnDirectorySuffix(oldPath)):
+  #   # save in newlocation succeeded - remove temporary directories
+  #   deleteTemporaryDirectory(project)
 
   return result
 
