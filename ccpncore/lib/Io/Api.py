@@ -4,7 +4,7 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2022"
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
 __credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
                "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
 __licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2022-12-12 09:03:46 +0000 (Mon, December 12, 2022) $"
+__dateModified__ = "$dateModified: 2023-01-05 13:21:17 +0000 (Thu, January 05, 2023) $"
 __version__ = "$Revision: 3.1.0 $"
 #=========================================================================================
 # Created
@@ -463,8 +463,9 @@ def loadProject(path:str, projectName:str=None, askFile:"function"=None,
   logger = _createLogger(project, applicationName, useFileLogger)
 
   # initialise standard DataUrls and move dataStores to standard DataUrls where possible.
-  _initialiseStandardDataLocationStore(project)
-  _compressDataLocations(project)
+  # GWV 5Jan2023: inactivated
+  # _initialiseStandardDataLocationStore(project)
+  # _compressDataLocations(project)
 
   if debugMessages:
     # log warnings
@@ -1186,79 +1187,81 @@ def movePackageData(root, newPackageName, oldPackageName):
 def _initialiseStandardDataLocationStore(memopsRoot:Implementation.MemopsRoot):
   """Get or create standard DataLocationStore, and reset standard data location urls
   to current location.
-   Called from MemopsRoot.__init__"""
+   Called from MemopsRoot.__init__ (memops.implementation line 5887)
 
-  result = memopsRoot.findFirstDataLocationStore(name='standard')
-  if result is None:
-    # Normal case make the DataLocationStore and contents
-    result = memopsRoot.newDataLocationStore(name='standard')
-
-  # insideData = data inside the project
-  dataUrlObject = result.findFirstDataUrl(name='insideData')
-  projectUrl = memopsRoot.findFirstRepository(name='userData').url
-  if dataUrlObject is None:
-    # make new dataUrl
-    result.newDataUrl(name='insideData', url=projectUrl)
-  else:
-    dataUrlObject.url = projectUrl
-
-  # alongsideData - points to directory containing project directory
-  dataUrlObject = result.findFirstDataUrl(name='alongsideData')
-  path, junk = Path.splitPath(projectUrl.path)
-  newUrl = Implementation.Url(path=path)
-  if dataUrlObject is None:
-    # make new dataUrl
-    result.newDataUrl(name='alongsideData', url=newUrl)
-  elif path != dataUrlObject.url.dataLocation:
-    # Update only if the alongside path has changed
-    pointToExisting = [x for x in dataUrlObject.dataStores if os.path.exists(x.fullPath)]
-    if pointToExisting:
-      # If there are files in the old alongsideData that still exist, (typically if the
-      # project is moved elsewhere within the same file system) move them to a different
-      # dataUrl object so as not to break the link.
-      # If project comes from a different computer this will not normally happen
-      newName = 'alongsideData'
-      while result.findFirstDataUrl(name=newName):
-        newName = commonUtil.incrementName(newName)
-      newDataUrlObject = result.newDataUrl(name=newName, url=dataUrlObject.url)
-      for dataStore in pointToExisting:
-        dataStore.dataUrl = newDataUrlObject
-    #
-    dataUrlObject.url = newUrl
-
-  # remoteData - initialised to home directory and not reset
-  dataUrlObject = result.findFirstDataUrl(name='remoteData')
-  path = os.path.expanduser('~')
-
-  # NOTE:ED - store in api as posixpath?
-  _path = str(path.replace(os.sep, '/'))
-
-  if dataUrlObject is None:
-    # make new dataUrl
-    result.newDataUrl(name='remoteData', url=Implementation.Url(path=_path))
+   """
+  pass
+  # result = memopsRoot.findFirstDataLocationStore(name='standard')
+  # if result is None:
+  #   # Normal case make the DataLocationStore and contents
+  #   result = memopsRoot.newDataLocationStore(name='standard')
   #
-  return result
+  # # insideData = data inside the project
+  # dataUrlObject = result.findFirstDataUrl(name='insideData')
+  # projectUrl = memopsRoot.findFirstRepository(name='userData').url
+  # if dataUrlObject is None:
+  #   # make new dataUrl
+  #   result.newDataUrl(name='insideData', url=projectUrl)
+  # else:
+  #   dataUrlObject.url = projectUrl
+  #
+  # # alongsideData - points to directory containing project directory
+  # dataUrlObject = result.findFirstDataUrl(name='alongsideData')
+  # path, junk = Path.splitPath(projectUrl.path)
+  # newUrl = Implementation.Url(path=path)
+  # if dataUrlObject is None:
+  #   # make new dataUrl
+  #   result.newDataUrl(name='alongsideData', url=newUrl)
+  # elif path != dataUrlObject.url.dataLocation:
+  #   # Update only if the alongside path has changed
+  #   pointToExisting = [x for x in dataUrlObject.dataStores if os.path.exists(x.fullPath)]
+  #   if pointToExisting:
+  #     # If there are files in the old alongsideData that still exist, (typically if the
+  #     # project is moved elsewhere within the same file system) move them to a different
+  #     # dataUrl object so as not to break the link.
+  #     # If project comes from a different computer this will not normally happen
+  #     newName = 'alongsideData'
+  #     while result.findFirstDataUrl(name=newName):
+  #       newName = commonUtil.incrementName(newName)
+  #     newDataUrlObject = result.newDataUrl(name=newName, url=dataUrlObject.url)
+  #     for dataStore in pointToExisting:
+  #       dataStore.dataUrl = newDataUrlObject
+  #   #
+  #   dataUrlObject.url = newUrl
+  #
+  # # remoteData - initialised to home directory and not reset
+  # dataUrlObject = result.findFirstDataUrl(name='remoteData')
+  # path = os.path.expanduser('~')
+  #
+  # # NOTE:ED - store in api as posixpath?
+  # _path = str(path.replace(os.sep, '/'))
+  #
+  # if dataUrlObject is None:
+  #   # make new dataUrl
+  #   result.newDataUrl(name='remoteData', url=Implementation.Url(path=_path))
+  # #
+  # return result
 
-def _compressDataLocations(memopsRoot:Implementation.MemopsRoot):
-  """Reorganise DataLocations to use standard DataUrls"""
-  standardStore = memopsRoot.findFirstDataLocationStore(name='standard')
-  locationData = []
-  standardTags = ('insideData', 'alongsideData', 'remoteData')
-  for tag in standardTags:
-    dataUrl = standardStore.findFirstDataUrl(name=tag)
-    locationData.append((os.path.join(dataUrl.url.path, ''), dataUrl))
-  standardUrls = [tt[1] for tt in locationData]
-
-  for dataLocationStore in memopsRoot.dataLocationStores:
-    for dataUrl in dataLocationStore.dataUrls:
-      if dataUrl not in standardUrls:
-        for dataStore in dataUrl.dataStores:
-          fullPath = dataStore.fullPath
-          for directory, targetUrl in locationData:
-            if fullPath.startswith(directory):
-              dataStore.repointToDataUrl(targetUrl)
-              dataStore.path = fullPath[len(directory):]
-              break
+# def _compressDataLocations(memopsRoot:Implementation.MemopsRoot):
+#   """Reorganise DataLocations to use standard DataUrls"""
+#   standardStore = memopsRoot.findFirstDataLocationStore(name='standard')
+#   locationData = []
+#   standardTags = ('insideData', 'alongsideData', 'remoteData')
+#   for tag in standardTags:
+#     dataUrl = standardStore.findFirstDataUrl(name=tag)
+#     locationData.append((os.path.join(dataUrl.url.path, ''), dataUrl))
+#   standardUrls = [tt[1] for tt in locationData]
+#
+#   for dataLocationStore in memopsRoot.dataLocationStores:
+#     for dataUrl in dataLocationStore.dataUrls:
+#       if dataUrl not in standardUrls:
+#         for dataStore in dataUrl.dataStores:
+#           fullPath = dataStore.fullPath
+#           for directory, targetUrl in locationData:
+#             if fullPath.startswith(directory):
+#               dataStore.repointToDataUrl(targetUrl)
+#               dataStore.path = fullPath[len(directory):]
+#               break
 
 
 def copyV2ToV3Location(projectPath) -> str:
