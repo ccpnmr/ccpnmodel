@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2023-01-09 17:58:36 +0000 (Mon, January 09, 2023) $"
+__dateModified__ = "$dateModified: 2023-01-10 13:13:08 +0000 (Tue, January 10, 2023) $"
 __version__ = "$Revision: 3.1.0 $"
 #=========================================================================================
 # Created
@@ -28,6 +28,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #=========================================================================================
 
 import os, os.path
+import sys
 
 import importlib
 
@@ -242,17 +243,20 @@ def _addModuleFunctionsToApiClass(relModuleName, apiClass, rootModuleName='ccpnm
   moduleName = '%s._%s' % (rootModuleName, relModuleName)
   try:
     module = importlib.import_module(moduleName)
+    # sys.stderr.write(f'Imported {moduleName}\n')
 
   except ImportError:
     ll = moduleName.split('.')
     ll[-1] += '.py'
     _path = os.path.join(getPythonDirectory(), *ll)
-    if os.path.exists(_path):
+    _pathExists = os.path.exists(_path)
+    if _pathExists:
       # The file exists, so there must be an error we should know about
       raise RuntimeError(f'Importing {moduleName}: {_path} exists, so there must be an error of some kind')
     else:
       # This happens when there is just no library code for a class - quite common
       pass
+      # sys.stderr.write(f'Importing {_path} (does not exist)\n')
     return
 
   for key in dir(module):
