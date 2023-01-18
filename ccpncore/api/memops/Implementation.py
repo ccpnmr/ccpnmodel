@@ -14757,7 +14757,15 @@ Implementations
     ff = self.findFirstPackageLocator
     
     activeRepositories = {}
-    
+
+    # #GWV inserted 20230111 for analysis purposes
+    # import sys
+    # if not hasattr(self, '_refreshCounter'):
+    #   self._refreshCounter = 0
+    #   sys.stderr.write(f'>>> Memops: {self}; counting package refresh\n')
+    # sys.stderr.write(f'>>> refresh count {self._refreshCounter}; {packageName}\n')
+    # self._refreshCounter += 1
+
     repositories = (ff(targetName=packageName) or ff(targetName='any')).repositories
     for repository in repositories:
     

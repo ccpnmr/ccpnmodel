@@ -15,8 +15,8 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2023-01-05 13:21:17 +0000 (Thu, January 05, 2023) $"
-__version__ = "$Revision: 3.1.0 $"
+__dateModified__ = "$dateModified: 2023-01-18 12:43:41 +0000 (Wed, January 18, 2023) $"
+__version__ = "$Revision: 3.1.1 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -1185,16 +1185,18 @@ def movePackageData(root, newPackageName, oldPackageName):
 
 
 def _initialiseStandardDataLocationStore(memopsRoot:Implementation.MemopsRoot):
-  """Get or create standard DataLocationStore, and reset standard data location urls
-  to current location.
-   Called from MemopsRoot.__init__ (memops.implementation line 5887)
+  """Get or create standard DataLocationStore,
+  GWV disabled: reset standard data location urls to current location.
+
+  Called from MemopsRoot.__init__ (memops.implementation line 5887)
 
    """
-  pass
-  # result = memopsRoot.findFirstDataLocationStore(name='standard')
-  # if result is None:
-  #   # Normal case make the DataLocationStore and contents
-  #   result = memopsRoot.newDataLocationStore(name='standard')
+  result = memopsRoot.findFirstDataLocationStore(name='standard')
+  if result is None:
+    # Normal case make the DataLocationStore and contents
+    result = memopsRoot.newDataLocationStore(name='standard')
+  return result
+
   #
   # # insideData = data inside the project
   # dataUrlObject = result.findFirstDataUrl(name='insideData')
