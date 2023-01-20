@@ -4984,58 +4984,64 @@ operations are different in File and Db implementations
     """
     Load data corresponding to TopObject
     """
-    dataDict = self.__dict__
-    if (dataDict.get('isDeleted')):
-      raise ApiError("""%s.load:
-       called on deleted object""" % self.qualifiedName
-      )
+    from ccpn.core.lib.XmlLoader import _load
+    _load(self)
 
-    repositories = self.activeRepositories
-    if repositories:
-      self.loadFrom(repositories[0])
-    else:
-      raise ApiError('No active repository found for TopObject %s' % self)
+    # dataDict = self.__dict__
+    # if (dataDict.get('isDeleted')):
+    #   raise ApiError("""%s.load:
+    #    called on deleted object""" % self.qualifiedName
+    #   )
+    #
+    # repositories = self.activeRepositories
+    # if repositories:
+    #   self.loadFrom(repositories[0])
+    # else:
+    #   raise ApiError('No active repository found for TopObject %s' % self)
   
   def loadFrom(self, repository):
     """
     Load TopObject from specific Repository
     """
-    dataDict = self.__dict__
-    if (dataDict.get('isDeleted')):
-      raise ApiError("""%s.loadFrom:
-       called on deleted object""" % self.qualifiedName
-      )
+    from ccpn.core.lib.XmlLoader import _load
+    _load(self)
 
-    # NB must be done by direct access
-    if self.isLoaded or self.inConstructor or self.isReading:
-      print ("WARNING %s: cannot be loaded while isLoaded:%s, inConstructor:%s, isReading:%s"
-                           % (self, self.isLoaded, self.inConstructor, self.isReading))
-      return
-    
-    if  repository.format == 'xml' and repository.url.protocol == 'file':
-    
-      if self.parent is None:
-        # MemopsRoot
-          raise ApiError(" %s: MemopsRoot can not be (re)loaded" % self)
-        
-      if repository is not self.activeRepositories[0]:
-        if self.isModifiable:
-          dataDict['isModified'] = True
-    
-        else:
-          raise ApiError(" %s: attempt to load non-modifiable TopObject from alternative repository %s" % (self, repository))
-      
-      from ccpnmodel.ccpncore.memops.format.xml import XmlIO
-      XmlIO.loadTopObject(repository.url.getDataLocation(), self)
-      
-      # NBNB recent addition
-      # resets upgraded refData objects to unmodified
-      if repository.name == 'refData' and repository is self.activeRepositories[0]:
-        self.__dict__['isModified'] = False
-      
-    else:
-      raise ApiError(" %s: format %s, protocol %s not supported"
-                           % (repository, repository.format, repository.url.protocol))
+    # dataDict = self.__dict__
+    # if (dataDict.get('isDeleted')):
+    #   raise ApiError("""%s.loadFrom:
+    #    called on deleted object""" % self.qualifiedName
+    #   )
+    #
+    # # NB must be done by direct access
+    # if self.isLoaded or self.inConstructor or self.isReading:
+    #   print ("WARNING %s: cannot be loaded while isLoaded:%s, inConstructor:%s, isReading:%s"
+    #                        % (self, self.isLoaded, self.inConstructor, self.isReading))
+    #   return
+    #
+    # if  repository.format == 'xml' and repository.url.protocol == 'file':
+    #
+    #   if self.parent is None:
+    #     # MemopsRoot
+    #       raise ApiError(" %s: MemopsRoot can not be (re)loaded" % self)
+    #
+    #   if repository is not self.activeRepositories[0]:
+    #     if self.isModifiable:
+    #       dataDict['isModified'] = True
+    #
+    #     else:
+    #       raise ApiError(" %s: attempt to load non-modifiable TopObject from alternative repository %s" % (self, repository))
+    #
+    #   from ccpnmodel.ccpncore.memops.format.xml import XmlIO
+    #   XmlIO.loadTopObject(repository.url.getDataLocation(), self)
+    #
+    #   # NBNB recent addition
+    #   # resets upgraded refData objects to unmodified
+    #   if repository.name == 'refData' and repository is self.activeRepositories[0]:
+    #     self.__dict__['isModified'] = False
+    #
+    # else:
+    #   raise ApiError(" %s: format %s, protocol %s not supported"
+    #                        % (repository, repository.format, repository.url.protocol))
 
   removeApplicationData = DataObject.removeApplicationData
   
