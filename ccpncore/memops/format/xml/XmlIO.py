@@ -154,90 +154,96 @@ xmlFooter = """
 
 def save(repositoryPath, topObject, mapping=None, 
          comment=None, simplified=True, compact=True, expanded=False): 
-  
-  fileLocation = ApiPath.findTopObjectPath(repositoryPath, topObject)
-  if os.path.exists(fileLocation):
-    # File that fits guid already exists - overwrite it
-    pass
-  
-  else:
-    # file does not exist - make sure the directories are there.
-    dirName = os.path.dirname(fileLocation)
-    if not os.path.exists(dirName):
-      os.makedirs(dirName)
-    elif not os.path.isdir(dirName):
-      raise ApiError("%s exists and is not a directory" % dirName)
-  
-  stream = open(fileLocation, 'w')
-  try:
-    saveToStream(stream, topObject, mapping, comment, simplified, compact,
-                 expanded=expanded)
-  finally:
-    stream.close()
+
+  raise RuntimeError('The XmlIo.save method has been superseded')
+  #
+  # fileLocation = ApiPath.findTopObjectPath(repositoryPath, topObject)
+  # if os.path.exists(fileLocation):
+  #   # File that fits guid already exists - overwrite it
+  #   pass
+  #
+  # else:
+  #   # file does not exist - make sure the directories are there.
+  #   dirName = os.path.dirname(fileLocation)
+  #   if not os.path.exists(dirName):
+  #     os.makedirs(dirName)
+  #   elif not os.path.isdir(dirName):
+  #     raise ApiError("%s exists and is not a directory" % dirName)
+  #
+  # stream = open(fileLocation, 'w')
+  # try:
+  #   saveToStream(stream, topObject, mapping, comment, simplified, compact,
+  #                expanded=expanded)
+  # finally:
+  #   stream.close()
     
 def saveToStream(stream, topObject, mapping=None, 
          comment=None, simplified=True, compact=True, expanded=False): 
   """ wrapper function, to handle garbage collection for Xml export.
   """
-   
-  from ccpnmodel.ccpncore.xml.memops import Implementation
-   
-  if gc.isenabled():
-    gc.disable()
-    try:
-      Implementation.saveToStream(stream, topObject, mapping, comment, 
-                                  simplified, compact, expanded)
-    finally:
-      gc.enable()
-  else:
-    Implementation.saveToStream(stream, topObject, mapping, comment, 
-                                simplified, compact, expanded)
+  raise RuntimeError('The XmlIo.saveToStream method has been superseded')
+
+  # from ccpnmodel.ccpncore.xml.memops import Implementation
+  #
+  # if gc.isenabled():
+  #   gc.disable()
+  #   try:
+  #     Implementation.saveToStream(stream, topObject, mapping, comment,
+  #                                 simplified, compact, expanded)
+  #   finally:
+  #     gc.enable()
+  # else:
+  #   Implementation.saveToStream(stream, topObject, mapping, comment,
+  #                               simplified, compact, expanded)
 
 
 def loadProject(repositoryPath, projectName, partialLoad=False):
   """ Load project by projectName
   """
-  filePath = ApiPath.getProjectFile(repositoryPath, projectName)
-  return loadProjectFile(filePath, partialLoad=partialLoad)
+  raise RuntimeError('The XmlIo.loadProject method has been superseded')
+
+  # filePath = ApiPath.getProjectFile(repositoryPath, projectName)
+  # return loadProjectFile(filePath, partialLoad=partialLoad)
 
 
 def loadProjectFile(filePath, partialLoad=False):
   """ Load project by file name
   """
-  topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=False)
-  
-  filePath = os.path.abspath(filePath)
-  lowestDir = os.path.dirname(filePath)
+  raise RuntimeError('The XmlIo.loadProjectFile method has been superseded')
 
-  with open(filePath) as fp:
-    project = loadFromStream(fp, topObjId=topObjId, partialLoad=partialLoad)
-
-  if project is None:
-      raise RuntimeError(f'Failed to open project from xml file "{filePath}"')
-
-  activeRepositories = project.__dict__['activeRepositories']
-  if not activeRepositories:
-    for repository in project.packageLocator.repositories:
-      path = repository.getFileLocation('memops.Implementation')
-      if path == lowestDir:
-        activeRepositories.append(repository)
-        break
+  # topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=False)
   #
-  return project
+  # filePath = os.path.abspath(filePath)
+  # lowestDir = os.path.dirname(filePath)
+  #
+  # with open(filePath) as fp:
+  #   project = loadFromStream(fp, topObjId=topObjId, partialLoad=partialLoad)
+  #
+  # if project is None:
+  #     raise RuntimeError(f'Failed to open project from xml file "{filePath}"')
+  #
+  # activeRepositories = project.__dict__['activeRepositories']
+  # if not activeRepositories:
+  #   for repository in project.packageLocator.repositories:
+  #     path = repository.getFileLocation('memops.Implementation')
+  #     if path == lowestDir:
+  #       activeRepositories.append(repository)
+  #       break
+  # #
+  # return project
 
 
 def loadTopObject(repositoryPath, topObject):
     """ Load given topObject
     """
-    # from ccpn.core.lib.XmlLoader import _load
-    # _load(topObject)
+    raise RuntimeError('The XmlIo.loadTopObject method has been superseded')
 
-    filePath = ApiPath.findTopObjectPath(repositoryPath, topObject)
-    topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
-
-    with open(filePath) as stream:
-        result = loadFromStream(stream, topObjId=topObjId, topObject=topObject)
-    return result
+    # filePath = ApiPath.findTopObjectPath(repositoryPath, topObject)
+    # topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
+    #
+    # with open(filePath) as stream:
+    #     result = loadFromStream(stream, topObjId=topObjId, topObject=topObject)
+    # return result
 
   # try:
   #   stream = open(filePath)
@@ -255,12 +261,14 @@ def loadTopObject(repositoryPath, topObject):
 def loadFromFile(memopsRoot, filePath, partialLoad=False):
     """ Load topObject from filePath and MemopsRoot
     """
-    with open(filePath) as stream:
-        topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
-        topObject = loadFromStream(stream, topObject=memopsRoot,
-                                     topObjId=topObjId,
-                                     partialLoad=partialLoad)
-    return topObject
+    raise RuntimeError('The XmlIo.loadFromFile method has been superseded')
+
+    # with open(filePath) as stream:
+    #     topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
+    #     topObject = loadFromStream(stream, topObject=memopsRoot,
+    #                                  topObjId=topObjId,
+    #                                  partialLoad=partialLoad)
+    # return topObject
   
   # # open file
   # try:
@@ -288,20 +296,22 @@ def loadFromFile(memopsRoot, filePath, partialLoad=False):
 def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
   """ Wrapper function, to handle garbage collection for Xml import.
   """
-  from ccpnmodel.ccpncore.xml.memops import Implementation
-  if gc.isenabled():
-    gc.disable()
-    try:
-      result = Implementation.loadFromStream(stream, topObjId=topObjId, 
-                                             topObject=topObject, 
-                                             partialLoad=partialLoad)
-    finally:
-      gc.enable()
-  else:
-    result = Implementation.loadFromStream(stream, topObjId=topObjId, 
-                                           topObject=topObject, 
-                                           partialLoad=partialLoad)
+  raise RuntimeError('The XmlIo.loadFromStream method has been superseded')
 
-  # stream.close()    # ejb - temp
-  return result
+  # from ccpnmodel.ccpncore.xml.memops import Implementation
+  # if gc.isenabled():
+  #   gc.disable()
+  #   try:
+  #     result = Implementation.loadFromStream(stream, topObjId=topObjId,
+  #                                            topObject=topObject,
+  #                                            partialLoad=partialLoad)
+  #   finally:
+  #     gc.enable()
+  # else:
+  #   result = Implementation.loadFromStream(stream, topObjId=topObjId,
+  #                                          topObject=topObject,
+  #                                          partialLoad=partialLoad)
+  #
+  # # stream.close()    # ejb - temp
+  # return result
    
