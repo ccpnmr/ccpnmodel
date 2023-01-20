@@ -229,6 +229,9 @@ def loadProjectFile(filePath, partialLoad=False):
 def loadTopObject(repositoryPath, topObject):
     """ Load given topObject
     """
+    # from ccpn.core.lib.XmlLoader import _load
+    # _load(topObject)
+
     filePath = ApiPath.findTopObjectPath(repositoryPath, topObject)
     topObjId = ApiPath.getTopObjIdFromFileName(filePath, mustBeMultipart=True)
 
