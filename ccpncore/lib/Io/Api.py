@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2023-01-23 15:17:27 +0000 (Mon, January 23, 2023) $"
+__dateModified__ = "$dateModified: 2023-01-23 17:47:19 +0000 (Mon, January 23, 2023) $"
 __version__ = "$Revision: 3.1.1 $"
 #=========================================================================================
 # Created
@@ -64,43 +64,45 @@ class DefaultIoHandler:
   Should be subclassed for actual functionality
   This default class simply does nothing"""
 
-def _createLogger(project, applicationName=None, useFileLogger=None):
-  
-  if applicationName is None:
-    applicationName = project._applicationName if hasattr(project, '_applicationName') else 'ccpn'
-    
-  if useFileLogger is None:
-    useFileLogger = project._useFileLogger
-
-  logger = (Logging.createLogger(applicationName, project, stream=sys.stderr) if useFileLogger
-            else Logging.getLogger())
-  project._applicationName = applicationName
-  project._useFileLogger = useFileLogger
-  project._logger = logger
-  
-  return logger
+# def _createLogger(project, applicationName=None, useFileLogger=None):
+#
+#   if applicationName is None:
+#     applicationName = project._applicationName if hasattr(project, '_applicationName') else 'ccpn'
+#
+#   if useFileLogger is None:
+#     useFileLogger = project._useFileLogger
+#
+#   logger = (Logging.createLogger(applicationName, project, stream=sys.stderr) if useFileLogger
+#             else Logging.getLogger())
+#   project._applicationName = applicationName
+#   project._useFileLogger = useFileLogger
+#   project._logger = logger
+#
+#   return logger
 
   
 def newProject(projectName, path:str=None, overwriteExisting:bool=False, applicationName='ccpn',
                useFileLogger:bool=True) -> Implementation.MemopsRoot:
+  """Obsolete
   """
-  Create, and return, a new project using a specified path (directory).
-  If path is not specified it takes the current working directory.
-  The path can be either absolute or relative.
-  The 'userData' repository is pointed to the path.
-  The 'backup' repository is pointed to the path + '_backup' + CCPN_DIRECTORY_SUFFIX.
-  If either of these paths already exist (either as files or as directories):
 
-  If overwriteExisting:
-    Delete the path
-  Else if showYesNo:
-    Ask the user if it is ok to delete the path
-    If yes, delete.  If no return None.
-  Else:
-    Raise an IOError
-  """
-  raise RuntimeError(f'Obsolete: use Project._newProject to get a valid V3 project and derive'
-                     f'apiRoot as myProject._wrappedData.root ')
+  # """
+  # Create, and return, a new project using a specified path (directory).
+  # If path is not specified it takes the current working directory.
+  # The path can be either absolute or relative.
+  # The 'userData' repository is pointed to the path.
+  # The 'backup' repository is pointed to the path + '_backup' + CCPN_DIRECTORY_SUFFIX.
+  # If either of these paths already exist (either as files or as directories):
+  #
+  # If overwriteExisting:
+  #   Delete the path
+  # Else if showYesNo:
+  #   Ask the user if it is ok to delete the path
+  #   If yes, delete.  If no return None.
+  # Else:
+  #   Raise an IOError
+  # """
+  raise RuntimeError(f'Obsolete: use Project._newProject to get a valid V3 project')
 
   # # relies on knowing that repositories to move have these names, and these values for path suffix
   # repositoryNameMap = {'userData': '', 'backup': Path.CCPN_BACKUP_SUFFIX}
@@ -212,299 +214,300 @@ def loadProject(path:str, projectName:str=None, askFile:"function"=None,
   Throws an IOError if there is an I/O error.
   Throws an ApiError if there is an API exception.
   """
-
-  from ccpnmodel.ccpncore.memops.format.xml import XmlIO
-
-  def isGeneralDataWriteable(generalDataRep):
-    ppath = generalDataRep.url.path
-    return commonUtil.isWindowsOS() or os.access(ppath, os.W_OK|os.X_OK)
-
-  def isGeneralDataOk(proj):
-    if suppressGeneralDataDir:
-      return True
-    generalDataRep = proj.findFirstRepository(name='generalData')
-    if generalDataRep:
-      return isGeneralDataWriteable(generalDataRep)
-    return True
-
-  path = Path.normalisePath(path, makeAbsolute=True)
-
-  # Copies V2 projects to V3-compliant location, does some path clean-up and returns new path
-  path = copyV2ToV3Location(path)
-
-  debugMessages = []
-  infoMessages = []
-
-  # check if path exists and is directory
-  if not os.path.exists(path):
-    raise IOError('path "%s" does not exist' % path)
-  if not os.path.isdir(path):
-    raise IOError('path "%s" is not a directory' % path)
-
-  projectFile = ApiPath.getProjectFile(path, projectName)
-
-  if projectName:
-    # projectName was specified so projectFile better exist
-    if not os.path.exists(projectFile):
-      raise IOError('project file "%s" does not exist' % projectFile)
-  else:
-    # projectName was not specified so default projectFile might not exist
-    if not os.path.exists(projectFile):
-      projectFiles = ApiPath.getPossibleProjectFiles(path)
-
-      if len(projectFiles) == 0:
-        raise IOError('"%s" contains no project file' % path)
-      elif len(projectFiles) == 1:
-        projectFile = projectFiles[0]
-      elif askFile:
-        projectFile = askFile('Select project file', 'Select project file',
-                              initial_value=projectFiles[0])
-        if not projectFile: # cancelled
-          raise IOError('Cancelled')
-      else:
-        raise IOError('"%s" contains %d project files, not sure which to use' % (path,
-                                                                                 len(projectFiles)))
-
-    # TBD: should projectName be based on projectFile or on path???
-    # the way it is set here do not need to change project.name
-    # but if you used the path then you would need to change it
-    projectName = ApiPath.getTopObjIdFromFileName(projectFile)
-
-  # doing the loadProject twice has a bit of an overhead, but not much
-
-  try:
-    # below assumes TopObjects exist where stated, so might fail
-    project = XmlIO.loadProject(path, projectName, partialLoad=False)
-
-  except:
-    debugMessages.append("First loading attempt failed - compatibility problem?")
-    project = None
-
-  if project is not None and (not ApiPath.areAllTopObjectsPresent(project) or
-      not isGeneralDataOk(project)):
-    # if not all loaded (shell) TopObjects can be found, try again
-    project = None
-    debugMessages.append("Some files wer not found - project may have moved.")
-
-  if project is None:
-    debugMessages.append("Re-trying load, skipping cached TopObjects:")
-    project = XmlIO.loadProject(path, projectName, partialLoad=True)
-
-  # try and fix project repository path, if needed
-  packageLocator = project.packageLocator
-  repositories = packageLocator.repositories
-  for repository in repositories:
-    if repository.url.path == path:
-      oldPath = path
-      break
-  else:
-    # change first repository path to point to this one, and also change backup
-    repository = repositories[0]
-    oldPath = repository.url.path
-    infoMessages.append('Project file has moved; adjusting ...')
-    repository.url = Implementation.Url(path=path)
-    # Necessary because activeRepositories are not set right
-    # if file names do not match:
-    project.__dict__['activeRepositories'].append(repository)
-
-  projectRepository = repository
-
-  # check backup path
-  backupRepository = project.findFirstRepository(name="backup")
-  if backupRepository:
-    backupUrl = backupRepository.url
-    oldBackupPath = removeCcpnDirectorySuffix(backupUrl.path)
-    newBackupPath = removeCcpnDirectorySuffix(path) + Path.CCPN_BACKUP_SUFFIX
-    oldPathPrefix = removeCcpnDirectorySuffix(oldPath)
-    if oldBackupPath.startswith(oldPathPrefix): # hopefully true
-      if path != oldPath:
-        oldBackupPath = addCcpnDirectorySuffix(oldBackupPath)
-        newBackupPath = addCcpnDirectorySuffix(newBackupPath)
-        infoMessages.append('Backup changed to "%s"' % (newBackupPath))
-        backupRepository.url = Implementation.Url(path=newBackupPath)
-    else:
-      oldBackupPath = addCcpnDirectorySuffix(oldBackupPath)
-      if not os.path.exists(oldBackupPath):
-        newBackupPath = addCcpnDirectorySuffix(newBackupPath)
-        infoMessages.append('Backup changed to "%s"' % (newBackupPath))
-        backupRepository.url = Implementation.Url(path=newBackupPath)
-
-  # check if project repository is called 'userData'
-  if projectRepository.name != 'userData':
-    infoMessages.append('Project has non-standard repository name "%s"' %
-                           projectRepository.name)
-
-  # repoint dataStores that are in same directory as project
-  # (but only if old path does not exist and new one does)
-  if path != oldPath:
-    oldDirectory = os.path.dirname(oldPath)
-    newDirectory = os.path.dirname(path)
-    for dataLocationStore in project.dataLocationStores:
-      for dataStore in dataLocationStore.dataStores:
-        fullPath = dataStore.fullPath
-        if not os.path.exists(fullPath):
-          dataUrl = dataStore.dataUrl
-          dataLocation = dataUrl.url.dataLocation
-          if (dataLocation == oldDirectory or
-              (dataLocation.startswith(oldDirectory) and dataLocation[len(oldDirectory)] ==
-                Path.dirsep)):
-            newDataUrlPath = newDirectory + dataLocation[len(oldDirectory):]
-            newPath = Path.joinPath(newDataUrlPath, dataStore.path)
-            if os.path.exists(newPath):
-              infoMessages.append('Data "%s": changed path to "%s"' %
-                                  (dataStore.dataLocationStore.name, newDataUrlPath))
-              dataUrl.url = dataUrl.url.clone(path=newDataUrlPath)
-
-  # change refData to current one if need be
-  refDataRepository = project.findFirstRepository(name='refData')
-  if refDataRepository:
-    oldPath = refDataRepository.url.path
-    newPath = Path.joinPath(Path.getPathToImport('ccpnmodel'), 'data')
-    if newPath != oldPath:
-      debugMessages.append('refData has been changed from "%s" to "%s"' % (oldPath, newPath))
-      refDataRepository.url = Implementation.Url(path=newPath)
-  else:
-    debugMessages.append('Project has no repository with name "refData"')
-
-  # change generalData to current one if need be
-  generalDataRepository = project.findFirstRepository(name='generalData')
-  if generalDataRepository and not suppressGeneralDataDir:
-    oldPath = generalDataRepository.url.path
-    if not os.path.exists(oldPath) or not isGeneralDataWriteable(generalDataRepository):
-      newPath = Path.normalisePath(os.path.expanduser('~/.ccpn/data'))
-      if not os.path.exists(newPath):
-        os.makedirs(newPath)
-      debugMessages.append('generalData has been changed from "%s" to "%s"' % (oldPath, newPath))
-      generalDataRepository.url = Implementation.Url(path=newPath)
-
-  # check other repository paths
-  for repository in project.repositories:
-    if repository not in (projectRepository, refDataRepository, backupRepository, generalDataRepository):
-      oldPath = repository.url.path
-      if not repository.stored:
-        # title = 'Repository being deleted'
-        # msg = 'Repository "%s" with path "%s" has no packageLocators, deleting' % (repository.name, oldPath)
-        repository.delete()
-      elif not os.path.exists(oldPath):
-
-        msg = 'Repository "%s" path "%s" does not exist' % (repository.name, oldPath)
-        debugMessages.append(msg)
-
-        debugMessages.append('List of packageLocators for repository "%s":' % repository.name)
-        for packageLocator in repository.stored:
-          debugMessages.append('  %s' % packageLocator.targetName)
-
-        if askDir:
-          title = 'Repository path does not exist'
-          newPath = askDir(title, msg + ': enter new path', initial_value=oldPath)
-          while newPath and not os.path.exists(newPath):
-            msg = 'Path "%s" does not exist' % newPath
-            newPath = askDir(title, msg + ': enter new path', initial_value=newPath)
-          if newPath:
-            repository.url = Implementation.Url(path=Path.normalisePath(newPath))
-            debugMessages.append("New path set: %s" % newPath)
-          else:
-            debugMessages.append(msg)
-
-  # check and fix dataLocationStores
-  if fixDataStores:
-    dataStores = []
-    for dataLocationStore in project.dataLocationStores:
-      for dataStore in dataLocationStore.dataStores:
-
-        # # We cannot prune these, as it causes them to be loaded out of turn.
-        # # NBNB keep this comment, to remind of the problem
-        # if hasattr(dataStore, 'nmrDataSources') and not dataStore.nmrDataSources:
-        #   debugMessages.append('deleting empty dataStore %s with path %s'
-        #                           % (dataStore, dataStore.fullPath))
-        #   dataStore.delete()
-        # # We do not use these, and if we ever did, who knows what else they might be used for
-        # # elif isinstance(dataStore, MimeTypeDataStore) and not dataStore.nmrDataSourceImages:
-        # #   debugMessages.append('deleting empty dataStore %s with path %s'
-        # #                          % (dataStore, dataStore.fullPath))
-        # #   dataStore.delete()
-        # else:
-        #   dataStores.append(dataStore)
-        dataStores.append(dataStore)
-
-    badDataStores = [dataStore for dataStore in dataStores
-                     if not os.path.exists(dataStore.fullPath)]
-
-    if badDataStores:
-      # find DataUrls involved
-      dataUrls = set(dataStore.dataUrl for dataStore in badDataStores)
-      # NBNB change here to possibly start a directory higher NBNB TBD
-      # NB the following gets you the project directory (the one containing memops/)
-      startDir = project.packageLocator.findFirstRepository().url.dataLocation
-
-      for dataUrl in dataUrls:
-        if not dataUrl.dataStores.difference(badDataStores):
-          # all DataStores for this DataUrl are bad
-          # we can make changes without affecting 'good' DataStores
-
-          # Look for an obvious place the data may have moved to
-          dataStores =  dataUrl.sortedDataStores()
-          fullPaths = [dataStore.fullPath for dataStore in dataStores]
-          baseDir, newPaths = Path.suggestFileLocations(fullPaths,startDir=startDir)
-
-          if baseDir is not None:
-            # We have a file location that fits all missing files.
-            # Change dataStores to use it
-            debugMessages.append('resetting data locations to: %s' % baseDir)
-
-            AbstractDataStore.changeDataStoreUrl(dataStores[0], baseDir)
-            for ii,dataStore in enumerate(dataStores):
-              dataStore.path = newPaths[ii]
-
-  # Special hack for moving data of renamed packages on upgrade
-  for newName, oldName in project._movedPackageNames.items():
-    movePackageData(project, newName, oldName)
-      
-  logger = _createLogger(project, applicationName, useFileLogger)
-
-  # initialise standard DataUrls and move dataStores to standard DataUrls where possible.
-  # GWV 5Jan2023: inactivated
-  # _initialiseStandardDataLocationStore(project)
-  # _compressDataLocations(project)
-
-  if debugMessages:
-    # log warnings
-    for msg in debugMessages:
-      logger.debug(msg)
-
-  if infoMessages:
-    # info messages
-    for msg in infoMessages:
-      logger.info(msg)
-
-  # NBNB Hack: do data upgrade for V2-V3transition
-  # TBD FIXME remove for future versions
-  if project._upgradedFromV2:
-    from ccpnmodel.v_3_0_2.upgrade import correctFinalResult
-    correctFinalResult(project)
-    project.checkAllValid()
-
-    # Necessary to avoid having a V2 project inside  V3 directory structure
-    project.saveModified()
+  raise RuntimeError(f'Obsolete: use Project._loadProject to get a valid V3 project')
   #
-  return project
+  # from ccpnmodel.ccpncore.memops.format.xml import XmlIO
+  #
+  # def isGeneralDataWriteable(generalDataRep):
+  #   ppath = generalDataRep.url.path
+  #   return commonUtil.isWindowsOS() or os.access(ppath, os.W_OK|os.X_OK)
+  #
+  # def isGeneralDataOk(proj):
+  #   if suppressGeneralDataDir:
+  #     return True
+  #   generalDataRep = proj.findFirstRepository(name='generalData')
+  #   if generalDataRep:
+  #     return isGeneralDataWriteable(generalDataRep)
+  #   return True
+  #
+  # path = Path.normalisePath(path, makeAbsolute=True)
+  #
+  # # Copies V2 projects to V3-compliant location, does some path clean-up and returns new path
+  # path = copyV2ToV3Location(path)
+  #
+  # debugMessages = []
+  # infoMessages = []
+  #
+  # # check if path exists and is directory
+  # if not os.path.exists(path):
+  #   raise IOError('path "%s" does not exist' % path)
+  # if not os.path.isdir(path):
+  #   raise IOError('path "%s" is not a directory' % path)
+  #
+  # projectFile = ApiPath.getProjectFile(path, projectName)
+  #
+  # if projectName:
+  #   # projectName was specified so projectFile better exist
+  #   if not os.path.exists(projectFile):
+  #     raise IOError('project file "%s" does not exist' % projectFile)
+  # else:
+  #   # projectName was not specified so default projectFile might not exist
+  #   if not os.path.exists(projectFile):
+  #     projectFiles = ApiPath.getPossibleProjectFiles(path)
+  #
+  #     if len(projectFiles) == 0:
+  #       raise IOError('"%s" contains no project file' % path)
+  #     elif len(projectFiles) == 1:
+  #       projectFile = projectFiles[0]
+  #     elif askFile:
+  #       projectFile = askFile('Select project file', 'Select project file',
+  #                             initial_value=projectFiles[0])
+  #       if not projectFile: # cancelled
+  #         raise IOError('Cancelled')
+  #     else:
+  #       raise IOError('"%s" contains %d project files, not sure which to use' % (path,
+  #                                                                                len(projectFiles)))
+  #
+  #   # TBD: should projectName be based on projectFile or on path???
+  #   # the way it is set here do not need to change project.name
+  #   # but if you used the path then you would need to change it
+  #   projectName = ApiPath.getTopObjIdFromFileName(projectFile)
+  #
+  # # doing the loadProject twice has a bit of an overhead, but not much
+  #
+  # try:
+  #   # below assumes TopObjects exist where stated, so might fail
+  #   project = XmlIO.loadProject(path, projectName, partialLoad=False)
+  #
+  # except:
+  #   debugMessages.append("First loading attempt failed - compatibility problem?")
+  #   project = None
+  #
+  # if project is not None and (not ApiPath.areAllTopObjectsPresent(project) or
+  #     not isGeneralDataOk(project)):
+  #   # if not all loaded (shell) TopObjects can be found, try again
+  #   project = None
+  #   debugMessages.append("Some files wer not found - project may have moved.")
+  #
+  # if project is None:
+  #   debugMessages.append("Re-trying load, skipping cached TopObjects:")
+  #   project = XmlIO.loadProject(path, projectName, partialLoad=True)
+  #
+  # # try and fix project repository path, if needed
+  # packageLocator = project.packageLocator
+  # repositories = packageLocator.repositories
+  # for repository in repositories:
+  #   if repository.url.path == path:
+  #     oldPath = path
+  #     break
+  # else:
+  #   # change first repository path to point to this one, and also change backup
+  #   repository = repositories[0]
+  #   oldPath = repository.url.path
+  #   infoMessages.append('Project file has moved; adjusting ...')
+  #   repository.url = Implementation.Url(path=path)
+  #   # Necessary because activeRepositories are not set right
+  #   # if file names do not match:
+  #   project.__dict__['activeRepositories'].append(repository)
+  #
+  # projectRepository = repository
+  #
+  # # check backup path
+  # backupRepository = project.findFirstRepository(name="backup")
+  # if backupRepository:
+  #   backupUrl = backupRepository.url
+  #   oldBackupPath = removeCcpnDirectorySuffix(backupUrl.path)
+  #   newBackupPath = removeCcpnDirectorySuffix(path) + Path.CCPN_BACKUP_SUFFIX
+  #   oldPathPrefix = removeCcpnDirectorySuffix(oldPath)
+  #   if oldBackupPath.startswith(oldPathPrefix): # hopefully true
+  #     if path != oldPath:
+  #       oldBackupPath = addCcpnDirectorySuffix(oldBackupPath)
+  #       newBackupPath = addCcpnDirectorySuffix(newBackupPath)
+  #       infoMessages.append('Backup changed to "%s"' % (newBackupPath))
+  #       backupRepository.url = Implementation.Url(path=newBackupPath)
+  #   else:
+  #     oldBackupPath = addCcpnDirectorySuffix(oldBackupPath)
+  #     if not os.path.exists(oldBackupPath):
+  #       newBackupPath = addCcpnDirectorySuffix(newBackupPath)
+  #       infoMessages.append('Backup changed to "%s"' % (newBackupPath))
+  #       backupRepository.url = Implementation.Url(path=newBackupPath)
+  #
+  # # check if project repository is called 'userData'
+  # if projectRepository.name != 'userData':
+  #   infoMessages.append('Project has non-standard repository name "%s"' %
+  #                          projectRepository.name)
+  #
+  # # repoint dataStores that are in same directory as project
+  # # (but only if old path does not exist and new one does)
+  # if path != oldPath:
+  #   oldDirectory = os.path.dirname(oldPath)
+  #   newDirectory = os.path.dirname(path)
+  #   for dataLocationStore in project.dataLocationStores:
+  #     for dataStore in dataLocationStore.dataStores:
+  #       fullPath = dataStore.fullPath
+  #       if not os.path.exists(fullPath):
+  #         dataUrl = dataStore.dataUrl
+  #         dataLocation = dataUrl.url.dataLocation
+  #         if (dataLocation == oldDirectory or
+  #             (dataLocation.startswith(oldDirectory) and dataLocation[len(oldDirectory)] ==
+  #               Path.dirsep)):
+  #           newDataUrlPath = newDirectory + dataLocation[len(oldDirectory):]
+  #           newPath = Path.joinPath(newDataUrlPath, dataStore.path)
+  #           if os.path.exists(newPath):
+  #             infoMessages.append('Data "%s": changed path to "%s"' %
+  #                                 (dataStore.dataLocationStore.name, newDataUrlPath))
+  #             dataUrl.url = dataUrl.url.clone(path=newDataUrlPath)
+  #
+  # # change refData to current one if need be
+  # refDataRepository = project.findFirstRepository(name='refData')
+  # if refDataRepository:
+  #   oldPath = refDataRepository.url.path
+  #   newPath = Path.joinPath(Path.getPathToImport('ccpnmodel'), 'data')
+  #   if newPath != oldPath:
+  #     debugMessages.append('refData has been changed from "%s" to "%s"' % (oldPath, newPath))
+  #     refDataRepository.url = Implementation.Url(path=newPath)
+  # else:
+  #   debugMessages.append('Project has no repository with name "refData"')
+  #
+  # # change generalData to current one if need be
+  # generalDataRepository = project.findFirstRepository(name='generalData')
+  # if generalDataRepository and not suppressGeneralDataDir:
+  #   oldPath = generalDataRepository.url.path
+  #   if not os.path.exists(oldPath) or not isGeneralDataWriteable(generalDataRepository):
+  #     newPath = Path.normalisePath(os.path.expanduser('~/.ccpn/data'))
+  #     if not os.path.exists(newPath):
+  #       os.makedirs(newPath)
+  #     debugMessages.append('generalData has been changed from "%s" to "%s"' % (oldPath, newPath))
+  #     generalDataRepository.url = Implementation.Url(path=newPath)
+  #
+  # # check other repository paths
+  # for repository in project.repositories:
+  #   if repository not in (projectRepository, refDataRepository, backupRepository, generalDataRepository):
+  #     oldPath = repository.url.path
+  #     if not repository.stored:
+  #       # title = 'Repository being deleted'
+  #       # msg = 'Repository "%s" with path "%s" has no packageLocators, deleting' % (repository.name, oldPath)
+  #       repository.delete()
+  #     elif not os.path.exists(oldPath):
+  #
+  #       msg = 'Repository "%s" path "%s" does not exist' % (repository.name, oldPath)
+  #       debugMessages.append(msg)
+  #
+  #       debugMessages.append('List of packageLocators for repository "%s":' % repository.name)
+  #       for packageLocator in repository.stored:
+  #         debugMessages.append('  %s' % packageLocator.targetName)
+  #
+  #       if askDir:
+  #         title = 'Repository path does not exist'
+  #         newPath = askDir(title, msg + ': enter new path', initial_value=oldPath)
+  #         while newPath and not os.path.exists(newPath):
+  #           msg = 'Path "%s" does not exist' % newPath
+  #           newPath = askDir(title, msg + ': enter new path', initial_value=newPath)
+  #         if newPath:
+  #           repository.url = Implementation.Url(path=Path.normalisePath(newPath))
+  #           debugMessages.append("New path set: %s" % newPath)
+  #         else:
+  #           debugMessages.append(msg)
+  #
+  # # check and fix dataLocationStores
+  # if fixDataStores:
+  #   dataStores = []
+  #   for dataLocationStore in project.dataLocationStores:
+  #     for dataStore in dataLocationStore.dataStores:
+  #
+  #       # # We cannot prune these, as it causes them to be loaded out of turn.
+  #       # # NBNB keep this comment, to remind of the problem
+  #       # if hasattr(dataStore, 'nmrDataSources') and not dataStore.nmrDataSources:
+  #       #   debugMessages.append('deleting empty dataStore %s with path %s'
+  #       #                           % (dataStore, dataStore.fullPath))
+  #       #   dataStore.delete()
+  #       # # We do not use these, and if we ever did, who knows what else they might be used for
+  #       # # elif isinstance(dataStore, MimeTypeDataStore) and not dataStore.nmrDataSourceImages:
+  #       # #   debugMessages.append('deleting empty dataStore %s with path %s'
+  #       # #                          % (dataStore, dataStore.fullPath))
+  #       # #   dataStore.delete()
+  #       # else:
+  #       #   dataStores.append(dataStore)
+  #       dataStores.append(dataStore)
+  #
+  #   badDataStores = [dataStore for dataStore in dataStores
+  #                    if not os.path.exists(dataStore.fullPath)]
+  #
+  #   if badDataStores:
+  #     # find DataUrls involved
+  #     dataUrls = set(dataStore.dataUrl for dataStore in badDataStores)
+  #     # NBNB change here to possibly start a directory higher NBNB TBD
+  #     # NB the following gets you the project directory (the one containing memops/)
+  #     startDir = project.packageLocator.findFirstRepository().url.dataLocation
+  #
+  #     for dataUrl in dataUrls:
+  #       if not dataUrl.dataStores.difference(badDataStores):
+  #         # all DataStores for this DataUrl are bad
+  #         # we can make changes without affecting 'good' DataStores
+  #
+  #         # Look for an obvious place the data may have moved to
+  #         dataStores =  dataUrl.sortedDataStores()
+  #         fullPaths = [dataStore.fullPath for dataStore in dataStores]
+  #         baseDir, newPaths = Path.suggestFileLocations(fullPaths,startDir=startDir)
+  #
+  #         if baseDir is not None:
+  #           # We have a file location that fits all missing files.
+  #           # Change dataStores to use it
+  #           debugMessages.append('resetting data locations to: %s' % baseDir)
+  #
+  #           AbstractDataStore.changeDataStoreUrl(dataStores[0], baseDir)
+  #           for ii,dataStore in enumerate(dataStores):
+  #             dataStore.path = newPaths[ii]
+  #
+  # # Special hack for moving data of renamed packages on upgrade
+  # for newName, oldName in project._movedPackageNames.items():
+  #   movePackageData(project, newName, oldName)
+  #
+  # logger = _createLogger(project, applicationName, useFileLogger)
+  #
+  # # initialise standard DataUrls and move dataStores to standard DataUrls where possible.
+  # # GWV 5Jan2023: inactivated
+  # # _initialiseStandardDataLocationStore(project)
+  # # _compressDataLocations(project)
+  #
+  # if debugMessages:
+  #   # log warnings
+  #   for msg in debugMessages:
+  #     logger.debug(msg)
+  #
+  # if infoMessages:
+  #   # info messages
+  #   for msg in infoMessages:
+  #     logger.info(msg)
+  #
+  # # NBNB Hack: do data upgrade for V2-V3transition
+  # # TBD FIXME remove for future versions
+  # if project._upgradedFromV2:
+  #   from ccpnmodel.v_3_0_2.upgrade import correctFinalResult
+  #   correctFinalResult(project)
+  #   project.checkAllValid()
+  #
+  #   # Necessary to avoid having a V2 project inside  V3 directory structure
+  #   project.saveModified()
+  # #
+  # return project
 
-def cleanupProject(project):
-  """Clean up project preparatory to closing (close log handlers etc.)"""
+# def cleanupProject(project):
+#   """Clean up project preparatory to closing (close log handlers etc.)"""
+#
+#   # clear log handlers before deleting
+#   _clearLogHandlers(project)
+#
+#   # # delete temporary project directory, if there is one
+#   # deleteTemporaryDirectory(project)
 
-  # clear log handlers before deleting
-  _clearLogHandlers(project)
 
-  # # delete temporary project directory, if there is one
-  # deleteTemporaryDirectory(project)
-
-
-def _clearLogHandlers(project):
-  """clear all log handlers attached to the project"""
-  if hasattr(project, '_logger'):
-    logger = project._logger
-    for handler in logger.handlers[:]:
-      logger.removeHandler(handler)
+# def _clearLogHandlers(project):
+#   """clear all log handlers attached to the project"""
+#   if hasattr(project, '_logger'):
+#     logger = project._logger
+#     for handler in logger.handlers[:]:
+#       logger.removeHandler(handler)
 
 
 # def _cleanupTemporaryLogging(project):
@@ -529,26 +532,25 @@ def _clearLogHandlers(project):
 #     del project._temporaryDirectory
 
 
-def _checkProjectName(name, correctName=True):
-    """Checks name
-
-    :param name: name to be checked
-    :param correctName: flag to correct
-    :return: name (optionally corrected) or None
-    """
-    newName = re.sub('[^0-9a-zA-Z]+', '_', name)
-    if name != newName:
-        if not correctName:
-            return None
-        Logging.getLogger().warning(f'Subsituting non-alpha-numeric characters; newName = "{newName}" (api-model limitation!)')
-
-    #TODO: do we still have this limitation?
-    if len(newName) > _MAX_PROJECT_NAME_LENGTH:
-        if not correctName:
-            return None
-        Logging.getLogger().warning(f'Truncating "{newName}" to 32 characters (api-model limitation!)')
-        newName = newName[0:32]
-    return newName
+# def _checkProjectName(name, correctName=True):
+#     """Checks name
+#
+#     :param name: name to be checked
+#     :param correctName: flag to correct
+#     :return: name (optionally corrected) or None
+#     """
+#     newName = re.sub('[^0-9a-zA-Z]+', '_', name)
+#     if name != newName:
+#         if not correctName:
+#             return None
+#         Logging.getLogger().warning(f'Subsituting non-alpha-numeric characters; newName = "{newName}" (api-model limitation!)')
+#
+#     if len(newName) > _MAX_PROJECT_NAME_LENGTH:
+#         if not correctName:
+#             return None
+#         Logging.getLogger().warning(f'Truncating "{newName}" to 32 characters (api-model limitation!)')
+#         newName = newName[0:32]
+#     return newName
 
 
 def saveProject(project, newPath=None, changeBackup=True,
@@ -556,308 +558,311 @@ def saveProject(project, newPath=None, changeBackup=True,
                 checkValid=False, changeDataLocations=False,
                 useFileLogger:bool=True) -> bool:
   """
-  Save the userData for a project to a location given by newPath (the url.path
-  of the userData repository) if set, or the existing location if not.
-  Return True if save succeeded otherwise return False (or throw error)
-
-  NB Changes to project in the function can NOT be undone, but previous contents of the undo
-  queue are left active, so you can undo backwards.
-
-  If userData does not exist then throws IOError.
-  If newPath is not specified then it is set to oldPath.
-  If changeBackup, then also changes backup URL path for project.
-  If createFallback, then makes copy of existing modified topObjects
-  files (in newPath, not oldPath) before doing save::
-
-    If newPath != oldPath and newPath exists (either as file or as directory):
-      If overwriteExisting:
-        Delete the newPath.
-      Else if showYesNo:
-        Ask the user if it is ok to delete the newPath
-        If yes, delete.  If no, return without saving.
-      Else:
-        Raise an IOError
-    Elif newProjectName != oldProjectName and there exists corresponding path (file/directory):
-      If overwriteExisting:
-        Delete the path.
-      Else if showYesNo:
-        Ask the user if it is ok to delete the path.
-        If yes, delete.  If no, return without saving.
-      Else:
-        Raise an IOError
-    If checkValid then does checkAllValid on project
-    If changeDataLocations then copy to project directory
-    If there is no exception or early return then at end userData is pointing to newPath.
-    Return True if save done, False if not (unless there is an exception)
+  Obsolete
   """
-  
-  undo = project._undo
-  if undo is not None:
-    # TODO NBNB This should be put in a proper try-except block to avoid
-    # errors preventing reset
-    undo.increaseBlocking()
-
-  logger = project._logger
-
-  # check project valid (so don't save an obviously invalid project)
-  if checkValid:
-    project.checkAllValid()
-
-  # only want to change path for userData
-  userData = project.findFirstRepository(name='userData')
-  if not userData:
-    raise IOError('Problem: userData not found')
-
-  oldPath = userData.url.path
-
-  if newPath:
-    # normalise newPath
-    newPath = Path.normalisePath(newPath, makeAbsolute=True)
-    newPath = addCcpnDirectorySuffix(newPath)
-  else:
-    # NB this ensures that if we are going from V2 to V3 it will save in a new place
-    newPath = addCcpnDirectorySuffix(oldPath)
-    if newPath != oldPath:
-      project._logger.info("Project has been upgraded - saved in new location:  %s "
-                           % os.path.basename(newPath))
-
-  # set newProjectName
-  oldProjectName = project.name
-  if newPath == oldPath:
-    newProjectName = oldProjectName
-  else:
-    newProjectName = os.path.basename(newPath)
-
-  newProjectName = removeCcpnDirectorySuffix(newProjectName)
-
-  # below is because of data model limit
-  newProjectName = newProjectName[:32]
-
-  if newPath != oldPath:
-    if absentOrRemoved(newPath, overwriteExisting):
-      upDir = os.path.dirname(newPath)
-      if not os.path.exists(upDir):
-        os.makedirs(upDir)
-      if newProjectName != oldProjectName:
-        _renameProject(project, newProjectName)
-        logger.info('Renamed project %s to %s' % (oldProjectName, newProjectName))
-    else:
-      if undo is not None:
-        undo.decreaseBlocking()
-      logger = _createLogger(project, useFileLogger=useFileLogger)
-      logger.warning("Aborting Project.save - new target path already exists: %s" % newPath)
-      return False
-
-    # check if any topObject activeRepository is not either of above
-    refData = project.findFirstRepository(name='refData')
-    genData = project.findFirstRepository(name='generalData')
-    topObjects = []
-    repositories = set()
-    for topObject in project.topObjects:
-      repository = topObject.findFirstActiveRepository()
-      if repository and repository not in (userData, refData, genData):
-        topObjects.append(topObject)
-        repositories.add(repository)
-    if topObjects:
-      logger.warning('TopObjects %s, in repositories %s, being left in original locations'
-                     % (topObjects, repositories))
-
-  oldUrl = userData.url
-  if changeBackup:
-    # change project backup url to point to new path
-    backupRepository = project.findFirstRepository(name="backup")
-    if backupRepository:
-      oldBackupUrl = backupRepository.url
-    else:
-      changeBackup = False
-
-  try:
-    # copy userData files over
-    if newPath != oldPath:
-      # if os.path.exists(oldPath):  # only copy if this is a directory
-      if os.path.isdir(oldPath):
-        # just copy everything from oldPath to newPath
-        logger.info('Copying directory %s to %s' % (oldPath, newPath))
-        shutil.copytree(oldPath, newPath)
-
-        # but need to remove all implementation files
-        implPath = ApiPath.getImplementationDirectory(newPath)
-        #implPath = pathImplDirectory(newPath)
-        Path.deletePath(implPath)
-
-        # and need to repoint dataUrl's that were copied over
-        oldPathP = oldPath + '/'
-        for dataLocationStore in project.dataLocationStores:
-          for dataStore in dataLocationStore.dataStores:
-            oldDataPath = dataStore.fullPath
-            if oldDataPath.startswith(oldPathP):
-              dataUrl = dataStore.dataUrl
-              oldDataUrlPath = dataUrl.url.dataLocation
-              if oldDataUrlPath.startswith(oldPathP): # normally true
-                newDataUrlPath = newPath + oldDataUrlPath[len(oldPath):]
-                dataUrl.url = Implementation.Url(path=newDataUrlPath)
-              else: # path split awkwardly between absolute and relative
-                newDataUrlPath = newPath
-                dataUrl.url = Implementation.Url(path=newDataUrlPath)
-                dataStore.path = oldDataPath[len(oldPath):]
-
-      # change userData url to point to new path
-      userData.url = Implementation.Url(path=newPath)
-      # above will set project.isModified = True
-
-      if changeBackup:
-        # change project backup repository url to point to new path
-        path = removeCcpnDirectorySuffix(newPath)
-        backupRepository.url = Implementation.Url(path=path+Path.CCPN_BACKUP_SUFFIX+CCPN_DIRECTORY_SUFFIX)
-
-    # change project name
-    if newProjectName != oldProjectName:
-      if not project.isModified: # if it isModified it will be saved below
-        if createFallback:
-          createTopObjectFallback(project)
-        project.save()
-
-    # create fallbacks and keep track of modified topObjects
-    modifiedTopObjects = []
-    if createFallback:
-      for topObject in (project,)+tuple(project.topObjects):
-        if not topObject.isDeleted and topObject.isModified:
-          createTopObjectFallback(topObject)
-          modifiedTopObjects.append(topObject)
-
-    if changeDataLocations:
-      dataLocationStores = project.sortedDataLocationStores()
-
-      userRepository = project.findFirstRepository(name='userData')
-      userPath = userRepository.url.dataLocation
-      # 2010 Aug 11: remove data directory from path
-      #dataPath = joinPath(userPath, 'data')
-      dataPath = userPath
-
-      # 2010 Aug 11: change name
-      #dataStorePrefix = 'dataStore'
-      dataStorePrefix = 'spectra'
-      if os.path.exists(dataPath):
-        files = [xx for xx in os.listdir(dataPath) if xx.startswith(dataStorePrefix)]
-        offset = len(files)
-      else:
-        offset = 0
-
-      copyingList = []
-      dataUrlDict = {}
-      for dataLocationStore in dataLocationStores:
-        for dataStore in dataLocationStore.sortedDataStores():
-
-          # wb104: 24 Mar 2010: below check is a complete kludge
-          # we should check whether dataStore is instance of
-          # NumericMatrix, etc., but those are in ccp so should
-          # not be imported here
-          # in any case, there is no proper way to find out if
-          # a dataStore is used without explicit knowledge of class
-          knt = 0
-          # hicard = 1
-          for attr in ('nmrDataSourceImage',):
-            if hasattr(dataStore, attr):
-              if getattr(dataStore, attr):
-                knt += 1
-          # hicard > 1
-          for attr in ('externalDatas', 'nmrDataSources'):
-            if hasattr(dataStore, attr):
-              knt += len(getattr(dataStore, attr))
-          if knt == 0:
-            continue
-
-          oldFullPath = dataStore.fullPath
-          if not oldFullPath.startswith(userPath+'/'):
-            # first figure out new dataUrl path
-            dataUrl = dataStore.dataUrl
-            oldPath = dataUrl.url.dataLocation
-            if dataUrl in dataUrlDict:
-              newUrl = dataUrlDict[dataUrl]
-            else:
-              offset += 1
-              newUrlPath = '%s%d' % (dataStorePrefix, offset)
-              newUrlPath = Path.joinPath(dataPath, newUrlPath)
-              newUrl = dataUrlDict[dataUrl] = Implementation.Url(path=newUrlPath)
-            # then add to list to copy over if original data exists
-            if os.path.exists(oldFullPath):
-              newFullPath = Path.joinPath(newUrl.dataLocation, dataStore.path)
-              copyingList.append((oldFullPath, newFullPath))
-
-      # now copy data files over
-      nfilesToCopy = len(copyingList)
-      for n, (oldFullPath, newFullPath) in enumerate(copyingList):
-        dirName = os.path.dirname(newFullPath)
-        if not os.path.exists(dirName):
-          os.makedirs(dirName)
-        logger.warning('Copying file %s to %s (%d of %d)'
-                       % (oldFullPath, newFullPath, n+1, nfilesToCopy))
-        shutil.copy(oldFullPath, newFullPath)
-
-      # finally change dataUrl paths
-      for dataUrl in dataUrlDict:
-        dataUrl.url = dataUrlDict[dataUrl]
-
-    # save modifications
-    # change way doing save in case exception is thrown
-    if createFallback:
-      for topObject in modifiedTopObjects:
-        try:
-          topObject.save()
-        except:
-          location = ApiPath.getTopObjectPath(topObject)
-          logger.warning('Exception working on topObject %s, file %s' % (topObject, location))
-          raise
-      # be safe and do below in case new modifications after
-      # modifiedTopObjects has been created
-      project.saveModified()
-    else:
-      project.saveModified()
-
-    if not commonUtil.isWindowsOS():
-      os.system('touch "%s"' % newPath)  # so that user can see which are most recent
-
-    badTopObjects = []
-    for topObject in modifiedTopObjects:
-      if not checkFileIntegrity(topObject):
-        badTopObjects.append(topObject)
-
-    if badTopObjects:
-      logger.warning(
-        'Incomplete save - one or more files did not save completely, you should check them:')
-      for topObject in badTopObjects:
-        logger.warning("Bad save: %s - %s" % (topObject, ApiPath.getTopObjectPath(topObject)))
-      result = False
-    else:
-      result = True
-
-  except:
-    # saveModified failed so revert to old values
-    result = None
-    if newProjectName != oldProjectName:
-      project.__dict__['name'] = oldProjectName  # TBD: for now name is frozen so change this way
-    print("WARNING - error saving. Save did not complete")
-    if newPath != oldPath:
-      userData.url = oldUrl
-      if changeBackup:
-        backupRepository.url = oldBackupUrl
-      Path.deletePath(newPath)
-    raise
-
-  finally:
-    if undo is not None:
-      undo.decreaseBlocking()
-  
-  if newPath != oldPath:
-    # create a new logger if the path has changed
-    logger = _createLogger(project, useFileLogger=useFileLogger)
-
-  # if result and (newProjectName != oldProjectName or
-  #                  removeCcpnDirectorySuffix(newPath) != removeCcpnDirectorySuffix(oldPath)):
-  #   # save in newlocation succeeded - remove temporary directories
-  #   deleteTemporaryDirectory(project)
-
-  return result
+  # """
+  # Save the userData for a project to a location given by newPath (the url.path
+  # of the userData repository) if set, or the existing location if not.
+  # Return True if save succeeded otherwise return False (or throw error)
+  #
+  # NB Changes to project in the function can NOT be undone, but previous contents of the undo
+  # queue are left active, so you can undo backwards.
+  #
+  # If userData does not exist then throws IOError.
+  # If newPath is not specified then it is set to oldPath.
+  # If changeBackup, then also changes backup URL path for project.
+  # If createFallback, then makes copy of existing modified topObjects
+  # files (in newPath, not oldPath) before doing save::
+  #
+  #   If newPath != oldPath and newPath exists (either as file or as directory):
+  #     If overwriteExisting:
+  #       Delete the newPath.
+  #     Else if showYesNo:
+  #       Ask the user if it is ok to delete the newPath
+  #       If yes, delete.  If no, return without saving.
+  #     Else:
+  #       Raise an IOError
+  #   Elif newProjectName != oldProjectName and there exists corresponding path (file/directory):
+  #     If overwriteExisting:
+  #       Delete the path.
+  #     Else if showYesNo:
+  #       Ask the user if it is ok to delete the path.
+  #       If yes, delete.  If no, return without saving.
+  #     Else:
+  #       Raise an IOError
+  #   If checkValid then does checkAllValid on project
+  #   If changeDataLocations then copy to project directory
+  #   If there is no exception or early return then at end userData is pointing to newPath.
+  #   Return True if save done, False if not (unless there is an exception)
+  # """
+  #
+  # undo = project._undo
+  # if undo is not None:
+  #   # TODO NBNB This should be put in a proper try-except block to avoid
+  #   # errors preventing reset
+  #   undo.increaseBlocking()
+  #
+  # logger = project._logger
+  #
+  # # check project valid (so don't save an obviously invalid project)
+  # if checkValid:
+  #   project.checkAllValid()
+  #
+  # # only want to change path for userData
+  # userData = project.findFirstRepository(name='userData')
+  # if not userData:
+  #   raise IOError('Problem: userData not found')
+  #
+  # oldPath = userData.url.path
+  #
+  # if newPath:
+  #   # normalise newPath
+  #   newPath = Path.normalisePath(newPath, makeAbsolute=True)
+  #   newPath = addCcpnDirectorySuffix(newPath)
+  # else:
+  #   # NB this ensures that if we are going from V2 to V3 it will save in a new place
+  #   newPath = addCcpnDirectorySuffix(oldPath)
+  #   if newPath != oldPath:
+  #     project._logger.info("Project has been upgraded - saved in new location:  %s "
+  #                          % os.path.basename(newPath))
+  #
+  # # set newProjectName
+  # oldProjectName = project.name
+  # if newPath == oldPath:
+  #   newProjectName = oldProjectName
+  # else:
+  #   newProjectName = os.path.basename(newPath)
+  #
+  # newProjectName = removeCcpnDirectorySuffix(newProjectName)
+  #
+  # # below is because of data model limit
+  # newProjectName = newProjectName[:32]
+  #
+  # if newPath != oldPath:
+  #   if absentOrRemoved(newPath, overwriteExisting):
+  #     upDir = os.path.dirname(newPath)
+  #     if not os.path.exists(upDir):
+  #       os.makedirs(upDir)
+  #     if newProjectName != oldProjectName:
+  #       _renameProject(project, newProjectName)
+  #       logger.info('Renamed project %s to %s' % (oldProjectName, newProjectName))
+  #   else:
+  #     if undo is not None:
+  #       undo.decreaseBlocking()
+  #     logger = _createLogger(project, useFileLogger=useFileLogger)
+  #     logger.warning("Aborting Project.save - new target path already exists: %s" % newPath)
+  #     return False
+  #
+  #   # check if any topObject activeRepository is not either of above
+  #   refData = project.findFirstRepository(name='refData')
+  #   genData = project.findFirstRepository(name='generalData')
+  #   topObjects = []
+  #   repositories = set()
+  #   for topObject in project.topObjects:
+  #     repository = topObject.findFirstActiveRepository()
+  #     if repository and repository not in (userData, refData, genData):
+  #       topObjects.append(topObject)
+  #       repositories.add(repository)
+  #   if topObjects:
+  #     logger.warning('TopObjects %s, in repositories %s, being left in original locations'
+  #                    % (topObjects, repositories))
+  #
+  # oldUrl = userData.url
+  # if changeBackup:
+  #   # change project backup url to point to new path
+  #   backupRepository = project.findFirstRepository(name="backup")
+  #   if backupRepository:
+  #     oldBackupUrl = backupRepository.url
+  #   else:
+  #     changeBackup = False
+  #
+  # try:
+  #   # copy userData files over
+  #   if newPath != oldPath:
+  #     # if os.path.exists(oldPath):  # only copy if this is a directory
+  #     if os.path.isdir(oldPath):
+  #       # just copy everything from oldPath to newPath
+  #       logger.info('Copying directory %s to %s' % (oldPath, newPath))
+  #       shutil.copytree(oldPath, newPath)
+  #
+  #       # but need to remove all implementation files
+  #       implPath = ApiPath.getImplementationDirectory(newPath)
+  #       #implPath = pathImplDirectory(newPath)
+  #       Path.deletePath(implPath)
+  #
+  #       # and need to repoint dataUrl's that were copied over
+  #       oldPathP = oldPath + '/'
+  #       for dataLocationStore in project.dataLocationStores:
+  #         for dataStore in dataLocationStore.dataStores:
+  #           oldDataPath = dataStore.fullPath
+  #           if oldDataPath.startswith(oldPathP):
+  #             dataUrl = dataStore.dataUrl
+  #             oldDataUrlPath = dataUrl.url.dataLocation
+  #             if oldDataUrlPath.startswith(oldPathP): # normally true
+  #               newDataUrlPath = newPath + oldDataUrlPath[len(oldPath):]
+  #               dataUrl.url = Implementation.Url(path=newDataUrlPath)
+  #             else: # path split awkwardly between absolute and relative
+  #               newDataUrlPath = newPath
+  #               dataUrl.url = Implementation.Url(path=newDataUrlPath)
+  #               dataStore.path = oldDataPath[len(oldPath):]
+  #
+  #     # change userData url to point to new path
+  #     userData.url = Implementation.Url(path=newPath)
+  #     # above will set project.isModified = True
+  #
+  #     if changeBackup:
+  #       # change project backup repository url to point to new path
+  #       path = removeCcpnDirectorySuffix(newPath)
+  #       backupRepository.url = Implementation.Url(path=path+Path.CCPN_BACKUP_SUFFIX+CCPN_DIRECTORY_SUFFIX)
+  #
+  #   # change project name
+  #   if newProjectName != oldProjectName:
+  #     if not project.isModified: # if it isModified it will be saved below
+  #       if createFallback:
+  #         createTopObjectFallback(project)
+  #       project.save()
+  #
+  #   # create fallbacks and keep track of modified topObjects
+  #   modifiedTopObjects = []
+  #   if createFallback:
+  #     for topObject in (project,)+tuple(project.topObjects):
+  #       if not topObject.isDeleted and topObject.isModified:
+  #         createTopObjectFallback(topObject)
+  #         modifiedTopObjects.append(topObject)
+  #
+  #   if changeDataLocations:
+  #     dataLocationStores = project.sortedDataLocationStores()
+  #
+  #     userRepository = project.findFirstRepository(name='userData')
+  #     userPath = userRepository.url.dataLocation
+  #     # 2010 Aug 11: remove data directory from path
+  #     #dataPath = joinPath(userPath, 'data')
+  #     dataPath = userPath
+  #
+  #     # 2010 Aug 11: change name
+  #     #dataStorePrefix = 'dataStore'
+  #     dataStorePrefix = 'spectra'
+  #     if os.path.exists(dataPath):
+  #       files = [xx for xx in os.listdir(dataPath) if xx.startswith(dataStorePrefix)]
+  #       offset = len(files)
+  #     else:
+  #       offset = 0
+  #
+  #     copyingList = []
+  #     dataUrlDict = {}
+  #     for dataLocationStore in dataLocationStores:
+  #       for dataStore in dataLocationStore.sortedDataStores():
+  #
+  #         # wb104: 24 Mar 2010: below check is a complete kludge
+  #         # we should check whether dataStore is instance of
+  #         # NumericMatrix, etc., but those are in ccp so should
+  #         # not be imported here
+  #         # in any case, there is no proper way to find out if
+  #         # a dataStore is used without explicit knowledge of class
+  #         knt = 0
+  #         # hicard = 1
+  #         for attr in ('nmrDataSourceImage',):
+  #           if hasattr(dataStore, attr):
+  #             if getattr(dataStore, attr):
+  #               knt += 1
+  #         # hicard > 1
+  #         for attr in ('externalDatas', 'nmrDataSources'):
+  #           if hasattr(dataStore, attr):
+  #             knt += len(getattr(dataStore, attr))
+  #         if knt == 0:
+  #           continue
+  #
+  #         oldFullPath = dataStore.fullPath
+  #         if not oldFullPath.startswith(userPath+'/'):
+  #           # first figure out new dataUrl path
+  #           dataUrl = dataStore.dataUrl
+  #           oldPath = dataUrl.url.dataLocation
+  #           if dataUrl in dataUrlDict:
+  #             newUrl = dataUrlDict[dataUrl]
+  #           else:
+  #             offset += 1
+  #             newUrlPath = '%s%d' % (dataStorePrefix, offset)
+  #             newUrlPath = Path.joinPath(dataPath, newUrlPath)
+  #             newUrl = dataUrlDict[dataUrl] = Implementation.Url(path=newUrlPath)
+  #           # then add to list to copy over if original data exists
+  #           if os.path.exists(oldFullPath):
+  #             newFullPath = Path.joinPath(newUrl.dataLocation, dataStore.path)
+  #             copyingList.append((oldFullPath, newFullPath))
+  #
+  #     # now copy data files over
+  #     nfilesToCopy = len(copyingList)
+  #     for n, (oldFullPath, newFullPath) in enumerate(copyingList):
+  #       dirName = os.path.dirname(newFullPath)
+  #       if not os.path.exists(dirName):
+  #         os.makedirs(dirName)
+  #       logger.warning('Copying file %s to %s (%d of %d)'
+  #                      % (oldFullPath, newFullPath, n+1, nfilesToCopy))
+  #       shutil.copy(oldFullPath, newFullPath)
+  #
+  #     # finally change dataUrl paths
+  #     for dataUrl in dataUrlDict:
+  #       dataUrl.url = dataUrlDict[dataUrl]
+  #
+  #   # save modifications
+  #   # change way doing save in case exception is thrown
+  #   if createFallback:
+  #     for topObject in modifiedTopObjects:
+  #       try:
+  #         topObject.save()
+  #       except:
+  #         location = ApiPath.getTopObjectPath(topObject)
+  #         logger.warning('Exception working on topObject %s, file %s' % (topObject, location))
+  #         raise
+  #     # be safe and do below in case new modifications after
+  #     # modifiedTopObjects has been created
+  #     project.saveModified()
+  #   else:
+  #     project.saveModified()
+  #
+  #   if not commonUtil.isWindowsOS():
+  #     os.system('touch "%s"' % newPath)  # so that user can see which are most recent
+  #
+  #   badTopObjects = []
+  #   for topObject in modifiedTopObjects:
+  #     if not checkFileIntegrity(topObject):
+  #       badTopObjects.append(topObject)
+  #
+  #   if badTopObjects:
+  #     logger.warning(
+  #       'Incomplete save - one or more files did not save completely, you should check them:')
+  #     for topObject in badTopObjects:
+  #       logger.warning("Bad save: %s - %s" % (topObject, ApiPath.getTopObjectPath(topObject)))
+  #     result = False
+  #   else:
+  #     result = True
+  #
+  # except:
+  #   # saveModified failed so revert to old values
+  #   result = None
+  #   if newProjectName != oldProjectName:
+  #     project.__dict__['name'] = oldProjectName  # TBD: for now name is frozen so change this way
+  #   print("WARNING - error saving. Save did not complete")
+  #   if newPath != oldPath:
+  #     userData.url = oldUrl
+  #     if changeBackup:
+  #       backupRepository.url = oldBackupUrl
+  #     Path.deletePath(newPath)
+  #   raise
+  #
+  # finally:
+  #   if undo is not None:
+  #     undo.decreaseBlocking()
+  #
+  # if newPath != oldPath:
+  #   # create a new logger if the path has changed
+  #   logger = _createLogger(project, useFileLogger=useFileLogger)
+  #
+  # # if result and (newProjectName != oldProjectName or
+  # #                  removeCcpnDirectorySuffix(newPath) != removeCcpnDirectorySuffix(oldPath)):
+  # #   # save in newlocation succeeded - remove temporary directories
+  # #   deleteTemporaryDirectory(project)
+  #
+  # return result
 
 def checkFileAtPath(path):
   """Check that file on disk ends correctly
@@ -909,39 +914,39 @@ def createTopObjectFallback(topObject):
   shutil.copy(location, backupLocation)
 
 
-def _renameProject(project, newProjectName):
-  """ Rename project.
-  :param project: a api-project instance!
-  :param newProjectName: the new name for the project
-  """
-  oldProjectName = project.name
-  if newProjectName == oldProjectName:
-    return
-
-  if (_newProjectName := _checkProjectName(newProjectName, correctName=False)) is None:
-    # invalid name; should be checked before
-    raise ValueError(f'Invalid project name "{newProjectName}"; check console/log for details')
-
-  undo = project._undo
-  if undo is not None:
-    undo.increaseBlocking()
-
-  logger = Logging.getLogger()
-  logger.debug('Renaming project %s to %s' % (project.name, newProjectName))
-
-  project.override = True # TBD: for now name is frozen so change this way
-
-  try:
-    # below checks for length of name as well
-    project.name = newProjectName
-    project.touch()
-
-  finally:
-    project.override = False
-    if undo is not None:
-      undo.decreaseBlocking()
-      undo.newItem(_renameProject, _renameProject, undoArgs=(project,oldProjectName),
-                   redoArgs=(project, newProjectName))
+# def _renameProject(project, newProjectName):
+#   """ Rename project.
+#   :param project: a api-project instance!
+#   :param newProjectName: the new name for the project
+#   """
+#   oldProjectName = project.name
+#   if newProjectName == oldProjectName:
+#     return
+#
+#   if (_newProjectName := _checkProjectName(newProjectName, correctName=False)) is None:
+#     # invalid name; should be checked before
+#     raise ValueError(f'Invalid project name "{newProjectName}"; check console/log for details')
+#
+#   undo = project._undo
+#   if undo is not None:
+#     undo.increaseBlocking()
+#
+#   logger = Logging.getLogger()
+#   logger.debug('Renaming project %s to %s' % (project.name, newProjectName))
+#
+#   project.override = True # TBD: for now name is frozen so change this way
+#
+#   try:
+#     # below checks for length of name as well
+#     project.name = newProjectName
+#     project.touch()
+#
+#   finally:
+#     project.override = False
+#     if undo is not None:
+#       undo.decreaseBlocking()
+#       undo.newItem(_renameProject, _renameProject, undoArgs=(project,oldProjectName),
+#                    redoArgs=(project, newProjectName))
 
 
 def _downlinkTagsByImport(root):
@@ -985,81 +990,82 @@ def loadAllData(root):
 
 
 
-def backupProject(project, dataLocationStores=None, skipRefData=True, clearOutDir=False):
-
-  def modificationTime(path):
-    return os.stat(path)[8]
-
-  backupRepository = project.findFirstRepository(name="backup")
-
-  if not backupRepository:
-    project._logger.warning('Warning: no backup path set, so no backup done')
-    return
-
-  backupUrl = backupRepository.url
-  backupPath = backupUrl.path  
-
-  if not dataLocationStores:
-    dataLocationStores = set()
-
-  if clearOutDir:
-    Path.deletePath(backupPath)
-
-  topObjects = tuple(project.topObjects) + (project,)
-
-  for topObject in topObjects:
-    if skipRefData:
-      repository = topObject.findFirstActiveRepository(name='refData')
-      if repository:
-        continue
-
-    if topObject.isModified:
-      topObject.backup()
-    else:
-      repository = topObject.findFirstActiveRepository()
-      if repository:
-        origFile = ApiPath.findTopObjectPath(repository.url.path, topObject)
-        if os.path.exists(origFile):
-          # problem with appending repository.name is that topObject.backup()
-          # above does not do it this way, so end up with inconsistent backup
-          ###backupDir = joinPath(backupPath, repository.name)
-          # so use same backup pah as topObject.backup()
-          backupDir = backupPath
-          backupFile = ApiPath.findTopObjectPath(backupDir, topObject)
-          if not os.path.exists(backupFile) or \
-              (modificationTime(backupFile) < modificationTime(origFile)):
-            directory = os.path.dirname(backupFile)
-            if not os.path.exists(directory):
-              os.makedirs(directory)
-            shutil.copy(origFile, backupFile)
-        else:
-          # one is stuffed
-          project._logger.warning('Warning: could not backup" "'
-                                  ' %s since could not find original file "%s"'
-                                  % (topObject, origFile))
-      else:
-        # one is stuffed
-        project._logger.warning('Warning: could not backup %s since could not find repository'
-                                % topObject)
-
-  dataBackupPath = Path.joinPath(backupPath, 'data')
-  for dataLocationStore in dataLocationStores:
-    dataBackupDir = Path.joinPath(dataBackupPath, dataLocationStore.name)
-    for dataStore in dataLocationStore.dataStores:
-      origFile = dataStore.dataUrl.url.path
-      backupFile = Path.joinPath(dataBackupDir, dataStore.path)
-
-      if os.path.exists(origFile):
-        if not os.path.exists(backupFile) or \
-            (modificationTime(backupFile) < modificationTime(origFile)):
-          directory = os.path.dirname(backupFile)
-          if not os.path.exists(directory):
-            os.makedirs(directory)
-          shutil.copy(origFile, backupFile)
-      else:
-        project._logger.warning('Warning: could not backup dataStore '
-                                '"%s" because could not find original file "%s"'
-                                % (dataStore.name, origFile))
+# def backupProject(project, dataLocationStores=None, skipRefData=True, clearOutDir=False):
+#   """Obsolete"""
+#
+#   def modificationTime(path):
+#     return os.stat(path)[8]
+#
+#   backupRepository = project.findFirstRepository(name="backup")
+#
+#   if not backupRepository:
+#     project._logger.warning('Warning: no backup path set, so no backup done')
+#     return
+#
+#   backupUrl = backupRepository.url
+#   backupPath = backupUrl.path
+#
+#   if not dataLocationStores:
+#     dataLocationStores = set()
+#
+#   if clearOutDir:
+#     Path.deletePath(backupPath)
+#
+#   topObjects = tuple(project.topObjects) + (project,)
+#
+#   for topObject in topObjects:
+#     if skipRefData:
+#       repository = topObject.findFirstActiveRepository(name='refData')
+#       if repository:
+#         continue
+#
+#     if topObject.isModified:
+#       topObject.backup()
+#     else:
+#       repository = topObject.findFirstActiveRepository()
+#       if repository:
+#         origFile = ApiPath.findTopObjectPath(repository.url.path, topObject)
+#         if os.path.exists(origFile):
+#           # problem with appending repository.name is that topObject.backup()
+#           # above does not do it this way, so end up with inconsistent backup
+#           ###backupDir = joinPath(backupPath, repository.name)
+#           # so use same backup pah as topObject.backup()
+#           backupDir = backupPath
+#           backupFile = ApiPath.findTopObjectPath(backupDir, topObject)
+#           if not os.path.exists(backupFile) or \
+#               (modificationTime(backupFile) < modificationTime(origFile)):
+#             directory = os.path.dirname(backupFile)
+#             if not os.path.exists(directory):
+#               os.makedirs(directory)
+#             shutil.copy(origFile, backupFile)
+#         else:
+#           # one is stuffed
+#           project._logger.warning('Warning: could not backup" "'
+#                                   ' %s since could not find original file "%s"'
+#                                   % (topObject, origFile))
+#       else:
+#         # one is stuffed
+#         project._logger.warning('Warning: could not backup %s since could not find repository'
+#                                 % topObject)
+#
+#   dataBackupPath = Path.joinPath(backupPath, 'data')
+#   for dataLocationStore in dataLocationStores:
+#     dataBackupDir = Path.joinPath(dataBackupPath, dataLocationStore.name)
+#     for dataStore in dataLocationStore.dataStores:
+#       origFile = dataStore.dataUrl.url.path
+#       backupFile = Path.joinPath(dataBackupDir, dataStore.path)
+#
+#       if os.path.exists(origFile):
+#         if not os.path.exists(backupFile) or \
+#             (modificationTime(backupFile) < modificationTime(origFile)):
+#           directory = os.path.dirname(backupFile)
+#           if not os.path.exists(directory):
+#             os.makedirs(directory)
+#           shutil.copy(origFile, backupFile)
+#       else:
+#         project._logger.warning('Warning: could not backup dataStore '
+#                                 '"%s" because could not find original file "%s"'
+#                                 % (dataStore.name, origFile))
 
 def modifyPackageLocators(project,repositoryName,repositoryPath,packageNames,resetPackageLocator = True,resetRepository = False):
 
@@ -1143,45 +1149,45 @@ def getRepositoryPath(project, repositoryName):
 
   return path
 
-def setRepositoryPath(project, repositoryName, path):
+# def setRepositoryPath(project, repositoryName, path):
+#
+#   from ccpnmodel.ccpncore.api.memops.Implementation import Url
+#
+#   repository = project.findFirstRepository(name=repositoryName)
+#   if repository:
+#     if path != repository.url.path:
+#       # TBD: should we copy anything over from old url?
+#       url = Url(path=Path.normalisePath(path))
+#       repository.url = url
+#
+#   # TBD: should we throw an exception if repository is not found?
 
-  from ccpnmodel.ccpncore.api.memops.Implementation import Url
 
-  repository = project.findFirstRepository(name=repositoryName)
-  if repository:
-    if path != repository.url.path:
-      # TBD: should we copy anything over from old url?
-      url = Url(path=Path.normalisePath(path))
-      repository.url = url
-
-  # TBD: should we throw an exception if repository is not found?
-
-
-def movePackageData(root, newPackageName, oldPackageName):
-  """Move all data from package oldPackageName to newPackageName"""
-  ff = root.findFirstPackageLocator
-  repositories = (ff(targetName=newPackageName) or ff(targetName='any')).repositories
-  newLocations = [x.getFileLocation(newPackageName) for x in repositories]
-
-  # If there were data in correct location assume that project is fixed already
-  if not any(x for x in newLocations if os.path.isdir(x)):
-    repositories = (ff(targetName=oldPackageName) or ff(targetName='any')).repositories
-    oldLocations = [x.getFileLocation(oldPackageName) for x in repositories]
-    oldLocations = [x for x in oldLocations if os.path.isdir(x)]
-
-    if oldLocations:
-      # there were old data in the wrong location. Move to new one.
-      newDir = newLocations[-1]
-      os.makedirs(newDir)
-      for oldDir in oldLocations:
-        for filename in os.listdir(oldDir):
-
-          if filename.startswith('.'):
-            # skip hidden files (on *nix/Mac)
-            continue
-
-          elif filename.endswith('.xml'):
-            shutil.move(os.path.join(oldDir, filename), os.path.join(newDir, filename))
+# def movePackageData(root, newPackageName, oldPackageName):
+#   """Move all data from package oldPackageName to newPackageName"""
+#   ff = root.findFirstPackageLocator
+#   repositories = (ff(targetName=newPackageName) or ff(targetName='any')).repositories
+#   newLocations = [x.getFileLocation(newPackageName) for x in repositories]
+#
+#   # If there were data in correct location assume that project is fixed already
+#   if not any(x for x in newLocations if os.path.isdir(x)):
+#     repositories = (ff(targetName=oldPackageName) or ff(targetName='any')).repositories
+#     oldLocations = [x.getFileLocation(oldPackageName) for x in repositories]
+#     oldLocations = [x for x in oldLocations if os.path.isdir(x)]
+#
+#     if oldLocations:
+#       # there were old data in the wrong location. Move to new one.
+#       newDir = newLocations[-1]
+#       os.makedirs(newDir)
+#       for oldDir in oldLocations:
+#         for filename in os.listdir(oldDir):
+#
+#           if filename.startswith('.'):
+#             # skip hidden files (on *nix/Mac)
+#             continue
+#
+#           elif filename.endswith('.xml'):
+#             shutil.move(os.path.join(oldDir, filename), os.path.join(newDir, filename))
 
 
 def _initialiseStandardDataLocationStore(memopsRoot:Implementation.MemopsRoot):
@@ -1265,57 +1271,57 @@ def _initialiseStandardDataLocationStore(memopsRoot:Implementation.MemopsRoot):
 #               dataStore.path = fullPath[len(directory):]
 #               break
 
-
-def copyV2ToV3Location(projectPath) -> str:
-  """Copy V2 data to new directory with correct name and structure for V3
-
-  If project is already V3 does nothing (except converting 'xyz.ccpn/ccpn' to 'xyz.ccpn'"""
-
-  apiDirNames = ('memops', 'ccp', 'ccpnmr', 'cambridge', 'molsim', 'utrecht' )
-
-  logger = Logging.getLogger()
-
-  if projectPath.endswith(CCPN_DIRECTORY_SUFFIX):
-    version = 'V3'
-  else:
-    pt,dr = os.path.split(projectPath)
-    if dr == Path.CCPN_API_DIRECTORY and pt.endswith(CCPN_DIRECTORY_SUFFIX):
-      logger.debug("Interpreting path %s as project path %s" % (projectPath, pt))
-      projectPath = pt
-      version = 'V3'
-    else:
-      version = 'V2'
-
-  if not os.path.isdir(projectPath):
-    raise IOError("No directory named %s" % projectPath)
-
-  if version == 'V2':
-    newProjectPath = addCcpnDirectorySuffix(projectPath)
-    ii = 0
-    while os.path.exists(newProjectPath):
-      ii += 1
-      newProjectPath = addCcpnDirectorySuffix('%s_%s' % (projectPath, ii))
-
-    logger.info(
-      'Copying directory %s to %s' % (projectPath, newProjectPath))
-
-    newApiFileDir = os.path.join(newProjectPath, Path.CCPN_API_DIRECTORY)
-    if not os.path.exists(newApiFileDir):
-      os.makedirs(newApiFileDir)
-
-    for name in os.listdir(projectPath):
-      source = os.path.join(projectPath, name)
-      if name in apiDirNames:
-        target = os.path.join(newApiFileDir, name)
-      else:
-        target = os.path.join(newProjectPath, name)
-      #
-      if os.path.isdir(source):
-        shutil.copytree(source, target)
-      else:
-        shutil.copyfile(source, target)
-    #
-    return newProjectPath
-  else:
-    #
-    return projectPath
+#
+# def copyV2ToV3Location(projectPath) -> str:
+#   """Copy V2 data to new directory with correct name and structure for V3
+#
+#   If project is already V3 does nothing (except converting 'xyz.ccpn/ccpn' to 'xyz.ccpn'"""
+#
+#   apiDirNames = ('memops', 'ccp', 'ccpnmr', 'cambridge', 'molsim', 'utrecht' )
+#
+#   logger = Logging.getLogger()
+#
+#   if projectPath.endswith(CCPN_DIRECTORY_SUFFIX):
+#     version = 'V3'
+#   else:
+#     pt,dr = os.path.split(projectPath)
+#     if dr == Path.CCPN_API_DIRECTORY and pt.endswith(CCPN_DIRECTORY_SUFFIX):
+#       logger.debug("Interpreting path %s as project path %s" % (projectPath, pt))
+#       projectPath = pt
+#       version = 'V3'
+#     else:
+#       version = 'V2'
+#
+#   if not os.path.isdir(projectPath):
+#     raise IOError("No directory named %s" % projectPath)
+#
+#   if version == 'V2':
+#     newProjectPath = addCcpnDirectorySuffix(projectPath)
+#     ii = 0
+#     while os.path.exists(newProjectPath):
+#       ii += 1
+#       newProjectPath = addCcpnDirectorySuffix('%s_%s' % (projectPath, ii))
+#
+#     logger.info(
+#       'Copying directory %s to %s' % (projectPath, newProjectPath))
+#
+#     newApiFileDir = os.path.join(newProjectPath, Path.CCPN_API_DIRECTORY)
+#     if not os.path.exists(newApiFileDir):
+#       os.makedirs(newApiFileDir)
+#
+#     for name in os.listdir(projectPath):
+#       source = os.path.join(projectPath, name)
+#       if name in apiDirNames:
+#         target = os.path.join(newApiFileDir, name)
+#       else:
+#         target = os.path.join(newProjectPath, name)
+#       #
+#       if os.path.isdir(source):
+#         shutil.copytree(source, target)
+#       else:
+#         shutil.copyfile(source, target)
+#     #
+#     return newProjectPath
+#   else:
+#     #
+#     return projectPath
