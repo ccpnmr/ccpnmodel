@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2023-01-20 12:20:37 +0000 (Fri, January 20, 2023) $"
+__dateModified__ = "$dateModified: 2023-01-23 15:17:27 +0000 (Mon, January 23, 2023) $"
 __version__ = "$Revision: 3.1.1 $"
 #=========================================================================================
 # Created
@@ -1192,14 +1192,6 @@ def _initialiseStandardDataLocationStore(memopsRoot:Implementation.MemopsRoot):
 
   """
   pass
-  # GWV code, bypassing any findFirstDataLocationStore which triggers a refresh! (Silly on init)
-  # dataDict = memopsRoot.__dict__
-  # currentValues = list(dataDict.get('dataLocationStores').values())
-  # if len(currentValues) == 0:
-  #   result = memopsRoot.newDataLocationStore(name='standard')
-  # else:
-  #   result = currentValues[0]
-  # return result
 
   # result = memopsRoot.findFirstDataLocationStore(name='standard')
   # if result is None:
