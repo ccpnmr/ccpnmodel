@@ -57,6 +57,8 @@ and contains original contributions embedded in the framework
 
 ===========================REFERENCE END===============================
 """
+import traceback
+
 
 from ccpnmodel.ccpncore.memops.metamodel.Constants import baseDataTypeModule as basicDataTypes
 NaN = float('NaN')
@@ -3970,7 +3972,20 @@ def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
                   # make new class object
                   objStackList = objStack.pop()
                   stackObj = objStack[-1]
+
+                  # NOTE:ED - I think only works for 1 bad object in each parent
+                  if next((True for (tag2, value) in elem.items() if tag2 == 'serial' and value == '-1'), None):
+                    print(f'-->  skipping  {constructor}')
+                    print(elem, type(elem), tag2, value, type(value))
+                    elem.set(tag2, '0')
+
                   obj = constructor(stackObj)
+
+                  # try:
+                  #   print(f'{obj}    {obj.serial}           {stackObj}')
+                  # except Exception as es:
+                  #   print(obj)
+
                   objStackList.append(obj)
                   objStack.append(objStackList)
 
@@ -4407,8 +4422,10 @@ def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
       for obj in objectDict.values():
         obj.checkValid()
 
-  except:
-    
+  except Exception as es:
+    print(f'ERROR ERROR  {es}')
+    traceback.print_exc()  # please give more info about the error!
+
     if elem:
       tag = elem.tag
     else:
@@ -4590,6 +4607,16 @@ def linkChildData(delayDataDict, topObj, mapping, linkTopToParent=False, doOutOf
 
           # add child link to parent dict
           if (key in parDict):
+            print("""Cannot add child - key already in use"""
+             + ": %s:%s:%s" % (obj.getQualifiedName(), obj.getParent(), key))
+            print(obj, '   -    ', obj.serial)
+            print(parDict)
+            for v in parDict.values():
+              print('   ', v.serial)
+
+            continue
+
+
             raise ApiError("""Cannot add child - key already in use"""
              + ": %s:%s:%s" % (obj.getQualifiedName(), obj.getParent(), key)
             )
@@ -4690,7 +4717,12 @@ def delayedLoadLinksExo(objectDict, linkData):
           root.refreshTopObjects(packageName)
           try:
             oo = objectDict[vv]
-          except:
+          except Exception as es:
+            # print(f'ERROR ERROR   {es}')
+            # print("""Linked-to object with ID not found"""
+            #  + ": %s:%s:%s" % (obj, name, vv))
+            # continue
+
             raise ApiError("""Linked-to object with ID not found"""
              + ": %s:%s:%s" % (obj, name, vv)
             )
@@ -4711,4 +4743,4 @@ def delayedLoadLinksExo(objectDict, linkData):
     print('Error during Exo link dereferencing. Object was: ', obj)
     print('values were: ', val)
     print('tag name was: ', name)
-    raise
+    # raise
