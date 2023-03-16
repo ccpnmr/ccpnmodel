@@ -3980,12 +3980,6 @@ def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
                     elem.set(tag2, '0')
 
                   obj = constructor(stackObj)
-
-                  # try:
-                  #   print(f'{obj}    {obj.serial}           {stackObj}')
-                  # except Exception as es:
-                  #   print(obj)
-
                   objStackList.append(obj)
                   objStack.append(objStackList)
 
@@ -4422,9 +4416,7 @@ def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
       for obj in objectDict.values():
         obj.checkValid()
 
-  except Exception as es:
-    print(f'ERROR ERROR  {es}')
-    traceback.print_exc()  # please give more info about the error!
+  except:
 
     if elem:
       tag = elem.tag
@@ -4611,15 +4603,10 @@ def linkChildData(delayDataDict, topObj, mapping, linkTopToParent=False, doOutOf
              + ": %s:%s:%s" % (obj.getQualifiedName(), obj.getParent(), key))
             print(obj, '   -    ', obj.serial)
             print(parDict)
-            for v in parDict.values():
-              print('   ', v.serial)
-
             continue
-
-
-            raise ApiError("""Cannot add child - key already in use"""
-             + ": %s:%s:%s" % (obj.getQualifiedName(), obj.getParent(), key)
-            )
+            # raise ApiError("""Cannot add child - key already in use"""
+            #  + ": %s:%s:%s" % (obj.getQualifiedName(), obj.getParent(), key)
+            # )
           else:
             parDict[key] = obj
 
@@ -4718,26 +4705,26 @@ def delayedLoadLinksExo(objectDict, linkData):
           try:
             oo = objectDict[vv]
           except Exception as es:
-            # print(f'ERROR ERROR   {es}')
-            # print("""Linked-to object with ID not found"""
-            #  + ": %s:%s:%s" % (obj, name, vv))
-            # continue
+            print("""Linked-to object with ID not found"""
+             + ": %s:%s:%s" % (obj, name, vv))
+            continue
 
-            raise ApiError("""Linked-to object with ID not found"""
-             + ": %s:%s:%s" % (obj, name, vv)
-            )
+            # raise ApiError("""Linked-to object with ID not found"""
+            #  + ": %s:%s:%s" % (obj, name, vv)
+            # )
 
         valueList.append(oo)
 
-      # set element
-      if (hicard == 1):
-        ov = valueList[0]
-      elif (hicard > 1):
-        ov = valueList[:hicard]
-      else:
-        ov = valueList
+      if valueList:
+        # set element
+        if (hicard == 1):
+          ov = valueList[0]
+        elif (hicard > 1):
+          ov = valueList[:hicard]
+        else:
+          ov = valueList
 
-      setattr(obj, name, ov)
+        setattr(obj, name, ov)
 
   except:
     print('Error during Exo link dereferencing. Object was: ', obj)

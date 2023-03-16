@@ -4,19 +4,20 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, https://doi.org/10.1007/s10858-016-0060-y")
 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:25 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2023-03-16 17:43:21 +0000 (Thu, March 16, 2023) $"
+__version__ = "$Revision: 3.1.1 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -1844,6 +1845,16 @@ require some code modifications.
     self.popStack('objStack', 'objStackList', varType=tt, castType=tt)
     tt = self.baseClassVarType
     self.peekStack('objStack', 'stackObj', varType=tt, castType=tt)
+
+    # NOTE:ED, check if the object has a negative serial
+    self.writeComment('NOTE:ED - Only works for 1 bad object in each parent')
+    self.printMessage(self.toLiteral("if next((True for (tag2, value) in elem.items() if tag2 == 'serial' and value == '-1'), None):"))
+    self.indent += self.INDENT
+    self.printApiError(self.toLiteral('---> skipping  '), 'constructor')
+    self.printMessage('elem', self.toLiteral('type(elem)'), 'value', self.toLiteral('type(value)'))
+    self.printMessage(self.toLiteral('elem.set(tag2, "0")'))
+    self.indent -= self.INDENT
+
     self.streamCallConstructor('obj', 'constructor',
             parent='stackObj', castType=self.baseClassVarType)
     self.addList('obj', 'objStackList')
@@ -3105,7 +3116,15 @@ intrapackge and later out-of-package children are set.
     # TBD: took off qualifiedName because only have two slots
     ss = self.callFunc('getQualifiedName', 'obj', doWrite=False)
     tt = self.callFunc('getParent', 'obj', doWrite=False)
-    self.raiseApiError('Cannot add child - key already in use', ss, tt, 'key')
+
+    # NOTE:ED - remove raise, print message instead
+    self.printApiError(self.toLiteral('Cannot add child - key already in use'), ss, tt, 'key')
+    self.printMessage('obj', self.toLiteral('   -   '), 'obj.serial')
+    self.printMessage('parDict')
+    self.writeNewline()
+    self.continueLoop()  # this is essential to continue loading other objects
+    self.writeNewline()
+    # self.raiseApiError('Cannot add child - key already in use', ss, tt, 'key')
 
     self.elseIf()
     self.setDictEntry('parDict', 'key', 'obj')
@@ -3275,12 +3294,22 @@ derefencing as you go using objectDict.
       self.setVar('oo', ss, varType=self.anyVarType)
       self.addList('oo', 'valueList')
       self.catchException()
-      self.raiseApiError('Linked-to object with ID not found', 'obj', 'name', 
+
+      # NOTE:ED - remove raise, skip this bad exo-link
+      self.writeComment('NOTE:ED - skip this bad exo-link')
+      self.printApiError('Linked-to object with ID not found', 'obj', 'name',
                          'vv')
+      self.continueLoop()
+      # self.raiseApiError('Linked-to object with ID not found', 'obj', 'name',
+      #                    'vv')
+
       self.endTry()
       self.writeNewline()
 
       self.endLoop()
+
+    # IF 4
+    self.startIf(self.listIsNotEmpty('valueList'))
 
     # set element
     self.writeComment('set element')
@@ -3304,6 +3333,9 @@ derefencing as you go using objectDict.
 
     self.streamSetValue('obj', 'name', 'ov', useDirectSet=False)
 
+    # IF 4
+    self.endIf()
+
     self.endWhile()
 
     self.catchException()
@@ -3313,7 +3345,10 @@ derefencing as you go using objectDict.
     )
     self.printMessage(self.toLiteral('values were: '), 'val')
     self.printMessage(self.toLiteral('tag name was: '), 'name')
-    self.reraiseException(exceptionClass=self.exceptionClass('ApiError'))
+    self.writeComment(self.toLiteral('raise'))
+
+    # NOTE:ED - remove raise
+    # self.reraiseException(exceptionClass=self.exceptionClass('ApiError'))
     self.endTry()
 
   ###########################################################################
