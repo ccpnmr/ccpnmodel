@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2023-04-13 10:16:16 +0100 (Thu, April 13, 2023) $"
+__dateModified__ = "$dateModified: 2023-04-13 10:46:31 +0100 (Thu, April 13, 2023) $"
 __version__ = "$Revision: 3.1.1 $"
 #=========================================================================================
 # Created
@@ -42,9 +42,10 @@ def parseFastaFile(inputFile):
 
         name = 'Undefined'
         # a bit hacky to remove the whitespace/pipe characters
-        if nn := lines[chain][1:].lstrip().split():
-            if nn := nn[0].split('|'):
-                name = nn[0]
+        if nn := lines[chain][1:].split('|'):
+            if nn := nn[0].strip():
+                # check for spaces in name?
+                name = nn
         # name = lines[chain][1:].lstrip().split()[0].split('|')[0]  # the [1:] to eliminate the '>'
 
         index = chains.index(chain)
