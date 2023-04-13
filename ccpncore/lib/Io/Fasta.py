@@ -4,19 +4,20 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, https://doi.org/10.1007/s10858-016-0060-y")
 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:13 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2023-04-13 10:16:16 +0100 (Thu, April 13, 2023) $"
+__version__ = "$Revision: 3.1.1 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -29,22 +30,28 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 
 
 def parseFastaFile(inputFile):
-  """Parse  Fasta file and return sequences"""
+    """Parse Fasta file and return sequences
+    """
 
-  sequences = []
-  with open(inputFile, 'r') as f:
-    chains = []
-    lines = [line.strip() for line in f.readlines() if line.strip()]
-    for line in lines:
-      if line and line[0] == '>':
-        chains.append(lines.index(line))
-  for chain in chains :
-    name = lines[chain][1:].lstrip().split()[0] # the [1:] to eliminate the '>'
-    index = chains.index(chain)
-    if not index == len(chains)-1:
-      endIndex = chains[index+1]
-      sequences.append([name, ''.join(lines[chain+1:endIndex])])
-    else:
-      sequences.append([name, ''.join(lines[chain+1:])])
+    sequences = []
+    with open(inputFile, 'r') as f:
+        lines = [line.strip() for line in f.readlines() if line.strip()]
+        chains = [lines.index(line) for line in lines if line and line[0] == '>']
 
-  return sequences
+    for chain in chains:
+
+        name = 'Undefined'
+        # a bit hacky to remove the whitespace/pipe characters
+        if nn := lines[chain][1:].lstrip().split():
+            if nn := nn[0].split('|'):
+                name = nn[0]
+        # name = lines[chain][1:].lstrip().split()[0].split('|')[0]  # the [1:] to eliminate the '>'
+
+        index = chains.index(chain)
+        if index != len(chains) - 1:
+            endIndex = chains[index + 1]
+            sequences.append([name, ''.join(lines[chain + 1:endIndex])])
+        else:
+            sequences.append([name, ''.join(lines[chain + 1:])])
+
+    return sequences
