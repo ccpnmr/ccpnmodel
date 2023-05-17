@@ -14,9 +14,9 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2023-01-09 17:58:37 +0000 (Mon, January 09, 2023) $"
-__version__ = "$Revision: 3.1.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2023-05-17 14:12:00 +0100 (Wed, May 17, 2023) $"
+__version__ = "$Revision: 3.1.1 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -791,9 +791,9 @@ def transferAssignments(nmrProject, mainMolSystem, chainMap):
                         # offset off assigned or in-stretch group. connect it
                         addedGroup = V2Upgrade.addOffsetResonanceGroup(connectedPlus[0],
                                                                        resonanceGroup, -1)
-                    if addedGroup:
-                        handledResonanceGroups.add(resonanceGroup)
-                        continue
+                        if addedGroup:
+                            handledResonanceGroups.add(resonanceGroup)
+                            continue
                 else:
                     # Two-group stretch. Treat below
                     rgmain = connectedPlus[0]
@@ -807,9 +807,9 @@ def transferAssignments(nmrProject, mainMolSystem, chainMap):
                         # offset off assigned or in-stretch group. connect it
                         addedGroup = V2Upgrade.addOffsetResonanceGroup(connectedMinus[0],
                                                                        resonanceGroup, 1)
-                    if addedGroup:
-                        handledResonanceGroups.add(resonanceGroup)
-                        continue
+                        if addedGroup:
+                            handledResonanceGroups.add(resonanceGroup)
+                            continue
                 else:
                     # Two-group stretch. Treat below
                     rgmain = resonanceGroup
