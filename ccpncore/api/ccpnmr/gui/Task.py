@@ -38564,7 +38564,7 @@ resonanceGroupSerial can be passed in at creation time
     getter for derived attribute is1d
     """
     dataDict = self.__dict__
-    result = (self.axisCodes and self.axisCodes[1] == 'intensity')
+    result = (self.axisCodes and 'intensity' in self.axisCodes)
     return result
 
   getIsDeleted = ccpnmodel.ccpncore.api.memops.Implementation.MemopsObject.getIsDeleted
@@ -44201,13 +44201,13 @@ class BoundDisplay(SpectrumDisplay):
           )
 
     # check explicit class constraints
-    axisCodes = self.axisCodes
-    isValid = ('intensity' not in axisCodes[:1] and 'intensity' not in axisCodes[2:])
-    if (not (isValid)):
-      raise ApiError("""%s.checkValid:
-       constraint only_Y_axis_can_be_intensity violated""" % self.qualifiedName
-       + ": %s" % (self,)
-      )
+    # axisCodes = self.axisCodes
+    # isValid = ('intensity' not in axisCodes[:1] and 'intensity' not in axisCodes[2:])
+    # if (not (isValid)):
+    #   raise ApiError("""%s.checkValid:
+    #    constraint only_Y_axis_can_be_intensity violated""" % self.qualifiedName
+    #    + ": %s" % (self,)
+    #   )
 
     # check attributes
     value = dataDict.get('_nefId')
@@ -46132,13 +46132,13 @@ settings for each strip
           )
 
     # check explicit class constraints
-    axisCodes = self.axisCodes
-    isValid = ('intensity' not in axisCodes[:1] and 'intensity' not in axisCodes[2:])
-    if (not (isValid)):
-      raise ApiError("""%s.checkValid:
-       constraint only_Y_axis_can_be_intensity violated""" % self.qualifiedName
-       + ": %s" % (self,)
-      )
+    # axisCodes = self.axisCodes
+    # isValid = ('intensity' not in axisCodes[:1] and 'intensity' not in axisCodes[2:])
+    # if (not (isValid)):
+    #   raise ApiError("""%s.checkValid:
+    #    constraint only_Y_axis_can_be_intensity violated""" % self.qualifiedName
+    #    + ": %s" % (self,)
+    #   )
 
     # check attributes
     value = dataDict.get('_nefId')
