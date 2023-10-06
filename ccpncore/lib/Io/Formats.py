@@ -15,7 +15,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2023-08-01 16:05:45 +0100 (Tue, August 01, 2023) $"
+__dateModified__ = "$dateModified: 2023-10-06 18:02:24 +0100 (Fri, October 06, 2023) $"
 __version__ = "$Revision: 3.2.0 $"
 #=========================================================================================
 # Created
@@ -151,7 +151,7 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 #         return ('Project', NEF, filePath)
 #
 #     elif filePath.endswith('.str'):
-#         # NBNB TODO:ED is this OK? enough?
+#         # NBNB
 #         return ('Project', NMRSTAR, filePath)
 #
 #     # Set up for further analysis
