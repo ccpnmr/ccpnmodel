@@ -4,20 +4,20 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2022"
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
 __credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
                "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
 __licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
-                 "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
+                 "J.Biomol.Nmr (2016), 66, 111-124, https://doi.org/10.1007/s10858-016-0060-y")
 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: VickyAH $"
-__dateModified__ = "$dateModified: 2022-08-09 12:15:38 +0100 (Tue, August 09, 2022) $"
-__version__ = "$Revision: 3.1.0 $"
+__modifiedBy__ = "$modifiedBy: Luca Mureddu $"
+__dateModified__ = "$dateModified: 2023-09-15 14:18:05 +0100 (Fri, September 15, 2023) $"
+__version__ = "$Revision: 3.2.0 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -49,7 +49,7 @@ REF_STORE_DICT = {}
 CHEM_ATOM_REF_DICT = {}
 
 # Moved here from deleted ChemicalShiftRef :
-
+# REFDB_SD_MEAN = {(moleculeType, ChemCompCode): {AtomName: (mean, sd, probabilityOfMissing, directlyBoundAtom)}}
 REFDB_SD_MEAN = {
     ('protein', 'Ala') : {
         "C"  : (177.828848, 2.109680, 0.452147, None),
@@ -751,6 +751,7 @@ ALL_ATOMS_SORTED = {'alphas'      : ['CA', 'HA', 'HAx', 'HAy', 'HA2', 'HA3'],
 
 
 # End moved-in data - functions from original ChemicalShift
+
 
 
 def _getResidueProbability(ppms, ccpCode, elements, elementTypes, shiftNames=None, ppmsBound=None,

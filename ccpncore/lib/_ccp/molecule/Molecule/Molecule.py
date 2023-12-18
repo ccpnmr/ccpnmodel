@@ -4,18 +4,19 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-                 "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, https://doi.org/10.1007/s10858-016-0060-y")
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:10 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Luca Mureddu $"
+__dateModified__ = "$dateModified: 2023-10-09 19:41:05 +0100 (Mon, October 09, 2023) $"
+__version__ = "$Revision: 3.2.0 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -111,7 +112,7 @@ def extendOneLetterMolResidues(self: 'Molecule', sequence: str, molType: str = '
     return molResidues
 
 
-def extendMolResidues(self: 'Molecule', sequence: Sequence[str], startNumber: int = 1, isCyclic: bool = False
+def extendMolResidues(self: 'Molecule', sequence: Sequence[str], molType:str, startNumber: int = 1, isCyclic: bool = False
                       ) -> List["MolResidue"]:
     """Descrn: Adds MolResidues for a sequence of residueNames to Molecule.
                Consecutive protein or DNA/RNA residues are connected, other residues remain unlinked
@@ -144,7 +145,7 @@ def extendMolResidues(self: 'Molecule', sequence: Sequence[str], startNumber: in
             # Dummy residue, special handling
             seqInput.append(('dummy', x[6:]))
         else:
-            seqInput.append(residueName2chemCompId.get(x))
+            seqInput.append((molType, x))
 
     if None in seqInput:
         ii = seqInput.index(None)
@@ -179,7 +180,9 @@ def extendMolResidues(self: 'Molecule', sequence: Sequence[str], startNumber: in
 
         # No linear polymer stretch was found. Deal with residue by itself
         # assert  molType1 not in LINEAR_POLYMER_TYPES or offset2 - offset1 == 1
-        chemComp = chemCompIo.fetchChemComp(root, molType1, ccpCode)
+        # chemComp = chemCompIo.fetchChemComp(root, molType1, ccpCode)
+        chemComp = root.findFirstChemComp(molType=molType1, ccpCode=ccpCode)
+
         if chemComp:
             chemCompVar = (chemComp.findFirstChemCompVar(linking='none') or
                            chemComp.findFirstChemCompVar())  # just a default
@@ -188,7 +191,12 @@ def extendMolResidues(self: 'Molecule', sequence: Sequence[str], startNumber: in
             offset1 += 1
 
         else:
-            raise ValueError('ChemComp %s,%s cannot be found.' % (molType1, ccpCode))
+            chemComp = root.findFirstChemComp(molType='protein', ccpCode='Unk')
+            chemCompVar = (chemComp.findFirstChemCompVar(linking='none') or
+                           chemComp.findFirstChemCompVar())  # just a default
+            result.append(self.newMolResidue(seqCode=startNumber + offset1, chemCompVar=chemCompVar))
+            offset1 += 1
+            # raise ValueError('ChemComp %s,%s cannot be found.' % (molType1, ccpCode))
 
     #
     return result

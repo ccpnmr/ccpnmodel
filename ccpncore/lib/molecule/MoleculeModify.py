@@ -5,19 +5,20 @@
 # Licence, Reference and Credits
 #=========================================================================================
 
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2021"
-__credits__ = ("Ed Brooksbank, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license")
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
-                 "J.Biomol.Nmr (2016), 66, 111-124, http://doi.org/10.1007/s10858-016-0060-y")
+                 "J.Biomol.Nmr (2016), 66, 111-124, https://doi.org/10.1007/s10858-016-0060-y")
 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Luca Mureddu $"
-__dateModified__ = "$dateModified: 2021-03-08 12:39:50 +0000 (Mon, March 08, 2021) $"
-__version__ = "$Revision: 3.0.3 $"
+__dateModified__ = "$dateModified: 2023-10-09 19:41:05 +0100 (Mon, October 09, 2023) $"
+__version__ = "$Revision: 3.2.0 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -71,15 +72,16 @@ def createMolecule(project, sequence:(list,str), molType:str='protein', name:str
   molecule =  project.newMolecule(name=name)
 
   try:
-
+    if sequence is None or len(sequence)==0:
+      return molecule
     if len(sequence) == 3 and molType == 'other':
           # It's not a sequence! It's a three letter ccp-code for identifing a chemComp small-molecule. We need a better way!
-          molecule.extendMolResidues([sequence,], 1, isCyclic)
+          molecule.extendMolResidues([sequence,], molType='other', startNumber=1, isCyclic=isCyclic)
           return molecule
     if isinstance(sequence, str):
       molecule.extendOneLetterMolResidues(sequence, molType, startNumber, isCyclic)
     else:
-      molecule.extendMolResidues(sequence, startNumber, isCyclic)
+      molecule.extendMolResidues(sequence, molType=molType, startNumber=startNumber, isCyclic=isCyclic)
   except Exception as e:
     try:
       molecule.delete()
@@ -109,8 +111,9 @@ def _getLinearChemCompData(project, molType, ccpCode, linking):
     isOther = True
     chemComp = project.findFirstChemComp(molType='other', ccpCode=ccpCode)
 
-  if chemComp is None:
-    chemComp = chemCompIo.fetchChemComp(project, molType, ccpCode)
+  # if chemComp is None:
+    # FIXME. This fetching stuff is too black magic.
+    # chemComp = chemCompIo.fetchChemComp(project, molType, ccpCode)
 
   if chemComp is None:
     raise ApiError("No chemComp for %s residue %s" % (molType, ccpCode))
@@ -192,8 +195,9 @@ def createMoleculeFromNef(project, name:str, sequence:typing.Sequence[dict],
       else:
         # We use isCyclic to set the ends to 'middle'. It gets sorted out below
         isCyclic = True
-
-      molResidues = molecule.extendMolResidues(sequence=residueTypes, startNumber=startNumber,
+      molType = 'protein' # we need to know which molType is to fetch the right ChemComp
+      residueTypes = [rr.capitalize() for rr in residueTypes]
+      molResidues = molecule.extendMolResidues(sequence=residueTypes, molType=molType,  startNumber=startNumber,
                                                isCyclic=isCyclic)
 
       # Adjust linking and descriptor
