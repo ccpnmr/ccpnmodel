@@ -75,19 +75,6 @@ Either resonancGroup or resonanceGroupSerial can be passed in at creation time</
     <item>www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00004</item>
   </supertypes>
 
-  <!-- Start constraints for <MetaClass: ccpnmr.gui.Task.SpectrumDisplay>: -->
-  <MetaConstraint name="only_Y_axis_can_be_intensity"
-   guid="www.ccpn.ac.uk_Fogh_2015-06-11-17:25:49_00001"
-   container="www.ccpn.ac.uk_Fogh_2014-11-04-17:39:35_00005"
-   isImplicit="false">
-    <codeStubs>
-      <item tag="python">axisCodes = self.axisCodes
-isValid = ('intensity' not in axisCodes[:1] and 'intensity' not in axisCodes[2:])
-</item>
-    </codeStubs>
-  </MetaConstraint>
-  <!-- End constraints for <MetaClass: ccpnmr.gui.Task.SpectrumDisplay>: -->
-
 
   <MetaRole name="axes"
    guid="www.ccpn.ac.uk_Fogh_2014-11-04-17:51:55_00011"

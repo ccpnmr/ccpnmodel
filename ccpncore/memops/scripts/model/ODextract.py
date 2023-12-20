@@ -4,19 +4,20 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Morgan Hayward, Victoria A Higman, Luca Mureddu",
+               "Eliza Płoskoń, Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, https://doi.org/10.1007/s10858-016-0060-y")
 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:25 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2023-12-20 11:21:07 +0000 (Wed, December 20, 2023) $"
+__version__ = "$Revision: 3.2.1 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -332,6 +333,7 @@ allowedTags = {
   'isOrdered':(falseString,),
   'isAbstract':(trueString,),
   'forceUndoNotify':(trueString,),
+  # 'setterCode:':None,
   'guid':None,
  },
  'MetaPackage':{
@@ -1291,7 +1293,12 @@ def attributesFromOd(metaObj):
         params[tag] = True
       else:
         params[tag] = False
-    
+
+    # # set constructor code stubs - not working/testing
+    # dd = tagVals.get('setterCode')
+    # if dd:
+    #     params['setterCodeStubs'] = dd
+
     # get multiplicity
     mul = odAttr.getMultiplicity()
     nn = mul.getCount()
@@ -1849,7 +1856,7 @@ def taggedValuesFromOd(odElement, elementType):
   localAllowedVals = allowedTags[elementType]
   
   specialAllowedTags = ('constructorCode:', 'postConstructorCode:', 'destructorCode:',
-                        'postDestructorCode:', 'typeCode:', 'code:')
+                        'postDestructorCode:', 'typeCode:', 'code:', 'setterCode:')
   
   # compatibility for old to new MetaModel NBNB HACK
   compatibilityTaggedValues(odElement, elementType)
@@ -1884,7 +1891,10 @@ def taggedValuesFromOd(odElement, elementType):
             if dd is None:
               dd = taggedValues[ss] = {}
             dd[kk[len(specialTag):]] = vv
-            
+            # check setterCode tagged-value
+            # if specialTag.startswith('setter'):
+            #   print(taggedValues)
+
           else:
             raise MemopsError("Illegal tagged value 2 %s:%s for %s %s"
                               % (kk, repr(vv), elementType, odElement.qualifiedName))
@@ -1935,8 +1945,9 @@ def addConstraints(metaObj, odObj):
     for odCon in odCons:
       
       try:
-        codeStubs = parseConstraint(odCon)
-      
+        codeStubs = parseConstraint(odCon, 'code:')
+        # may also need to parse setterCodeStubs here
+
       except:
         print ("Error processing %s constraint :\n %s" % 
          (odObj.qualifiedName, odCon.name)
@@ -1957,7 +1968,7 @@ def addConstraints(metaObj, odObj):
     return False
 
 
-def parseConstraint(odCon):
+def parseConstraint(odCon, tagType):
   """Unpack constraint code tagged values.
   """
       
@@ -2014,12 +2025,11 @@ def parseConstraint(odCon):
       ll.append(val)
     odCon.setBody('\n_\n'.join(ll))
   
-  # convert tag names, removing 'code:'
+  # convert tag names, removing 'code:' - prefix specified by tagType
   for tag,val in result.items():
-    if tag[:5] == 'code:':
+    if tag[:len(tagType)] == tagType:
       del result[tag]
-      result[tag[5:]] = val
-  
+      result[tag[len(tagType):]] = val
   #
   return result
 
