@@ -158,6 +158,26 @@ else:
     </defaultValue>
   </MetaAttribute>
 
+  <MetaOperation name="setPath"
+   guid="www.ccpn.ac.uk_EJB_2023-12-19-16:17:18_00001"
+   container="www.ccpn.ac.uk_Fogh_2007-11-13-15:54:00_00000"
+   isAbstract="false" isImplicit="false" isQuery="false" opType="set"
+   scope="instance_level" visibility="public_vis">
+    <documentation>setter for derived attribute path</documentation>
+    <target>www.ccpn.ac.uk_Fogh_2006-08-17-14:16:26_00030</target>
+    <codeStubs>
+      <item tag="java">*** NOT IMPLEMENTED</item>
+      <item tag="python"># injected code for setter
+import posixpath
+value = value.replace('\\', posixpath.sep)
+dataDict['path'] = value
+
+if (_undo is not None):
+  _undo.newItem(self.setPath, self.setPath,
+                undoArgs=(currentValue,), redoArgs=(value,))</item>
+    </codeStubs>
+  </MetaOperation>
+
   <MetaAttribute name="user"
    guid="www.ccpn.ac.uk_Fogh_2006-08-17-14:16:26_00027"
    container="www.ccpn.ac.uk_Fogh_2007-11-13-15:54:00_00000"
