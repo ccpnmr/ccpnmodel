@@ -4433,6 +4433,7 @@ def loadFromStream(stream, topObjId=None, topObject=None, partialLoad=False):
     print('Reading: ', stream)
     print('Last xml tag read: ', tag)
     print('Parser state was: ', parserState)
+    # print(traceback.print_exc())  # useful for tracking the exact error
     if (objStack):
       print('Current object was: ', objStack[-1])
     else:
