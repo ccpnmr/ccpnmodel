@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Daniel Thompson $"
-__dateModified__ = "$dateModified: 2024-02-21 14:12:21 +0000 (Wed, February 21, 2024) $"
+__dateModified__ = "$dateModified: 2024-02-22 16:40:29 +0000 (Thu, February 22, 2024) $"
 __version__ = "$Revision: 3.2.1 $"
 #=========================================================================================
 # Created
@@ -52,9 +52,6 @@ def parseFastaFile(inputFile):
         name = lines[chain][1:]
 
         # if the name is just pdb label ignore.
-        # (unsure if this is what was wanted - Dan)
-        if name == 'pdb|':
-            continue
 
         # Regex to remove unwanted chars and set max char length to 10
         name = re.sub(r"[<>,*^|\s]", '' , name)
