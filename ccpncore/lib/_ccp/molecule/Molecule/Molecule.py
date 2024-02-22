@@ -4,9 +4,9 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
-__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
-               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2024"
+__credits__ = ("Ed Brooksbank, Joanna Fox, Morgan Hayward, Victoria A Higman, Luca Mureddu",
+               "Eliza Płoskoń, Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
 __licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
@@ -15,8 +15,8 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Luca Mureddu $"
-__dateModified__ = "$dateModified: 2023-10-09 19:41:05 +0100 (Mon, October 09, 2023) $"
-__version__ = "$Revision: 3.2.0 $"
+__dateModified__ = "$dateModified: 2024-02-22 15:58:34 +0000 (Thu, February 22, 2024) $"
+__version__ = "$Revision: 3.2.2 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -137,8 +137,7 @@ def extendMolResidues(self: 'Molecule', sequence: Sequence[str], molType:str, st
         startNumber = max(startNumber, nn)
 
     # Convert to sequence of (molType, ccpCode) and check for known residueNames
-    residueName2chemCompId = MoleculeQuery.fetchStdResNameMap(root)
-    # seqInput = [residueName2chemCompId.get(x) for x in sequence]
+
     seqInput = []
     for x in sequence:
         if x.startswith('dummy.'):
@@ -191,7 +190,8 @@ def extendMolResidues(self: 'Molecule', sequence: Sequence[str], molType:str, st
             offset1 += 1
 
         else:
-            chemComp = root.findFirstChemComp(molType='protein', ccpCode='Unk')
+            chemComp = chemCompIo.fetchDummyChemComp(root, molType=molType, ccpCode=ccpCode, code3Letter=ccpCode)
+
             chemCompVar = (chemComp.findFirstChemCompVar(linking='none') or
                            chemComp.findFirstChemCompVar())  # just a default
             result.append(self.newMolResidue(seqCode=startNumber + offset1, chemCompVar=chemCompVar))
