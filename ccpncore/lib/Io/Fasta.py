@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Daniel Thompson $"
-__dateModified__ = "$dateModified: 2024-02-22 16:40:29 +0000 (Thu, February 22, 2024) $"
+__dateModified__ = "$dateModified: 2024-03-13 16:42:20 +0000 (Wed, March 13, 2024) $"
 __version__ = "$Revision: 3.2.1 $"
 #=========================================================================================
 # Created
@@ -30,6 +30,10 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 
 import re
 
+MAX_LENGTH = 10
+ILLEGAL_PATH_CHARS = r'<>:"/\|?*&@'
+
+
 def parseFastaFile(inputFile):
     """Parse Fasta file and return sequences
     """
@@ -41,8 +45,7 @@ def parseFastaFile(inputFile):
 
     for chain in chains:
 
-
-        # a bit hacky to remove the whitespace/pipe characters
+        # #dt a bit hacky to remove the whitespace/pipe characters
         # if nn := lines[chain][1:].split('|'):
         #     if nn := nn[0].strip():
         #         # check for spaces in name?
@@ -54,8 +57,8 @@ def parseFastaFile(inputFile):
         # if the name is just pdb label ignore.
 
         # Regex to remove unwanted chars and set max char length to 10
-        name = re.sub(r"[<>,*^|\s]", '' , name)
-        name = re.sub(r"pdb", '', name)[:10]
+        name = re.sub(rf"[{ILLEGAL_PATH_CHARS}\s]", '' , name)
+        name = re.sub(r"pdb", '', name)[:MAX_LENGTH]
         if not name:
             name = 'Undefined'
 
