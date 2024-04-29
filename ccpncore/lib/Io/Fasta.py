@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Daniel Thompson $"
-__dateModified__ = "$dateModified: 2024-04-29 11:36:34 +0100 (Mon, April 29, 2024) $"
+__dateModified__ = "$dateModified: 2024-04-29 12:15:23 +0100 (Mon, April 29, 2024) $"
 __version__ = "$Revision: 3.2.1 $"
 #=========================================================================================
 # Created
@@ -60,12 +60,10 @@ def parseFastaFile(inputFile):
             nameFirst = True
 
         # Regex to remove pdb
-        name = re.sub(r'pdb|gnl', '', name)
-        name = re.sub(f'[{ILLEGAL_PATH_CHARS}]', '', name)
+        name = re.sub(rf'pdb\||gnl|[{ILLEGAL_PATH_CHARS}]', '', name)
         name = re.sub(r'\s', '_', name)
 
         # Split with 'SPLITTER_CHARS', first split is name all after is comment
-
         name, comment = splitNameAndComment(name, nameFirst=nameFirst)
 
         if not name:
