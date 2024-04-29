@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Daniel Thompson $"
-__dateModified__ = "$dateModified: 2024-03-13 16:42:20 +0000 (Wed, March 13, 2024) $"
+__dateModified__ = "$dateModified: 2024-04-29 11:36:34 +0100 (Mon, April 29, 2024) $"
 __version__ = "$Revision: 3.2.1 $"
 #=========================================================================================
 # Created
@@ -30,8 +30,9 @@ __date__ = "$Date: 2017-04-07 10:28:48 +0000 (Fri, April 07, 2017) $"
 
 import re
 
-MAX_LENGTH = 10
-ILLEGAL_PATH_CHARS = r'<>:"/\|?*&@'
+MAX_LENGTH = 1000  # the rest is clipped anyway
+ILLEGAL_PATH_CHARS = r'<>"?*&@'
+SPLITTER_CHARS = r'/\,|\s:;'
 
 
 def parseFastaFile(inputFile):
@@ -45,7 +46,6 @@ def parseFastaFile(inputFile):
 
     for chain in chains:
 
-        # #dt a bit hacky to remove the whitespace/pipe characters
         # if nn := lines[chain][1:].split('|'):
         #     if nn := nn[0].strip():
         #         # check for spaces in name?
@@ -54,19 +54,43 @@ def parseFastaFile(inputFile):
 
         name = lines[chain][1:]
 
-        # if the name is just pdb label ignore.
+        if 'gnl' in name:
+            nameFirst = False
+        else:
+            nameFirst = True
 
-        # Regex to remove unwanted chars and set max char length to 10
-        name = re.sub(rf"[{ILLEGAL_PATH_CHARS}\s]", '' , name)
-        name = re.sub(r"pdb", '', name)[:MAX_LENGTH]
+        # Regex to remove pdb
+        name = re.sub(r'pdb|gnl', '', name)
+        name = re.sub(f'[{ILLEGAL_PATH_CHARS}]', '', name)
+        name = re.sub(r'\s', '_', name)
+
+        # Split with 'SPLITTER_CHARS', first split is name all after is comment
+
+        name, comment = splitNameAndComment(name, nameFirst=nameFirst)
+
         if not name:
             name = 'Undefined'
 
         index = chains.index(chain)
         if index != len(chains) - 1:
             endIndex = chains[index + 1]
-            sequences.append([name, ''.join(lines[chain + 1:endIndex])])
+            sequences.append([name, comment, ''.join(lines[chain + 1:endIndex])])
         else:
-            sequences.append([name, ''.join(lines[chain + 1:])])
+            sequences.append([name, comment, ''.join(lines[chain + 1:])])
 
     return sequences
+
+
+def splitNameAndComment(string: str, nameFirst: bool = True):
+    """splits name and comment and rearranges as needed."""
+    if nameFirst:
+        splits = re.split(f'[{SPLITTER_CHARS}]', string, maxsplit=1)
+    else:
+        splits = re.split(f'[{SPLITTER_CHARS}]', string)
+        splits = [splits[-1], '_'.join(splits[:-1])]
+
+    name = splits[0][:MAX_LENGTH]
+    comment = splits[1][:MAX_LENGTH] if len(splits) > 1 else ''
+    comment = re.sub(r'_', ' ', comment)
+
+    return name, comment
