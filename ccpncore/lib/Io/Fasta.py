@@ -16,7 +16,7 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Daniel Thompson $"
-__dateModified__ = "$dateModified: 2024-04-29 12:15:23 +0100 (Mon, April 29, 2024) $"
+__dateModified__ = "$dateModified: 2024-05-28 15:55:09 +0100 (Tue, May 28, 2024) $"
 __version__ = "$Revision: 3.2.1 $"
 #=========================================================================================
 # Created
@@ -67,7 +67,7 @@ def parseFastaFile(inputFile):
         name, comment = splitNameAndComment(name, nameFirst=nameFirst)
 
         if not name:
-            name = 'Undefined'
+            name = None
 
         index = chains.index(chain)
         if index != len(chains) - 1:
