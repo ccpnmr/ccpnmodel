@@ -84,7 +84,11 @@ if (!repositories.isEmpty())
   loadFrom(repositories.get(0));
 else
   throw new memops.general.ApiException("No active repository found for TopObject" + this);</item>
-      <item tag="python">repositories = self.activeRepositories
+      <item tag="python">from ccpn.core.lib.XmlLoader import _load
+_load(self)
+return
+
+repositories = self.activeRepositories
 if repositories:
   self.loadFrom(repositories[0])
 else:
@@ -122,7 +126,11 @@ if ("xml".equals(repository.getFormat()) &amp;&amp; "file".equals(repository.get
 } else {
   throw new memops.general.ApiException(repository + ": format " + repository.getFormat() + ", protocol " + repository.getUrl().getProtocol() + ", not supported");
 }</item>
-      <item tag="python"># NB must be done by direct access
+      <item tag="python">from ccpn.core.lib.XmlLoader import _load
+_load(self)
+return
+
+# NB must be done by direct access
 if self.isLoaded or self.inConstructor or self.isReading:
   print ("WARNING %s: cannot be loaded while isLoaded:%s, inConstructor:%s, isReading:%s"
                        % (self, self.isLoaded, self.inConstructor, self.isReading))

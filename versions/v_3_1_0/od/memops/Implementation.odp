@@ -2282,105 +2282,146 @@ objectdomain.uml.core.Stereotype-owns $19
 (value "www.ccpn.ac.uk_Fogh_2007-04-23-15:11:28_00002"
 )
 (uid "0_-fvi_hrnjywg5_-ddg"))
-($10 401 < 0_-fvi_hrnjywg5_-ddf "#<anon> (Url, MemopsDataTypeObject)" 372
+($11 401 < 2s8oxy_-3vz_lqcjkz91_-p98 "setPath" 372
+(name "setPath"
+)
+(uid "2s8oxy_-3vz_lqcjkz91_-p98"))
+($9 402 < 2s8oxy_-3vz_lqcjkz91_-p97 "documentation" 401
+(name "documentation"
+)
+(value "setter for derived attribute path"
+)
+(uid "2s8oxy_-3vz_lqcjkz91_-p97"))
+($9 403 < 2s8oxy_-3vz_lqcjkz91_-p96 "opType" 401
+(name "opType"
+)
+(value "set"
+)
+(uid "2s8oxy_-3vz_lqcjkz91_-p96"))
+($9 404 < 2s8oxy_-3vz_lqcjkz91_-p95 "code:python" 401
+(name "code:python"
+)
+(value "# injected code for setter"
+"import posixpath"
+"value = value.replace('\\\\', posixpath.sep)"
+"dataDict['path'] = value"
+""
+"if (_undo is not None):"
+"  _undo.newItem(self.setPath, self.setPath,"
+"                undoArgs=(currentValue,), redoArgs=(value,))"
+)
+(uid "2s8oxy_-3vz_lqcjkz91_-p95"))
+($9 405 < 2s8oxy_-3vz_lqcjkz91_-p94 "guid" 401
+(name "guid"
+)
+(value "www.ccpn.ac.uk_EJB_2023-12-19-16:17:18_00001"
+)
+(uid "2s8oxy_-3vz_lqcjkz91_-p94"))
+($9 406 < -hkq0ot_-p1h_lqdnmm6j_-p98 "code:java" 401
+(name "code:java"
+)
+(value "*** NOT IMPLEMENTED"
+)
+(uid "-hkq0ot_-p1h_lqdnmm6j_-p98"))
+($10 407 < 0_-fvi_hrnjywg5_-ddf "#<anon> (Url, MemopsDataTypeObject)" 372
 (uid "0_-fvi_hrnjywg5_-ddf"))
-($9 402 < 0_-fvi_hrnjywg5_-dde "documentation" 372
+($9 408 < 0_-fvi_hrnjywg5_-dde "documentation" 372
 (name "documentation"
 )
 (value "URl for data location. Example: directory, database. "
 )
 (uid "0_-fvi_hrnjywg5_-dde"))
-($9 403 < 0_-fvi_hrnjywg5_-ddd "guid" 372
+($9 409 < 0_-fvi_hrnjywg5_-ddd "guid" 372
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-11-13-15:54:00_00000"
 )
 (uid "0_-fvi_hrnjywg5_-ddd"))
-($7 404 < 0_-fvi_hrnjywg5_-ddc "UrlProtocol" 1
+($7 410 < 0_-fvi_hrnjywg5_-ddc "UrlProtocol" 1
 (name "UrlProtocol"
 )
 (uid "0_-fvi_hrnjywg5_-ddc"))
-($10 405 < 0_-fvi_hrnjywg5_-ddb "#<anon> (UrlProtocol, Word)" 404
+($10 411 < 0_-fvi_hrnjywg5_-ddb "#<anon> (UrlProtocol, Word)" 410
 (uid "0_-fvi_hrnjywg5_-ddb"))
-($9 406 < 0_-fvi_hrnjywg5_-dda "documentation" 404
+($9 412 < 0_-fvi_hrnjywg5_-dda "documentation" 410
 (name "documentation"
 )
 (value "URL scheme (see http://www.faqs.org/rfcs/rfc1808.html). It is up to the API generators for the individual supported langauges to ensure that all these protocols are supported."
 )
 (uid "0_-fvi_hrnjywg5_-dda"))
-($9 407 < 0_-fvi_hrnjywg5_-dd9 "isOpen" 404
+($9 413 < 0_-fvi_hrnjywg5_-dd9 "isOpen" 410
 (name "isOpen"
 )
 (value "False"
 )
 (uid "0_-fvi_hrnjywg5_-dd9"))
-($9 408 < 0_-fvi_hrnjywg5_-dd8 "enumeration" 404
+($9 414 < 0_-fvi_hrnjywg5_-dd8 "enumeration" 410
 (name "enumeration"
 )
 (value "('file','ftp','http','shttp')"
 )
 (uid "0_-fvi_hrnjywg5_-dd8"))
-($9 409 < 0_-fvi_hrnjywg5_-dd7 "guid" 404
+($9 415 < 0_-fvi_hrnjywg5_-dd7 "guid" 410
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00050"
 )
 (uid "0_-fvi_hrnjywg5_-dd7"))
-($7 410 < 0_-fvi_hrnjywg5_-dd6 "StorageFormat" 1
+($7 416 < 0_-fvi_hrnjywg5_-dd6 "StorageFormat" 1
 (name "StorageFormat"
 )
 (uid "0_-fvi_hrnjywg5_-dd6"))
-($10 411 < 0_-fvi_hrnjywg5_-dd5 "#<anon> (StorageFormat, Word)" 410
+($10 417 < 0_-fvi_hrnjywg5_-dd5 "#<anon> (StorageFormat, Word)" 416
 (uid "0_-fvi_hrnjywg5_-dd5"))
-($9 412 < 0_-fvi_hrnjywg5_-dd4 "documentation" 410
+($9 418 < 0_-fvi_hrnjywg5_-dd4 "documentation" 416
 (name "documentation"
 )
 (value "supported data I/O formats. More values will be added in later versions."
 )
 (uid "0_-fvi_hrnjywg5_-dd4"))
-($9 413 < 0_-fvi_hrnjywg5_-dd3 "isOpen" 410
+($9 419 < 0_-fvi_hrnjywg5_-dd3 "isOpen" 416
 (name "isOpen"
 )
 (value "False"
 )
 (uid "0_-fvi_hrnjywg5_-dd3"))
-($9 414 < 0_-fvi_hrnjywg5_-dd2 "enumeration" 410
+($9 420 < 0_-fvi_hrnjywg5_-dd2 "enumeration" 416
 (name "enumeration"
 )
 (value "('xml', 'sql')"
 )
 (uid "0_-fvi_hrnjywg5_-dd2"))
-($9 415 < 0_-fvi_hrnjywg5_-dd1 "guid" 410
+($9 421 < 0_-fvi_hrnjywg5_-dd1 "guid" 416
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00054"
 )
 (uid "0_-fvi_hrnjywg5_-dd1"))
-($7 416 < 0_-fvi_hrnjywg5_-dd0 "Token" 1
+($7 422 < 0_-fvi_hrnjywg5_-dd0 "Token" 1
 (name "Token"
 )
 (uid "0_-fvi_hrnjywg5_-dd0"))
-($10 417 < 0_-fvi_hrnjywg5_-dcz "#<anon> (Token, String)" 416
+($10 423 < 0_-fvi_hrnjywg5_-dcz "#<anon> (Token, String)" 422
 (uid "0_-fvi_hrnjywg5_-dcz"))
-($9 418 < 0_-fvi_hrnjywg5_-dcy "documentation" 416
+($9 424 < 0_-fvi_hrnjywg5_-dcy "documentation" 422
 (name "documentation"
 )
 (value "Max 32 char string [_A-Za-z][_A-Za-z0-9]*"
 )
 (uid "0_-fvi_hrnjywg5_-dcy"))
-($9 419 < 0_-fvi_hrnjywg5_-dcx "length" 416
+($9 425 < 0_-fvi_hrnjywg5_-dcx "length" 422
 (name "length"
 )
 (value "32"
 )
 (uid "0_-fvi_hrnjywg5_-dcx"))
-($9 420 < 0_-fvi_hrnjywg5_-dcw "guid" 416
+($9 426 < 0_-fvi_hrnjywg5_-dcw "guid" 422
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00055"
 )
 (uid "0_-fvi_hrnjywg5_-dcw"))
-($15 421 < 0_-fvi_hrnjywg5_-dcv "name_type_characters" 416
+($15 427 < 0_-fvi_hrnjywg5_-dcv "name_type_characters" 422
 (name "name_type_characters"
 )
 (uid "0_-fvi_hrnjywg5_-dcv")
@@ -2426,31 +2467,31 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:pattern value=\"[a-zA-Z_][a-zA-Z_0-9]*\"/>"
 ))
-($9 422 < 0_-fvi_hrnjywg5_-dcu "guid" 421
+($9 428 < 0_-fvi_hrnjywg5_-dcu "guid" 427
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00056"
 )
 (uid "0_-fvi_hrnjywg5_-dcu"))
-($7 423 < 0_-fvi_hrnjywg5_-dct "FloatRatio" 1
+($7 429 < 0_-fvi_hrnjywg5_-dct "FloatRatio" 1
 (name "FloatRatio"
 )
 (uid "0_-fvi_hrnjywg5_-dct"))
-($10 424 < 0_-fvi_hrnjywg5_-dcs "#<anon> (FloatRatio, Float)" 423
+($10 430 < 0_-fvi_hrnjywg5_-dcs "#<anon> (FloatRatio, Float)" 429
 (uid "0_-fvi_hrnjywg5_-dcs"))
-($9 425 < 0_-fvi_hrnjywg5_-dcr "documentation" 423
+($9 431 < 0_-fvi_hrnjywg5_-dcr "documentation" 429
 (name "documentation"
 )
 (value "Float between zero and one inclusive"
 )
 (uid "0_-fvi_hrnjywg5_-dcr"))
-($9 426 < 0_-fvi_hrnjywg5_-dcq "guid" 423
+($9 432 < 0_-fvi_hrnjywg5_-dcq "guid" 429
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00058"
 )
 (uid "0_-fvi_hrnjywg5_-dcq"))
-($15 427 < 0_-fvi_hrnjywg5_-dcp "value_ge_0" 423
+($15 433 < 0_-fvi_hrnjywg5_-dcp "value_ge_0" 429
 (name "value_ge_0"
 )
 (uid "0_-fvi_hrnjywg5_-dcp")
@@ -2466,13 +2507,13 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:minInclusive value=\"0.0\"/>"
 ))
-($9 428 < 0_-fvi_hrnjywg5_-dco "guid" 427
+($9 434 < 0_-fvi_hrnjywg5_-dco "guid" 433
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00059"
 )
 (uid "0_-fvi_hrnjywg5_-dco"))
-($15 429 < 0_-fvi_hrnjywg5_-dcn "value_le_1" 423
+($15 435 < 0_-fvi_hrnjywg5_-dcn "value_le_1" 429
 (name "value_le_1"
 )
 (uid "0_-fvi_hrnjywg5_-dcn")
@@ -2488,31 +2529,31 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:maxInclusive value=\"1.0\"/>"
 ))
-($9 430 < 0_-fvi_hrnjywg5_-dcm "guid" 429
+($9 436 < 0_-fvi_hrnjywg5_-dcm "guid" 435
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-31-19:35:22_00001"
 )
 (uid "0_-fvi_hrnjywg5_-dcm"))
-($7 431 < 0_-fvi_hrnjywg5_-dcl "PositiveInt" 1
+($7 437 < 0_-fvi_hrnjywg5_-dcl "PositiveInt" 1
 (name "PositiveInt"
 )
 (uid "0_-fvi_hrnjywg5_-dcl"))
-($10 432 < 0_-fvi_hrnjywg5_-dck "#<anon> (PositiveInt, Int)" 431
+($10 438 < 0_-fvi_hrnjywg5_-dck "#<anon> (PositiveInt, Int)" 437
 (uid "0_-fvi_hrnjywg5_-dck"))
-($9 433 < 0_-fvi_hrnjywg5_-dcj "documentation" 431
+($9 439 < 0_-fvi_hrnjywg5_-dcj "documentation" 437
 (name "documentation"
 )
 (value "Integer greater than zero"
 )
 (uid "0_-fvi_hrnjywg5_-dcj"))
-($9 434 < 0_-fvi_hrnjywg5_-dci "guid" 431
+($9 440 < 0_-fvi_hrnjywg5_-dci "guid" 437
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00001"
 )
 (uid "0_-fvi_hrnjywg5_-dci"))
-($15 435 < 0_-fvi_hrnjywg5_-dch "int_value_gt_0" 431
+($15 441 < 0_-fvi_hrnjywg5_-dch "int_value_gt_0" 437
 (name "int_value_gt_0"
 )
 (uid "0_-fvi_hrnjywg5_-dch")
@@ -2528,67 +2569,49 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:minExclusive value=\"0\"/>"
 ))
-($9 436 < 0_-fvi_hrnjywg5_-dcg "guid" 435
+($9 442 < 0_-fvi_hrnjywg5_-dcg "guid" 441
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00002"
 )
 (uid "0_-fvi_hrnjywg5_-dcg"))
-($7 437 < 0_-fvi_hrnjywg5_-dcf "PathString" 1
+($7 443 < 0_-fvi_hrnjywg5_-dcf "PathString" 1
 (name "PathString"
 )
 (uid "0_-fvi_hrnjywg5_-dcf"))
-($10 438 < 0_-fvi_hrnjywg5_-dce "#<anon> (PathString, SingleLine)" 437
+($10 444 < 0_-fvi_hrnjywg5_-dce "#<anon> (PathString, SingleLine)" 443
 (uid "0_-fvi_hrnjywg5_-dce"))
-($9 439 < 0_-fvi_hrnjywg5_-dcd "documentation" 437
+($9 445 < 0_-fvi_hrnjywg5_-dcd "documentation" 443
 (name "documentation"
 )
 (value "One-line, long string for file name 'path' attributes"
 )
 (uid "0_-fvi_hrnjywg5_-dcd"))
-($9 440 < 0_-fvi_hrnjywg5_-dcc "guid" 437
+($9 446 < 0_-fvi_hrnjywg5_-dcc "guid" 443
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00003"
 )
 (uid "0_-fvi_hrnjywg5_-dcc"))
-($15 441 < 0_-fvi_hrnjywg5_-dcb "contains_no_backslash" 437
-(name "contains_no_backslash"
-)
-(uid "0_-fvi_hrnjywg5_-dcb")
-(body "code:python"
-"_"
-"value.find(chr(92)) == -1"
-"_"
-"code:java"
-"_"
-"value.indexOf(92) == -1"
-))
-($9 442 < 0_-fvi_hrnjywg5_-dca "guid" 441
-(name "guid"
-)
-(value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00004"
-)
-(uid "0_-fvi_hrnjywg5_-dca"))
-($7 443 < 0_-fvi_hrnjywg5_-dc9 "SingleLine" 1
+($7 447 < 0_-fvi_hrnjywg5_-dc9 "SingleLine" 1
 (name "SingleLine"
 )
 (uid "0_-fvi_hrnjywg5_-dc9"))
-($10 444 < 0_-fvi_hrnjywg5_-dc8 "#<anon> (SingleLine, String)" 443
+($10 448 < 0_-fvi_hrnjywg5_-dc8 "#<anon> (SingleLine, String)" 447
 (uid "0_-fvi_hrnjywg5_-dc8"))
-($9 445 < 0_-fvi_hrnjywg5_-dc7 "documentation" 443
+($9 449 < 0_-fvi_hrnjywg5_-dc7 "documentation" 447
 (name "documentation"
 )
 (value "String not containing \\n or \\r"
 )
 (uid "0_-fvi_hrnjywg5_-dc7"))
-($9 446 < 0_-fvi_hrnjywg5_-dc6 "guid" 443
+($9 450 < 0_-fvi_hrnjywg5_-dc6 "guid" 447
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00005"
 )
 (uid "0_-fvi_hrnjywg5_-dc6"))
-($15 447 < 0_-fvi_hrnjywg5_-dc5 "contains_no_linebreak" 443
+($15 451 < 0_-fvi_hrnjywg5_-dc5 "contains_no_linebreak" 447
 (name "contains_no_linebreak"
 )
 (uid "0_-fvi_hrnjywg5_-dc5")
@@ -2604,31 +2627,31 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:pattern value=\".*\"/>"
 ))
-($9 448 < 0_-fvi_hrnjywg5_-dc4 "guid" 447
+($9 452 < 0_-fvi_hrnjywg5_-dc4 "guid" 451
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00006"
 )
 (uid "0_-fvi_hrnjywg5_-dc4"))
-($7 449 < 0_-fvi_hrnjywg5_-dc3 "PositiveFloat" 1
+($7 453 < 0_-fvi_hrnjywg5_-dc3 "PositiveFloat" 1
 (name "PositiveFloat"
 )
 (uid "0_-fvi_hrnjywg5_-dc3"))
-($10 450 < 0_-fvi_hrnjywg5_-dc2 "#<anon> (PositiveFloat, Float)" 449
+($10 454 < 0_-fvi_hrnjywg5_-dc2 "#<anon> (PositiveFloat, Float)" 453
 (uid "0_-fvi_hrnjywg5_-dc2"))
-($9 451 < 0_-fvi_hrnjywg5_-dc1 "documentation" 449
+($9 455 < 0_-fvi_hrnjywg5_-dc1 "documentation" 453
 (name "documentation"
 )
 (value "Float greater than 0"
 )
 (uid "0_-fvi_hrnjywg5_-dc1"))
-($9 452 < 0_-fvi_hrnjywg5_-dc0 "guid" 449
+($9 456 < 0_-fvi_hrnjywg5_-dc0 "guid" 453
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00007"
 )
 (uid "0_-fvi_hrnjywg5_-dc0"))
-($15 453 < 0_-fvi_hrnjywg5_-dbz "float_value_gt_0" 449
+($15 457 < 0_-fvi_hrnjywg5_-dbz "float_value_gt_0" 453
 (name "float_value_gt_0"
 )
 (uid "0_-fvi_hrnjywg5_-dbz")
@@ -2644,31 +2667,31 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:minExclusive value=\"0\"/>"
 ))
-($9 454 < 0_-fvi_hrnjywg5_-dby "guid" 453
+($9 458 < 0_-fvi_hrnjywg5_-dby "guid" 457
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00008"
 )
 (uid "0_-fvi_hrnjywg5_-dby"))
-($7 455 < 0_-fvi_hrnjywg5_-dbx "NonNegativeFloat" 1
+($7 459 < 0_-fvi_hrnjywg5_-dbx "NonNegativeFloat" 1
 (name "NonNegativeFloat"
 )
 (uid "0_-fvi_hrnjywg5_-dbx"))
-($10 456 < 0_-fvi_hrnjywg5_-dbw "#<anon> (NonNegativeFloat, Float)" 455
+($10 460 < 0_-fvi_hrnjywg5_-dbw "#<anon> (NonNegativeFloat, Float)" 459
 (uid "0_-fvi_hrnjywg5_-dbw"))
-($9 457 < 0_-fvi_hrnjywg5_-dbv "documentation" 455
+($9 461 < 0_-fvi_hrnjywg5_-dbv "documentation" 459
 (name "documentation"
 )
 (value "Float >= 0"
 )
 (uid "0_-fvi_hrnjywg5_-dbv"))
-($9 458 < 0_-fvi_hrnjywg5_-dbu "guid" 455
+($9 462 < 0_-fvi_hrnjywg5_-dbu "guid" 459
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00009"
 )
 (uid "0_-fvi_hrnjywg5_-dbu"))
-($15 459 < 0_-fvi_hrnjywg5_-dbt "float_value_ge_0" 455
+($15 463 < 0_-fvi_hrnjywg5_-dbt "float_value_ge_0" 459
 (name "float_value_ge_0"
 )
 (uid "0_-fvi_hrnjywg5_-dbt")
@@ -2684,31 +2707,31 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:minInclusive value=\"0.0\"/>"
 ))
-($9 460 < 0_-fvi_hrnjywg5_-dbs "guid" 459
+($9 464 < 0_-fvi_hrnjywg5_-dbs "guid" 463
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00010"
 )
 (uid "0_-fvi_hrnjywg5_-dbs"))
-($7 461 < 0_-fvi_hrnjywg5_-dbr "NonNegativeInt" 1
+($7 465 < 0_-fvi_hrnjywg5_-dbr "NonNegativeInt" 1
 (name "NonNegativeInt"
 )
 (uid "0_-fvi_hrnjywg5_-dbr"))
-($10 462 < 0_-fvi_hrnjywg5_-dbq "#<anon> (NonNegativeInt, Int)" 461
+($10 466 < 0_-fvi_hrnjywg5_-dbq "#<anon> (NonNegativeInt, Int)" 465
 (uid "0_-fvi_hrnjywg5_-dbq"))
-($9 463 < 0_-fvi_hrnjywg5_-dbp "documentation" 461
+($9 467 < 0_-fvi_hrnjywg5_-dbp "documentation" 465
 (name "documentation"
 )
 (value "Non-negative integer"
 )
 (uid "0_-fvi_hrnjywg5_-dbp"))
-($9 464 < 0_-fvi_hrnjywg5_-dbo "guid" 461
+($9 468 < 0_-fvi_hrnjywg5_-dbo "guid" 465
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00011"
 )
 (uid "0_-fvi_hrnjywg5_-dbo"))
-($15 465 < 0_-fvi_hrnjywg5_-dbn "int_value_ge_0" 461
+($15 469 < 0_-fvi_hrnjywg5_-dbn "int_value_ge_0" 465
 (name "int_value_ge_0"
 )
 (uid "0_-fvi_hrnjywg5_-dbn")
@@ -2724,17 +2747,17 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:minInclusive value=\"0\"/>"
 ))
-($9 466 < 0_-fvi_hrnjywg5_-dbm "guid" 465
+($9 470 < 0_-fvi_hrnjywg5_-dbm "guid" 469
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00012"
 )
 (uid "0_-fvi_hrnjywg5_-dbm"))
-($7 467 < 0_-fvi_hrnjywg5_-dbl "Dict" 1
+($7 471 < 0_-fvi_hrnjywg5_-dbl "Dict" 1
 (name "Dict"
 )
 (uid "0_-fvi_hrnjywg5_-dbl"))
-($9 468 < 0_-fvi_hrnjywg5_-dbk "documentation" 467
+($9 472 < 0_-fvi_hrnjywg5_-dbk "documentation" 471
 (name "documentation"
 )
 (value "Basic Data Type, handling dictionary/mapping"
@@ -2743,107 +2766,107 @@ objectdomain.uml.core.Stereotype-owns $19
 "Only allowed for MetaParameters."
 )
 (uid "0_-fvi_hrnjywg5_-dbk"))
-($9 469 < 0_-fvi_hrnjywg5_-dbj "guid" 467
+($9 473 < 0_-fvi_hrnjywg5_-dbj "guid" 471
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:54_00013"
 )
 (uid "0_-fvi_hrnjywg5_-dbj"))
-($9 470 < 0_-fvi_hrnjywg5_-dbi "typeCode:java" 467
+($9 474 < 0_-fvi_hrnjywg5_-dbi "typeCode:java" 471
 (name "typeCode:java"
 )
 (value "java.util.Map"
 )
 (uid "0_-fvi_hrnjywg5_-dbi"))
-($9 471 < 0_-fvi_hrnjywg5_-dbh "typeCode:xml" 467
+($9 475 < 0_-fvi_hrnjywg5_-dbh "typeCode:xml" 471
 (name "typeCode:xml"
 )
 (value "Dict"
 )
 (uid "0_-fvi_hrnjywg5_-dbh"))
-($9 472 < 0_-fvi_hrnjywg5_-dbg "typeCode:python" 467
+($9 476 < 0_-fvi_hrnjywg5_-dbg "typeCode:python" 471
 (name "typeCode:python"
 )
 (value "Dict"
 )
 (uid "0_-fvi_hrnjywg5_-dbg"))
-($7 473 < 0_-fvi_hrnjywg5_-dbf "DbTopObject" 1
+($7 477 < 0_-fvi_hrnjywg5_-dbf "DbTopObject" 1
 (name "DbTopObject"
 )
 (uid "0_-fvi_hrnjywg5_-dbf")
 (isAbstract true))
-($9 474 < 0_-fvi_hrnjywg5_-dbe "documentation" 473
+($9 478 < 0_-fvi_hrnjywg5_-dbe "documentation" 477
 (name "documentation"
 )
 (value "Alternative class to FileTopObject - to be filled in"
 )
 (uid "0_-fvi_hrnjywg5_-dbe"))
-($9 475 < 0_-fvi_hrnjywg5_-dbd "guid" 473
+($9 479 < 0_-fvi_hrnjywg5_-dbd "guid" 477
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00001"
 )
 (uid "0_-fvi_hrnjywg5_-dbd"))
-($9 476 < 0_-fvi_hrnjywg5_-dbc "specificImplementation" 473
+($9 480 < 0_-fvi_hrnjywg5_-dbc "specificImplementation" 477
 (name "specificImplementation"
 )
 (value "db"
 )
 (uid "0_-fvi_hrnjywg5_-dbc"))
-($7 477 < 0_-fvi_hrnjywg5_-dbb "TopObject" 1
+($7 481 < 0_-fvi_hrnjywg5_-dbb "TopObject" 1
 (name "TopObject"
 )
 (uid "0_-fvi_hrnjywg5_-dbb")
 (isAbstract true))
-($8 478 < 0_-fvi_hrnjywg5_-dba "guid" 477
+($8 482 < 0_-fvi_hrnjywg5_-dba "guid" 481
 (changeability "frozen")
 (name "guid"
 )
 (uid "0_-fvi_hrnjywg5_-dba")
 (multiplicity "1"))
-($9 479 < 0_-fvi_hrnjywg5_-db9 "documentation" 478
+($9 483 < 0_-fvi_hrnjywg5_-db9 "documentation" 482
 (name "documentation"
 )
 (value "global unique identifier - set by implementation."
 )
 (uid "0_-fvi_hrnjywg5_-db9"))
-($9 480 < 0_-fvi_hrnjywg5_-db8 "isAutomatic" 478
+($9 484 < 0_-fvi_hrnjywg5_-db8 "isAutomatic" 482
 (name "isAutomatic"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-db8"))
-($9 481 < 0_-fvi_hrnjywg5_-db7 "guid" 478
+($9 485 < 0_-fvi_hrnjywg5_-db7 "guid" 482
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:26_00002"
 )
 (uid "0_-fvi_hrnjywg5_-db7"))
-($11 482 < 0_-fvi_hrnjywg5_-db6 "getPackageLocator" 477
+($11 486 < 0_-fvi_hrnjywg5_-db6 "getPackageLocator" 481
 (name "getPackageLocator"
 )
 (uid "0_-fvi_hrnjywg5_-db6")
 (isQuery true))
-($9 483 < 0_-fvi_hrnjywg5_-db5 "documentation" 482
+($9 487 < 0_-fvi_hrnjywg5_-db5 "documentation" 486
 (name "documentation"
 )
 (value "getter for derived link packageLocator"
 )
 (uid "0_-fvi_hrnjywg5_-db5"))
-($9 484 < 0_-fvi_hrnjywg5_-db4 "opType" 482
+($9 488 < 0_-fvi_hrnjywg5_-db4 "opType" 486
 (name "opType"
 )
 (value "get"
 )
 (uid "0_-fvi_hrnjywg5_-db4"))
-($9 485 < 0_-fvi_hrnjywg5_-db3 "code:python" 482
+($9 489 < 0_-fvi_hrnjywg5_-db3 "code:python" 486
 (name "code:python"
 )
 (value "ff = self.root.findFirstPackageLocator"
 "result = ff(targetName=self.packageName) or ff(targetName='any')"
 )
 (uid "0_-fvi_hrnjywg5_-db3"))
-($9 486 < 0_-fvi_hrnjywg5_-db2 "code:java" 482
+($9 490 < 0_-fvi_hrnjywg5_-db2 "code:java" 486
 (name "code:java"
 )
 (value "memops.api.Implementation.MemopsRoot root = getRoot();"
@@ -2852,13 +2875,13 @@ objectdomain.uml.core.Stereotype-owns $19
 "  result = root.findFirstPackageLocator(\"targetName\", \"any\");"
 )
 (uid "0_-fvi_hrnjywg5_-db2"))
-($9 487 < 0_-fvi_hrnjywg5_-db1 "guid" 482
+($9 491 < 0_-fvi_hrnjywg5_-db1 "guid" 486
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-23-17:23:00_00001"
 )
 (uid "0_-fvi_hrnjywg5_-db1"))
-($8 488 < 0_-m68_hsem1x8h_-p98 "_lastId" 477
+($8 492 < 0_-m68_hsem1x8h_-p98 "_lastId" 481
 (initialValue "0"
 )
 (changeability "frozen")
@@ -2866,81 +2889,81 @@ objectdomain.uml.core.Stereotype-owns $19
 )
 (uid "0_-m68_hsem1x8h_-p98")
 (multiplicity "1"))
-($9 489 < 0_-m68_hsem1x8h_-p97 "documentation" 488
+($9 493 < 0_-m68_hsem1x8h_-p97 "documentation" 492
 (name "documentation"
 )
 (value "Last ID used among descendants of topObject"
 )
 (uid "0_-m68_hsem1x8h_-p97"))
-($9 490 < 0_-m68_hsem1x8h_-p96 "isAutomatic" 488
+($9 494 < 0_-m68_hsem1x8h_-p96 "isAutomatic" 492
 (name "isAutomatic"
 )
 (value "True"
 )
 (uid "0_-m68_hsem1x8h_-p96"))
-($9 491 < 0_-m68_hsem9l6q_-p98 "guid" 488
+($9 495 < 0_-m68_hsem9l6q_-p98 "guid" 492
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2014-03-05-13:04:27_00001"
 )
 (uid "0_-m68_hsem9l6q_-p98"))
-($10 492 < 0_-fvi_hrnjywg5_-db0 "#<anon> (TopObject, DbTopObject)" 477
+($10 496 < 0_-fvi_hrnjywg5_-db0 "#<anon> (TopObject, DbTopObject)" 481
 (uid "0_-fvi_hrnjywg5_-db0"))
-($10 493 < 0_-fvi_hrnjywg5_-daz "#<anon> (TopObject, DataObject)" 477
+($10 497 < 0_-fvi_hrnjywg5_-daz "#<anon> (TopObject, DataObject)" 481
 (uid "0_-fvi_hrnjywg5_-daz"))
-($13 494 < 0_-fvi_hrnjywg5_-day "#<anon> (TopObject, PackageLocator)##," 477
+($13 498 < 0_-fvi_hrnjywg5_-day "#<anon> (TopObject, PackageLocator)##," 481
 (name "")
 (uid "0_-fvi_hrnjywg5_-day"))
-($14 495 < 0_-fvi_hrnjywg5_-dax "#0" 494
+($14 499 < 0_-fvi_hrnjywg5_-dax "#0" 498
 (uid "0_-fvi_hrnjywg5_-dax")
 (isNavigable false))
-($14 496 < 0_-fvi_hrnjywg5_-daw "#1" 494
+($14 500 < 0_-fvi_hrnjywg5_-daw "#1" 498
 (changeability "frozen")
 (uid "0_-fvi_hrnjywg5_-daw")
 (multiplicity "1"))
-($9 497 < 0_-fvi_hrnjywg5_-dav "documentation" 496
+($9 501 < 0_-fvi_hrnjywg5_-dav "documentation" 500
 (name "documentation"
 )
 (value "Package locator relevant for TopObject"
 )
 (uid "0_-fvi_hrnjywg5_-dav"))
-($9 498 < 0_-fvi_hrnjywg5_-dau "guid" 496
+($9 502 < 0_-fvi_hrnjywg5_-dau "guid" 500
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-23-17:22:59_00001"
 )
 (uid "0_-fvi_hrnjywg5_-dau"))
-($9 499 < 0_-fvi_hrnjywg5_-dat "isDerived" 494
+($9 503 < 0_-fvi_hrnjywg5_-dat "isDerived" 498
 (name "isDerived"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-dat"))
-($10 500 < 0_-fvi_hrnjywg5_-das "#<anon> (TopObject, FileTopObject)" 477
+($10 504 < 0_-fvi_hrnjywg5_-das "#<anon> (TopObject, FileTopObject)" 481
 (uid "0_-fvi_hrnjywg5_-das"))
-($9 501 < 0_-fvi_hrnjywg5_-dar "documentation" 477
+($9 505 < 0_-fvi_hrnjywg5_-dar "documentation" 481
 (name "documentation"
 )
 (value "Superclass for TopObjects (except for MemopsRoot). The attributes and operations are different in File and Db implementations"
 )
 (uid "0_-fvi_hrnjywg5_-dar"))
-($9 502 < 0_-fvi_hrnjywg5_-daq "guid" 477
+($9 506 < 0_-fvi_hrnjywg5_-daq "guid" 481
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00002"
 )
 (uid "0_-fvi_hrnjywg5_-daq"))
-($9 503 < 0_-fvi_hrnjywg5_-dap "partitionsChildren" 477
+($9 507 < 0_-fvi_hrnjywg5_-dap "partitionsChildren" 481
 (name "partitionsChildren"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-dap"))
-($7 504 < 0_-fvi_hrnjywg5_-dao "PackageLocator" 1
+($7 508 < 0_-fvi_hrnjywg5_-dao "PackageLocator" 1
 (name "PackageLocator"
 )
 (uid "0_-fvi_hrnjywg5_-dao"))
-($8 505 < 0_-fvi_hrnjywg5_-dan "targetName" 504
+($8 509 < 0_-fvi_hrnjywg5_-dan "targetName" 508
 (initialValue "any"
 )
 (changeability "frozen")
@@ -2948,69 +2971,69 @@ objectdomain.uml.core.Stereotype-owns $19
 )
 (uid "0_-fvi_hrnjywg5_-dan")
 (multiplicity "1"))
-($9 506 < 0_-fvi_hrnjywg5_-dam "documentation" 505
+($9 510 < 0_-fvi_hrnjywg5_-dam "documentation" 509
 (name "documentation"
 )
 (value "Qualified name of relevant package. If set to 'any' covers all packages that do not have  a specific PackageLocator."
 )
 (uid "0_-fvi_hrnjywg5_-dam"))
-($9 507 < 0_-fvi_hrnjywg5_-dal "guid" 505
+($9 511 < 0_-fvi_hrnjywg5_-dal "guid" 509
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:27_00006"
 )
 (uid "0_-fvi_hrnjywg5_-dal"))
-($13 508 < 0_-fvi_hrnjywg5_-dak "#<anon> (PackageLocator, Repository)##stored,repositories" 504
+($13 512 < 0_-fvi_hrnjywg5_-dak "#<anon> (PackageLocator, Repository)##stored,repositories" 508
 (name "")
 (uid "0_-fvi_hrnjywg5_-dak"))
-($14 509 < 0_-fvi_hrnjywg5_-daj "stored#0" 508
+($14 513 < 0_-fvi_hrnjywg5_-daj "stored#0" 512
 (name "stored"
 )
 (uid "0_-fvi_hrnjywg5_-daj")
 (multiplicity "*"))
-($9 510 < 0_-fvi_hrnjywg5_-dai "documentation" 509
+($9 514 < 0_-fvi_hrnjywg5_-dai "documentation" 513
 (name "documentation"
 )
 (value "Groups of packages (LocationInfo) stored in repository."
 )
 (uid "0_-fvi_hrnjywg5_-dai"))
-($9 511 < 0_-fvi_hrnjywg5_-dah "baseName" 509
+($9 515 < 0_-fvi_hrnjywg5_-dah "baseName" 513
 (name "baseName"
 )
 (value "stored"
 )
 (uid "0_-fvi_hrnjywg5_-dah"))
-($9 512 < 0_-fvi_hrnjywg5_-dag "guid" 509
+($9 516 < 0_-fvi_hrnjywg5_-dag "guid" 513
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:27_00004"
 )
 (uid "0_-fvi_hrnjywg5_-dag"))
-($14 513 < 0_-fvi_hrnjywg5_-daf "repositories#1" 508
+($14 517 < 0_-fvi_hrnjywg5_-daf "repositories#1" 512
 (isOrdered true)
 (name "repositories"
 )
 (uid "0_-fvi_hrnjywg5_-daf")
 (multiplicity "1..*"))
-($9 514 < 0_-fvi_hrnjywg5_-dae "documentation" 513
+($9 518 < 0_-fvi_hrnjywg5_-dae "documentation" 517
 (name "documentation"
 )
 (value "repositories to search for data for packageLocaator packages - ordered to form a search path"
 )
 (uid "0_-fvi_hrnjywg5_-dae"))
-($9 515 < 0_-fvi_hrnjywg5_-dad "baseName" 513
+($9 519 < 0_-fvi_hrnjywg5_-dad "baseName" 517
 (name "baseName"
 )
 (value "repository"
 )
 (uid "0_-fvi_hrnjywg5_-dad"))
-($9 516 < 0_-fvi_hrnjywg5_-dac "guid" 513
+($9 520 < 0_-fvi_hrnjywg5_-dac "guid" 517
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:27_00005"
 )
 (uid "0_-fvi_hrnjywg5_-dac"))
-($15 517 < 0_-fvi_hrnjywg5_-dab "value_is_not_backup_repository" 513
+($15 521 < 0_-fvi_hrnjywg5_-dab "value_is_not_backup_repository" 517
 (name "value_is_not_backup_repository"
 )
 (uid "0_-fvi_hrnjywg5_-dab")
@@ -3022,135 +3045,135 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "other.getName() != \"backup\""
 ))
-($9 518 < 0_-fvi_hrnjywg5_-daa "guid" 517
+($9 522 < 0_-fvi_hrnjywg5_-daa "guid" 521
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-23-16:26:07_00001"
 )
 (uid "0_-fvi_hrnjywg5_-daa"))
-($10 519 < 0_-fvi_hrnjywg5_-da9 "#<anon> (PackageLocator, ImplementationObject)" 504
+($10 523 < 0_-fvi_hrnjywg5_-da9 "#<anon> (PackageLocator, ImplementationObject)" 508
 (uid "0_-fvi_hrnjywg5_-da9"))
-($9 520 < 0_-fvi_hrnjywg5_-da8 "documentation" 504
+($9 524 < 0_-fvi_hrnjywg5_-da8 "documentation" 508
 (name "documentation"
 )
 (value "Storage locations for one or more packages"
 )
 (uid "0_-fvi_hrnjywg5_-da8"))
-($9 521 < 0_-fvi_hrnjywg5_-da7 "guid" 504
+($9 525 < 0_-fvi_hrnjywg5_-da7 "guid" 508
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00003"
 )
 (uid "0_-fvi_hrnjywg5_-da7"))
-($9 522 < 0_-fvi_hrnjywg5_-da6 "keyNames" 504
+($9 526 < 0_-fvi_hrnjywg5_-da6 "keyNames" 508
 (name "keyNames"
 )
 (value "targetName"
 )
 (uid "0_-fvi_hrnjywg5_-da6"))
-($7 523 < 0_-fvi_hrnjywg5_-da5 "Repository" 1
+($7 527 < 0_-fvi_hrnjywg5_-da5 "Repository" 1
 (name "Repository"
 )
 (uid "0_-fvi_hrnjywg5_-da5"))
-($8 524 < 0_-fvi_hrnjywg5_-da4 "name" 523
+($8 528 < 0_-fvi_hrnjywg5_-da4 "name" 527
 (changeability "frozen")
 (name "name"
 )
 (uid "0_-fvi_hrnjywg5_-da4")
 (multiplicity "1"))
-($9 525 < 0_-fvi_hrnjywg5_-da3 "documentation" 524
+($9 529 < 0_-fvi_hrnjywg5_-da3 "documentation" 528
 (name "documentation"
 )
 (value "name of repository"
 )
 (uid "0_-fvi_hrnjywg5_-da3"))
-($9 526 < 0_-fvi_hrnjywg5_-da2 "guid" 524
+($9 530 < 0_-fvi_hrnjywg5_-da2 "guid" 528
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:28_00029"
 )
 (uid "0_-fvi_hrnjywg5_-da2"))
-($8 527 < 0_-fvi_hrnjywg5_-da1 "format" 523
+($8 531 < 0_-fvi_hrnjywg5_-da1 "format" 527
 (initialValue "xml"
 )
 (name "format"
 )
 (uid "0_-fvi_hrnjywg5_-da1")
 (multiplicity "1"))
-($9 528 < 0_-fvi_hrnjywg5_-da0 "documentation" 527
+($9 532 < 0_-fvi_hrnjywg5_-da0 "documentation" 531
 (name "documentation"
 )
 (value "Format in which data are supplied (default is 'xml', meaning standard CCPN XML). May differ from the format in which data are actually stored."
 )
 (uid "0_-fvi_hrnjywg5_-da0"))
-($9 529 < 0_-fvi_hrnjywg5_-d9z "guid" 527
+($9 533 < 0_-fvi_hrnjywg5_-d9z "guid" 531
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:28_00030"
 )
 (uid "0_-fvi_hrnjywg5_-d9z"))
-($8 530 < 0_-fvi_hrnjywg5_-d9y "url" 523
+($8 534 < 0_-fvi_hrnjywg5_-d9y "url" 527
 (name "url"
 )
 (uid "0_-fvi_hrnjywg5_-d9y")
 (multiplicity "1"))
-($9 531 < 0_-fvi_hrnjywg5_-d9x "documentation" 530
+($9 535 < 0_-fvi_hrnjywg5_-d9x "documentation" 534
 (name "documentation"
 )
 (value "Url of data repository"
 )
 (uid "0_-fvi_hrnjywg5_-d9x"))
-($9 532 < 0_-fvi_hrnjywg5_-d9w "guid" 530
+($9 536 < 0_-fvi_hrnjywg5_-d9w "guid" 534
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:28_00031"
 )
 (uid "0_-fvi_hrnjywg5_-d9w"))
-($11 533 < 0_-fvi_hrnjywg5_-d9v "getFileLocation#Word##PathString" 523
+($11 537 < 0_-fvi_hrnjywg5_-d9v "getFileLocation#Word##PathString" 527
 (name "getFileLocation"
 )
 (uid "0_-fvi_hrnjywg5_-d9v")
 (isQuery true))
-($12 534 < 0_-fvi_hrnjywg5_-d9u "packageName" 533
+($12 538 < 0_-fvi_hrnjywg5_-d9u "packageName" 537
 (name "packageName"
 )
 (uid "0_-fvi_hrnjywg5_-d9u"))
-($9 535 < 0_-fvi_hrnjywg5_-d9t "documentation" 534
+($9 539 < 0_-fvi_hrnjywg5_-d9t "documentation" 538
 (name "documentation"
 )
 (value "Name of package to get location for"
 )
 (uid "0_-fvi_hrnjywg5_-d9t"))
-($9 536 < 0_-fvi_hrnjywg5_-d9s "guid" 534
+($9 540 < 0_-fvi_hrnjywg5_-d9s "guid" 538
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-24-13:22:35_00004"
 )
 (uid "0_-fvi_hrnjywg5_-d9s"))
-($12 537 < 0_-fvi_hrnjywg5_-d9r "result" 533
+($12 541 < 0_-fvi_hrnjywg5_-d9r "result" 537
 (name "result"
 )
 (kind "return")
 (uid "0_-fvi_hrnjywg5_-d9r"))
-($9 538 < 0_-fvi_hrnjywg5_-d9q "guid" 537
+($9 542 < 0_-fvi_hrnjywg5_-d9q "guid" 541
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-25-16:32:34_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d9q"))
-($9 539 < 0_-fvi_hrnjywg5_-d9p "documentation" 533
+($9 543 < 0_-fvi_hrnjywg5_-d9p "documentation" 537
 (name "documentation"
 )
 (value "get absolute file location for TopObject in repository"
 )
 (uid "0_-fvi_hrnjywg5_-d9p"))
-($9 540 < 0_-fvi_hrnjywg5_-d9o "opType" 533
+($9 544 < 0_-fvi_hrnjywg5_-d9o "opType" 537
 (name "opType"
 )
 (value "otherQuery"
 )
 (uid "0_-fvi_hrnjywg5_-d9o"))
-($9 541 < 0_-fvi_hrnjywg5_-d9n "code:java" 533
+($9 545 < 0_-fvi_hrnjywg5_-d9n "code:java" 537
 (name "code:java"
 )
 (value "memops.api.Implementation.Url url = getUrl();"
@@ -3166,7 +3189,7 @@ objectdomain.uml.core.Stereotype-owns $19
 "}"
 )
 (uid "0_-fvi_hrnjywg5_-d9n"))
-($9 542 < 0_-fvi_hrnjywg5_-d9m "code:python" 533
+($9 546 < 0_-fvi_hrnjywg5_-d9m "code:python" 537
 (name "code:python"
 )
 (value "url = self.url"
@@ -3180,54 +3203,54 @@ objectdomain.uml.core.Stereotype-owns $19
 "  raise ApiError(\"getFileLocation not implemented for url.protocol == '%s'\" % protocol)"
 )
 (uid "0_-fvi_hrnjywg5_-d9m"))
-($9 543 < 0_-fvi_hrnjywg5_-d9l "guid" 533
+($9 547 < 0_-fvi_hrnjywg5_-d9l "guid" 537
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-24-13:22:35_00003"
 )
 (uid "0_-fvi_hrnjywg5_-d9l"))
-($10 544 < 0_-fvi_hrnjywg5_-d9k "#<anon> (Repository, ImplementationObject)" 523
+($10 548 < 0_-fvi_hrnjywg5_-d9k "#<anon> (Repository, ImplementationObject)" 527
 (uid "0_-fvi_hrnjywg5_-d9k"))
-($9 545 < 0_-fvi_hrnjywg5_-d9j "documentation" 523
+($9 549 < 0_-fvi_hrnjywg5_-d9j "documentation" 527
 (name "documentation"
 )
 (value "Data repository - database, directory, or server, where data are stored"
 )
 (uid "0_-fvi_hrnjywg5_-d9j"))
-($9 546 < 0_-fvi_hrnjywg5_-d9i "guid" 523
+($9 550 < 0_-fvi_hrnjywg5_-d9i "guid" 527
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00004"
 )
 (uid "0_-fvi_hrnjywg5_-d9i"))
-($9 547 < 0_-fvi_hrnjywg5_-d9h "keyNames" 523
+($9 551 < 0_-fvi_hrnjywg5_-d9h "keyNames" 527
 (name "keyNames"
 )
 (value "name"
 )
 (uid "0_-fvi_hrnjywg5_-d9h"))
-($7 548 < 0_-fvi_hrnjywg5_-d9g "DataObject" 1
+($7 552 < 0_-fvi_hrnjywg5_-d9g "DataObject" 1
 (name "DataObject"
 )
 (uid "0_-fvi_hrnjywg5_-d9g")
 (isAbstract true))
-($8 549 < ajvq9s_joo_ipzkfx5x_-p98 "ccpnInternalData" 548
+($8 553 < ajvq9s_joo_ipzkfx5x_-p98 "ccpnInternalData" 552
 (name "ccpnInternalData"
 )
 (uid "ajvq9s_joo_ipzkfx5x_-p98"))
-($9 550 < ajvq9s_joo_ipzkfx5x_-p97 "documentation" 549
+($9 554 < ajvq9s_joo_ipzkfx5x_-p97 "documentation" 553
 (name "documentation"
 )
 (value "Multiple-type attribute - A dictionary that can contain any of the several types supported by the Multiple data type. Allows storing arbitrary data structures. For use by CCPN applications only."
 )
 (uid "ajvq9s_joo_ipzkfx5x_-p97"))
-($9 551 < ajvq9s_joo_ipzkfx5x_-p96 "guid" 549
+($9 555 < ajvq9s_joo_ipzkfx5x_-p96 "guid" 553
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2016-06-28-10:49:27_00001"
 )
 (uid "ajvq9s_joo_ipzkfx5x_-p96"))
-($15 552 < 0_-imz_irimrrdy_-p98 "ccpnInternalData_must_be_None_or_dictionary" 549
+($15 556 < 0_-imz_irimrrdy_-p98 "ccpnInternalData_must_be_None_or_dictionary" 553
 (name "ccpnInternalData_must_be_None_or_dictionary"
 )
 (uid "0_-imz_irimrrdy_-p98")
@@ -3235,194 +3258,194 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "value is None or isinstance(value, dict)"
 ))
-($9 553 < ajvq9s_-f39_irjhdkec_-p98 "guid" 552
+($9 557 < ajvq9s_-f39_irjhdkec_-p98 "guid" 556
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2016-08-06-16:11:51_00001"
 )
 (uid "ajvq9s_-f39_irjhdkec_-p98"))
-($8 554 < 0_-fvi_hrnjywg5_-d9f "applicationData" 548
+($8 558 < 0_-fvi_hrnjywg5_-d9f "applicationData" 552
 (name "applicationData"
 )
 (uid "0_-fvi_hrnjywg5_-d9f")
 (multiplicity "*"))
-($9 555 < 0_-fvi_hrnjywg5_-d9e "documentation" 554
+($9 559 < 0_-fvi_hrnjywg5_-d9e "documentation" 558
 (name "documentation"
 )
 (value "Application-specific data"
 )
 (uid "0_-fvi_hrnjywg5_-d9e"))
-($9 556 < 0_-fvi_hrnjywg5_-d9d "baseName" 554
+($9 560 < 0_-fvi_hrnjywg5_-d9d "baseName" 558
 (name "baseName"
 )
 (value "applicationData"
 )
 (uid "0_-fvi_hrnjywg5_-d9d"))
-($9 557 < 0_-fvi_hrnjywg5_-d9c "guid" 554
+($9 561 < 0_-fvi_hrnjywg5_-d9c "guid" 558
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:27_00007"
 )
 (uid "0_-fvi_hrnjywg5_-d9c"))
-($8 558 < 0_-m68_hsbqewyc_-p90 "_ID" 548
+($8 562 < 0_-m68_hsbqewyc_-p90 "_ID" 552
 (changeability "frozen")
 (name "_ID"
 )
 (uid "0_-m68_hsbqewyc_-p90")
 (multiplicity "1"))
-($9 559 < 0_-m68_hsbqewyc_-p8z "documentation" 558
+($9 563 < 0_-m68_hsbqewyc_-p8z "documentation" 562
 (name "documentation"
 )
 (value "Persistent object ID"
 )
 (uid "0_-m68_hsbqewyc_-p8z"))
-($9 560 < 0_-m68_hsbqewyc_-p8v "isAutomatic" 558
+($9 564 < 0_-m68_hsbqewyc_-p8v "isAutomatic" 562
 (name "isAutomatic"
 )
 (value "True"
 )
 (uid "0_-m68_hsbqewyc_-p8v"))
-($9 561 < 0_-m68_hsbqewyc_-p8t "guid" 558
+($9 565 < 0_-m68_hsbqewyc_-p8t "guid" 562
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2014-03-03-16:24:15_00001"
 )
 (uid "0_-m68_hsbqewyc_-p8t"))
-($8 562 < 0_joo_klxe63w6_-p97 "_uniqueId" 548
+($8 566 < 0_joo_klxe63w6_-p97 "_uniqueId" 552
 (name "_uniqueId"
 )
 (uid "0_joo_klxe63w6_-p97"))
-($9 563 < 0_joo_klxe63w6_-p96 "documentation" 562
+($9 567 < 0_joo_klxe63w6_-p96 "documentation" 566
 (name "documentation"
 )
 (value "Persistent Id based on classType"
 )
 (uid "0_joo_klxe63w6_-p96"))
-($9 564 < 0_joo_klxe63w6_-p8h "guid" 562
+($9 568 < 0_joo_klxe63w6_-p8h "guid" 566
 (name "guid"
 )
 (value "www.ccpn.ac.uk_EJB_2021-03-07-09:38:33_00001"
 )
 (uid "0_joo_klxe63w6_-p8h"))
-($8 565 < 0_joo_kvis5wn8_-p98 "_objectVersion" 548
+($8 569 < 0_joo_kvis5wn8_-p98 "_objectVersion" 552
 (name "_objectVersion"
 )
 (uid "0_joo_kvis5wn8_-p98"))
-($9 566 < 0_joo_kvis5wn8_-p97 "documentation" 565
+($9 570 < 0_joo_kvis5wn8_-p97 "documentation" 569
 (name "documentation"
 )
 (value "Version when the object was last updated"
 )
 (uid "0_joo_kvis5wn8_-p97"))
-($9 567 < 0_joo_kvitxafn_-p98 "guid" 565
+($9 571 < 0_joo_kvitxafn_-p98 "guid" 569
 (name "guid"
 )
 (value "www.ccpn.ac.uk_EJB_2021-11-03-01:18:04_00001"
 )
 (uid "0_joo_kvitxafn_-p98"))
-($8 568 < 0_joo_ky4x6o86_-p96 "collectionData" 548
+($8 572 < 0_joo_ky4x6o86_-p96 "collectionData" 552
 (name "collectionData"
 )
 (uid "0_joo_ky4x6o86_-p96"))
-($9 569 < 0_joo_ky4x6o86_-p95 "documentation" 568
+($9 573 < 0_joo_ky4x6o86_-p95 "documentation" 572
 (name "documentation"
 )
 (value "holds information about collection linkages - list of pids or pandas dataframe"
 )
 (uid "0_joo_ky4x6o86_-p95"))
-($9 570 < 0_joo_ky4x6o86_-p91 "guid" 568
+($9 574 < 0_joo_ky4x6o86_-p91 "guid" 572
 (name "guid"
 )
 (value "www.ccpn.ac.uk_EJB_2022-01-07-21:58:06_00001"
 )
 (uid "0_joo_ky4x6o86_-p91"))
-($8 571 < 0_-dfu_kybji995_-p98 "_nefId" 548
+($8 575 < 0_-dfu_kybji995_-p98 "_nefId" 552
 (name "_nefId"
 )
 (uid "0_-dfu_kybji995_-p98"))
-($9 572 < 0_-dfu_kybji995_-p97 "documentation" 571
+($9 576 < 0_-dfu_kybji995_-p97 "documentation" 575
 (name "documentation"
 )
 (value "Stores the reference to the first occurrence of a _uniqueId."
 "Gives a persistent id for nef import/export."
 )
 (uid "0_-dfu_kybji995_-p97"))
-($9 573 < 0_-dfu_kybji995_-p8z "guid" 571
+($9 577 < 0_-dfu_kybji995_-p8z "guid" 575
 (name "guid"
 )
 (value "www.ccpn.ac.uk_EJB_2022-01-12-13:21:08_00001"
 )
 (uid "0_-dfu_kybji995_-p8z"))
-($13 574 < 0_-fvi_hrnjywg5_-d95 "#<anon> (DataObject, TopObject)##," 548
+($13 578 < 0_-fvi_hrnjywg5_-d95 "#<anon> (DataObject, TopObject)##," 552
 (name "")
 (uid "0_-fvi_hrnjywg5_-d95"))
-($14 575 < 0_-fvi_hrnjywg5_-d94 "#0" 574
+($14 579 < 0_-fvi_hrnjywg5_-d94 "#0" 578
 (uid "0_-fvi_hrnjywg5_-d94")
 (isNavigable false))
-($14 576 < 0_-fvi_hrnjywg5_-d93 "#1" 574
+($14 580 < 0_-fvi_hrnjywg5_-d93 "#1" 578
 (changeability "frozen")
 (uid "0_-fvi_hrnjywg5_-d93")
 (multiplicity "1"))
-($9 577 < 0_-fvi_hrnjywg5_-d92 "documentation" 576
+($9 581 < 0_-fvi_hrnjywg5_-d92 "documentation" 580
 (name "documentation"
 )
 (value "TopObject - topmost parent in package."
 )
 (uid "0_-fvi_hrnjywg5_-d92"))
-($9 578 < 0_-fvi_hrnjywg5_-d91 "guid" 576
+($9 582 < 0_-fvi_hrnjywg5_-d91 "guid" 580
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-12-31-09:00:59_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d91"))
-($9 579 < 0_-fvi_hrnjywg5_-d90 "isImplementation" 574
+($9 583 < 0_-fvi_hrnjywg5_-d90 "isImplementation" 578
 (name "isImplementation"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d90"))
-($10 580 < 0_-fvi_hrnjywg5_-d8z "#<anon> (DataObject, MemopsObject)" 548
+($10 584 < 0_-fvi_hrnjywg5_-d8z "#<anon> (DataObject, MemopsObject)" 552
 (uid "0_-fvi_hrnjywg5_-d8z"))
-($9 581 < 0_-fvi_hrnjywg5_-d8y "documentation" 548
+($9 585 < 0_-fvi_hrnjywg5_-d8y "documentation" 552
 (name "documentation"
 )
 (value "Superclass for non-implementation classes"
 )
 (uid "0_-fvi_hrnjywg5_-d8y"))
-($9 582 < 0_-fvi_hrnjywg5_-d8x "guid" 548
+($9 586 < 0_-fvi_hrnjywg5_-d8x "guid" 552
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00005"
 )
 (uid "0_-fvi_hrnjywg5_-d8x"))
-($7 583 < 0_-fvi_hrnjywg5_-d8w "FileMemopsRoot" 1
+($7 587 < 0_-fvi_hrnjywg5_-d8w "FileMemopsRoot" 1
 (name "FileMemopsRoot"
 )
 (uid "0_-fvi_hrnjywg5_-d8w")
 (isAbstract true))
-($11 584 < 0_-fvi_hrnjywg5_-d8v "saveModified" 583
+($11 588 < 0_-fvi_hrnjywg5_-d8v "saveModified" 587
 (name "saveModified"
 )
 (uid "0_-fvi_hrnjywg5_-d8v"))
-($9 585 < 0_-fvi_hrnjywg5_-d8u "documentation" 584
+($9 589 < 0_-fvi_hrnjywg5_-d8u "documentation" 588
 (name "documentation"
 )
 (value "Save all modified data"
 )
 (uid "0_-fvi_hrnjywg5_-d8u"))
-($9 586 < 0_-fvi_hrnjywg5_-d8t "opType" 584
+($9 590 < 0_-fvi_hrnjywg5_-d8t "opType" 588
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d8t"))
-($9 587 < 0_-fvi_hrnjywg5_-d8s "guid" 584
+($9 591 < 0_-fvi_hrnjywg5_-d8s "guid" 588
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:26_00006"
 )
 (uid "0_-fvi_hrnjywg5_-d8s"))
-($9 588 < 0_-fvi_hrnjywg5_-d8r "code:java" 584
+($9 592 < 0_-fvi_hrnjywg5_-d8r "code:java" 588
 (name "code:java"
 )
 (value "// NB must be done by direct access"
@@ -3439,7 +3462,7 @@ objectdomain.uml.core.Stereotype-owns $19
 "  save();"
 )
 (uid "0_-fvi_hrnjywg5_-d8r"))
-($9 589 < 0_-fvi_hrnjywg5_-d8q "code:python" 584
+($9 593 < 0_-fvi_hrnjywg5_-d8q "code:python" 588
 (name "code:python"
 )
 (value "# NB must be done by direct access"
@@ -3454,23 +3477,23 @@ objectdomain.uml.core.Stereotype-owns $19
 "  self.save()"
 )
 (uid "0_-fvi_hrnjywg5_-d8q"))
-($11 590 < 0_-fvi_hrnjywg5_-d8p "saveAll" 583
+($11 594 < 0_-fvi_hrnjywg5_-d8p "saveAll" 587
 (name "saveAll"
 )
 (uid "0_-fvi_hrnjywg5_-d8p"))
-($9 591 < 0_-fvi_hrnjywg5_-d8o "documentation" 590
+($9 595 < 0_-fvi_hrnjywg5_-d8o "documentation" 594
 (name "documentation"
 )
 (value "force save of all data"
 )
 (uid "0_-fvi_hrnjywg5_-d8o"))
-($9 592 < 0_-fvi_hrnjywg5_-d8n "opType" 590
+($9 596 < 0_-fvi_hrnjywg5_-d8n "opType" 594
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d8n"))
-($9 593 < 0_-fvi_hrnjywg5_-d8m "code:python" 590
+($9 597 < 0_-fvi_hrnjywg5_-d8m "code:python" 594
 (name "code:python"
 )
 (value "# NB must be done by direct access"
@@ -3484,7 +3507,7 @@ objectdomain.uml.core.Stereotype-owns $19
 "self.save()"
 )
 (uid "0_-fvi_hrnjywg5_-d8m"))
-($9 594 < 0_-fvi_hrnjywg5_-d8l "code:java" 590
+($9 598 < 0_-fvi_hrnjywg5_-d8l "code:java" 594
 (name "code:java"
 )
 (value "// NB must be done by direct access"
@@ -3500,45 +3523,45 @@ objectdomain.uml.core.Stereotype-owns $19
 "save();"
 )
 (uid "0_-fvi_hrnjywg5_-d8l"))
-($9 595 < 0_-fvi_hrnjywg5_-d8k "guid" 590
+($9 599 < 0_-fvi_hrnjywg5_-d8k "guid" 594
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-29-18:26:22_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d8k"))
-($11 596 < 0_-fvi_hrnjywg5_-d8j "refreshTopObjects#Word" 583
+($11 600 < 0_-fvi_hrnjywg5_-d8j "refreshTopObjects#Word" 587
 (name "refreshTopObjects"
 )
 (uid "0_-fvi_hrnjywg5_-d8j"))
-($12 597 < 0_-fvi_hrnjywg5_-d8i "packageName" 596
+($12 601 < 0_-fvi_hrnjywg5_-d8i "packageName" 600
 (name "packageName"
 )
 (uid "0_-fvi_hrnjywg5_-d8i"))
-($9 598 < 0_-fvi_hrnjywg5_-d8h "documentation" 597
+($9 602 < 0_-fvi_hrnjywg5_-d8h "documentation" 601
 (name "documentation"
 )
 (value "packageName for package to refresh"
 )
 (uid "0_-fvi_hrnjywg5_-d8h"))
-($9 599 < 0_-fvi_hrnjywg5_-d8g "guid" 597
+($9 603 < 0_-fvi_hrnjywg5_-d8g "guid" 601
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-24-16:25:58_00002"
 )
 (uid "0_-fvi_hrnjywg5_-d8g"))
-($9 600 < 0_-fvi_hrnjywg5_-d8f "opType" 596
+($9 604 < 0_-fvi_hrnjywg5_-d8f "opType" 600
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d8f"))
-($9 601 < 0_-fvi_hrnjywg5_-d8e "documentation" 596
+($9 605 < 0_-fvi_hrnjywg5_-d8e "documentation" 600
 (name "documentation"
 )
 (value "Check on disk to make sure all topObjects in package packageName are present."
 )
 (uid "0_-fvi_hrnjywg5_-d8e"))
-($9 602 < 0_-fvi_hrnjywg5_-d8d "code:java" 596
+($9 606 < 0_-fvi_hrnjywg5_-d8d "code:java" 600
 (name "code:java"
 )
 (value "if (\"memops.Implementation\".equals(packageName))"
@@ -3590,7 +3613,7 @@ objectdomain.uml.core.Stereotype-owns $19
 "}"
 )
 (uid "0_-fvi_hrnjywg5_-d8d"))
-($9 603 < 0_-fvi_hrnjywg5_-d8c "code:python" 596
+($9 607 < 0_-fvi_hrnjywg5_-d8c "code:python" 600
 (name "code:python"
 )
 (value "# NB must be done by direct access"
@@ -3641,29 +3664,29 @@ objectdomain.uml.core.Stereotype-owns $19
 "  "
 )
 (uid "0_-fvi_hrnjywg5_-d8c"))
-($9 604 < 0_-fvi_hrnjywg5_-d8b "guid" 596
+($9 608 < 0_-fvi_hrnjywg5_-d8b "guid" 600
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-24-16:25:58_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d8b"))
-($11 605 < 0_-fvi_hrnjywg5_-d8a "backupAll" 583
+($11 609 < 0_-fvi_hrnjywg5_-d8a "backupAll" 587
 (name "backupAll"
 )
 (uid "0_-fvi_hrnjywg5_-d8a"))
-($9 606 < 0_-fvi_hrnjywg5_-d89 "documentation" 605
+($9 610 < 0_-fvi_hrnjywg5_-d89 "documentation" 609
 (name "documentation"
 )
 (value "back up memopsRoot and all known top objects"
 )
 (uid "0_-fvi_hrnjywg5_-d89"))
-($9 607 < 0_-fvi_hrnjywg5_-d88 "opType" 605
+($9 611 < 0_-fvi_hrnjywg5_-d88 "opType" 609
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d88"))
-($9 608 < 0_-fvi_hrnjywg5_-d87 "code:java" 605
+($9 612 < 0_-fvi_hrnjywg5_-d87 "code:java" 609
 (name "code:java"
 )
 (value "if (findFirstRepository(\"name\", \"backup\") != null) {"
@@ -3674,7 +3697,7 @@ objectdomain.uml.core.Stereotype-owns $19
 "}"
 )
 (uid "0_-fvi_hrnjywg5_-d87"))
-($9 609 < 0_-fvi_hrnjywg5_-d86 "code:python" 605
+($9 613 < 0_-fvi_hrnjywg5_-d86 "code:python" 609
 (name "code:python"
 )
 (value "if self.findFirstRepository(name='backup'):"
@@ -3684,62 +3707,62 @@ objectdomain.uml.core.Stereotype-owns $19
 "      topObj.backup()"
 )
 (uid "0_-fvi_hrnjywg5_-d86"))
-($9 610 < 0_-fvi_hrnjywg5_-d85 "guid" 605
+($9 614 < 0_-fvi_hrnjywg5_-d85 "guid" 609
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-30-10:40:04_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d85"))
-($11 611 < 0_-fvi_hrnjywg5_-d84 "importData#PathString##TopObject" 583
+($11 615 < 0_-fvi_hrnjywg5_-d84 "importData#PathString##TopObject" 587
 (name "importData"
 )
 (uid "0_-fvi_hrnjywg5_-d84"))
-($12 612 < 0_-fvi_hrnjywg5_-d83 "filePath" 611
+($12 616 < 0_-fvi_hrnjywg5_-d83 "filePath" 615
 (name "filePath"
 )
 (uid "0_-fvi_hrnjywg5_-d83"))
-($9 613 < 0_-fvi_hrnjywg5_-d82 "documentation" 612
+($9 617 < 0_-fvi_hrnjywg5_-d82 "documentation" 616
 (name "documentation"
 )
 (value "name of file to load"
 )
 (uid "0_-fvi_hrnjywg5_-d82"))
-($9 614 < 0_-fvi_hrnjywg5_-d81 "guid" 612
+($9 618 < 0_-fvi_hrnjywg5_-d81 "guid" 616
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-11-15:05:49_00002"
 )
 (uid "0_-fvi_hrnjywg5_-d81"))
-($12 615 < 0_-fvi_hrnjywg5_-d80 "result" 611
+($12 619 < 0_-fvi_hrnjywg5_-d80 "result" 615
 (name "result"
 )
 (kind "return")
 (uid "0_-fvi_hrnjywg5_-d80"))
-($9 616 < 0_-fvi_hrnjywg5_-d7z "guid" 615
+($9 620 < 0_-fvi_hrnjywg5_-d7z "guid" 619
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-11-15:05:49_00003"
 )
 (uid "0_-fvi_hrnjywg5_-d7z"))
-($9 617 < 0_-fvi_hrnjywg5_-d7y "documentation" 611
+($9 621 < 0_-fvi_hrnjywg5_-d7y "documentation" 615
 (name "documentation"
 )
 (value "Load data from file, without triggering any other loads. If the guid or code of the file TopObject are already in memory you will get an error. The loaded file will be saved in the first repository on the search path, overriding anything that might be there already"
 )
 (uid "0_-fvi_hrnjywg5_-d7y"))
-($9 618 < 0_-fvi_hrnjywg5_-d7x "opType" 611
+($9 622 < 0_-fvi_hrnjywg5_-d7x "opType" 615
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d7x"))
-($9 619 < 0_-fvi_hrnjywg5_-d7w "code:java" 611
+($9 623 < 0_-fvi_hrnjywg5_-d7w "code:java" 615
 (name "code:java"
 )
 (value "result = memops.format.xml.Io.loadFromFile(this, filePath);"
 )
 (uid "0_-fvi_hrnjywg5_-d7w"))
-($9 620 < 0_-fvi_hrnjywg5_-d7v "code:python" 611
+($9 624 < 0_-fvi_hrnjywg5_-d7v "code:python" 615
 (name "code:python"
 )
 (value "from ccpnmodel.ccpncore.memops.format.xml import XmlIO"
@@ -3758,60 +3781,60 @@ objectdomain.uml.core.Stereotype-owns $19
 "   undo.newItem(result.delete, self.importData, redoArgs=(filePath,))"
 )
 (uid "0_-fvi_hrnjywg5_-d7v"))
-($9 621 < 0_-fvi_hrnjywg5_-d7u "guid" 611
+($9 625 < 0_-fvi_hrnjywg5_-d7u "guid" 615
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-11-15:05:49_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d7u"))
-($9 622 < 0_-fvi_hrnjywg5_-d7t "documentation" 583
+($9 626 < 0_-fvi_hrnjywg5_-d7t "documentation" 587
 (name "documentation"
 )
 (value "Memops Root Object for file implementations"
 )
 (uid "0_-fvi_hrnjywg5_-d7t"))
-($9 623 < 0_-fvi_hrnjywg5_-d7s "guid" 583
+($9 627 < 0_-fvi_hrnjywg5_-d7s "guid" 587
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00007"
 )
 (uid "0_-fvi_hrnjywg5_-d7s"))
-($9 624 < 0_-fvi_hrnjywg5_-d7r "specificImplementation" 583
+($9 628 < 0_-fvi_hrnjywg5_-d7r "specificImplementation" 587
 (name "specificImplementation"
 )
 (value "file"
 )
 (uid "0_-fvi_hrnjywg5_-d7r"))
-($7 625 < 0_-fvi_hrnjywg5_-d7q "DbMemopsRoot" 1
+($7 629 < 0_-fvi_hrnjywg5_-d7q "DbMemopsRoot" 1
 (name "DbMemopsRoot"
 )
 (uid "0_-fvi_hrnjywg5_-d7q")
 (isAbstract true))
-($9 626 < 0_-fvi_hrnjywg5_-d7p "documentation" 625
+($9 630 < 0_-fvi_hrnjywg5_-d7p "documentation" 629
 (name "documentation"
 )
 (value "Memops Root Object for database implementations"
 )
 (uid "0_-fvi_hrnjywg5_-d7p"))
-($9 627 < 0_-fvi_hrnjywg5_-d7o "guid" 625
+($9 631 < 0_-fvi_hrnjywg5_-d7o "guid" 629
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-16:28:57_00008"
 )
 (uid "0_-fvi_hrnjywg5_-d7o"))
-($9 628 < 0_-fvi_hrnjywg5_-d7n "specificImplementation" 625
+($9 632 < 0_-fvi_hrnjywg5_-d7n "specificImplementation" 629
 (name "specificImplementation"
 )
 (value "db"
 )
 (uid "0_-fvi_hrnjywg5_-d7n"))
-($7 629 < 0_-fvi_hrnjywg5_-d7m "StringKeyDict" 1
+($7 633 < 0_-fvi_hrnjywg5_-d7m "StringKeyDict" 1
 (name "StringKeyDict"
 )
 (uid "0_-fvi_hrnjywg5_-d7m"))
-($10 630 < 0_-fvi_hrnjywg5_-d7l "#<anon> (StringKeyDict, Dict)" 629
+($10 634 < 0_-fvi_hrnjywg5_-d7l "#<anon> (StringKeyDict, Dict)" 633
 (uid "0_-fvi_hrnjywg5_-d7l"))
-($9 631 < 0_-fvi_hrnjywg5_-d7k "documentation" 629
+($9 635 < 0_-fvi_hrnjywg5_-d7k "documentation" 633
 (name "documentation"
 )
 (value "Dictionary where all keys are strings. "
@@ -3819,150 +3842,150 @@ objectdomain.uml.core.Stereotype-owns $19
 "Allowed onlly for MetaParameters"
 )
 (uid "0_-fvi_hrnjywg5_-d7k"))
-($9 632 < 0_-fvi_hrnjywg5_-d7j "guid" 629
+($9 636 < 0_-fvi_hrnjywg5_-d7j "guid" 633
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-11-03-14:03:26_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d7j"))
-($9 633 < 0_-fvi_hrnjywg5_-d7i "typeCode:java" 629
+($9 637 < 0_-fvi_hrnjywg5_-d7i "typeCode:java" 633
 (name "typeCode:java"
 )
 (value "java.util.Map<java.lang.String, java.lang.Object>"
 )
 (uid "0_-fvi_hrnjywg5_-d7i"))
-($7 634 < 0_-fvi_hrnjywg5_-d7h "Any" 1
+($7 638 < 0_-fvi_hrnjywg5_-d7h "Any" 1
 (name "Any"
 )
 (uid "0_-fvi_hrnjywg5_-d7h"))
-($9 635 < 0_-fvi_hrnjywg5_-d7g "documentation" 634
+($9 639 < 0_-fvi_hrnjywg5_-d7g "documentation" 638
 (name "documentation"
 )
 (value "Basic data type - could be anything at all. Allowed only for parameters, not serialisable."
 )
 (uid "0_-fvi_hrnjywg5_-d7g"))
-($9 636 < 0_-fvi_hrnjywg5_-d7f "typeCode:python" 634
+($9 640 < 0_-fvi_hrnjywg5_-d7f "typeCode:python" 638
 (name "typeCode:python"
 )
 (value "Any"
 )
 (uid "0_-fvi_hrnjywg5_-d7f"))
-($9 637 < 0_-fvi_hrnjywg5_-d7e "guid" 634
+($9 641 < 0_-fvi_hrnjywg5_-d7e "guid" 638
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-11-17-09:06:35_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d7e"))
-($9 638 < 0_-fvi_hrnjywg5_-d7d "typeCode:java" 634
+($9 642 < 0_-fvi_hrnjywg5_-d7d "typeCode:java" 638
 (name "typeCode:java"
 )
 (value "java.lang.Object"
 )
 (uid "0_-fvi_hrnjywg5_-d7d"))
-($7 639 < 0_-fvi_hrnjywg5_-d7c "ImplementationObject" 1
+($7 643 < 0_-fvi_hrnjywg5_-d7c "ImplementationObject" 1
 (name "ImplementationObject"
 )
 (uid "0_-fvi_hrnjywg5_-d7c")
 (isAbstract true))
-($8 640 < 0_-m68_hsbqewyc_-p8y "_ID" 639
+($8 644 < 0_-m68_hsbqewyc_-p8y "_ID" 643
 (changeability "frozen")
 (name "_ID"
 )
 (uid "0_-m68_hsbqewyc_-p8y")
 (multiplicity "1"))
-($9 641 < 0_-m68_hsbqewyc_-p8x "documentation" 640
+($9 645 < 0_-m68_hsbqewyc_-p8x "documentation" 644
 (name "documentation"
 )
 (value "Persistent object ID"
 )
 (uid "0_-m68_hsbqewyc_-p8x"))
-($9 642 < 0_-m68_hsbqewyc_-p8w "isAutomatic" 640
+($9 646 < 0_-m68_hsbqewyc_-p8w "isAutomatic" 644
 (name "isAutomatic"
 )
 (value "True"
 )
 (uid "0_-m68_hsbqewyc_-p8w"))
-($9 643 < 0_-m68_hsbqewyc_-p8u "guid" 640
+($9 647 < 0_-m68_hsbqewyc_-p8u "guid" 644
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2014-03-03-16:24:15_00002"
 )
 (uid "0_-m68_hsbqewyc_-p8u"))
-($13 644 < 0_-fvi_hrnjywg5_-d7b "#<anon> (ImplementationObject, MemopsRoot)##,topObject" 639
+($13 648 < 0_-fvi_hrnjywg5_-d7b "#<anon> (ImplementationObject, MemopsRoot)##,topObject" 643
 (name "")
 (uid "0_-fvi_hrnjywg5_-d7b"))
-($14 645 < 0_-fvi_hrnjywg5_-d7a "#0" 644
+($14 649 < 0_-fvi_hrnjywg5_-d7a "#0" 648
 (uid "0_-fvi_hrnjywg5_-d7a")
 (isNavigable false))
-($14 646 < 0_-fvi_hrnjywg5_-d79 "topObject#1" 644
+($14 650 < 0_-fvi_hrnjywg5_-d79 "topObject#1" 648
 (changeability "frozen")
 (name "topObject"
 )
 (uid "0_-fvi_hrnjywg5_-d79")
 (multiplicity "1"))
-($9 647 < 0_-fvi_hrnjywg5_-d78 "documentation" 646
+($9 651 < 0_-fvi_hrnjywg5_-d78 "documentation" 650
 (name "documentation"
 )
 (value "TopObject - topmost parent in package."
 )
 (uid "0_-fvi_hrnjywg5_-d78"))
-($9 648 < 0_-fvi_hrnjywg5_-d77 "guid" 646
+($9 652 < 0_-fvi_hrnjywg5_-d77 "guid" 650
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-12-31-09:00:59_00004"
 )
 (uid "0_-fvi_hrnjywg5_-d77"))
-($9 649 < 0_-fvi_hrnjywg5_-d76 "isImplementation" 644
+($9 653 < 0_-fvi_hrnjywg5_-d76 "isImplementation" 648
 (name "isImplementation"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d76"))
-($10 650 < 0_-fvi_hrnjywg5_-d75 "#<anon> (ImplementationObject, MemopsObject)" 639
+($10 654 < 0_-fvi_hrnjywg5_-d75 "#<anon> (ImplementationObject, MemopsObject)" 643
 (uid "0_-fvi_hrnjywg5_-d75"))
-($9 651 < 0_-fvi_hrnjywg5_-d74 "documentation" 639
+($9 655 < 0_-fvi_hrnjywg5_-d74 "documentation" 643
 (name "documentation"
 )
 (value "Superclass for Implementation package objects"
 )
 (uid "0_-fvi_hrnjywg5_-d74"))
-($9 652 < 0_-fvi_hrnjywg5_-d73 "guid" 639
+($9 656 < 0_-fvi_hrnjywg5_-d73 "guid" 643
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-12-15-19:00:39_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d73"))
-($16 653 < 0_-fvi_hrnjywg5_-d72 "Comment" 1
+($16 657 < 0_-fvi_hrnjywg5_-d72 "Comment" 1
 (name "Comment"
 )
 (uid "0_-fvi_hrnjywg5_-d72")
 (body "DbTopObject and FileTopObject are alternatives"
 ))
-($16 654 < 0_-fvi_hrnjywg5_-d71 "Comment1" 1
+($16 658 < 0_-fvi_hrnjywg5_-d71 "Comment1" 1
 (name "Comment1"
 )
 (uid "0_-fvi_hrnjywg5_-d71")
 (body "DbMemopsRoot and FileMemopsRoot are alternatives"
 ))
-($7 655 < 0_-fvi_hrnjywg5_-d70 "SpacelessString" 1
+($7 659 < 0_-fvi_hrnjywg5_-d70 "SpacelessString" 1
 (name "SpacelessString"
 )
 (uid "0_-fvi_hrnjywg5_-d70"))
-($10 656 < 0_-fvi_hrnjywg5_-d6z "#<anon> (SpacelessString, String)" 655
+($10 660 < 0_-fvi_hrnjywg5_-d6z "#<anon> (SpacelessString, String)" 659
 (uid "0_-fvi_hrnjywg5_-d6z"))
-($9 657 < 0_-fvi_hrnjywg5_-d6y "documentation" 655
+($9 661 < 0_-fvi_hrnjywg5_-d6y "documentation" 659
 (name "documentation"
 )
 (value "String not containing whitespace"
 )
 (uid "0_-fvi_hrnjywg5_-d6y"))
-($9 658 < 0_-fvi_hrnjywg5_-d6x "guid" 655
+($9 662 < 0_-fvi_hrnjywg5_-d6x "guid" 659
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-09-12-18:31:28_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d6x"))
-($15 659 < 0_-fvi_hrnjywg5_-d6w "contains_no_white_space" 655
+($15 663 < 0_-fvi_hrnjywg5_-d6w "contains_no_white_space" 659
 (name "contains_no_white_space"
 )
 (uid "0_-fvi_hrnjywg5_-d6w")
@@ -3995,80 +4018,80 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:pattern value=\"[^\\s]+\"/>"
 ))
-($9 660 < 0_-fvi_hrnjywg5_-d6v "guid" 659
+($9 664 < 0_-fvi_hrnjywg5_-d6v "guid" 663
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-09-12-18:31:28_00002"
 )
 (uid "0_-fvi_hrnjywg5_-d6v"))
-($7 661 < 0_-fvi_hrnjywg5_-d6u "LongWord" 1
+($7 665 < 0_-fvi_hrnjywg5_-d6u "LongWord" 1
 (name "LongWord"
 )
 (uid "0_-fvi_hrnjywg5_-d6u"))
-($10 662 < 0_-fvi_hrnjywg5_-d6t "#<anon> (LongWord, SpacelessString)" 661
+($10 666 < 0_-fvi_hrnjywg5_-d6t "#<anon> (LongWord, SpacelessString)" 665
 (uid "0_-fvi_hrnjywg5_-d6t"))
-($9 663 < 0_-fvi_hrnjywg5_-d6s "documentation" 661
+($9 667 < 0_-fvi_hrnjywg5_-d6s "documentation" 665
 (name "documentation"
 )
 (value "1024 char string without white space"
 )
 (uid "0_-fvi_hrnjywg5_-d6s"))
-($9 664 < 0_-fvi_hrnjywg5_-d6r "length" 661
+($9 668 < 0_-fvi_hrnjywg5_-d6r "length" 665
 (name "length"
 )
 (value "1024"
 )
 (uid "0_-fvi_hrnjywg5_-d6r"))
-($9 665 < 0_-fvi_hrnjywg5_-d6q "guid" 661
+($9 669 < 0_-fvi_hrnjywg5_-d6q "guid" 665
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-09-12-18:31:28_00003"
 )
 (uid "0_-fvi_hrnjywg5_-d6q"))
-($7 666 < 0_-fvi_hrnjywg5_-d6p "FileTopObject" 1
+($7 670 < 0_-fvi_hrnjywg5_-d6p "FileTopObject" 1
 (name "FileTopObject"
 )
 (uid "0_-fvi_hrnjywg5_-d6p")
 (isAbstract true))
-($11 667 < 0_-fvi_hrnjywg5_-d6o "loadFrom#Repository" 666
+($11 671 < 0_-fvi_hrnjywg5_-d6o "loadFrom#Repository" 670
 (name "loadFrom"
 )
 (uid "0_-fvi_hrnjywg5_-d6o"))
-($12 668 < 0_-fvi_hrnjywg5_-d6n "repository" 667
+($12 672 < 0_-fvi_hrnjywg5_-d6n "repository" 671
 (name "repository"
 )
 (uid "0_-fvi_hrnjywg5_-d6n"))
-($9 669 < 0_-fvi_hrnjywg5_-d6m "documentation" 668
+($9 673 < 0_-fvi_hrnjywg5_-d6m "documentation" 672
 (name "documentation"
 )
 (value "Repository to load from"
 )
 (uid "0_-fvi_hrnjywg5_-d6m"))
-($9 670 < 0_-fvi_hrnjywg5_-d6l "guid" 668
+($9 674 < 0_-fvi_hrnjywg5_-d6l "guid" 672
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-03-14:53:28_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d6l"))
-($9 671 < 0_-fvi_hrnjywg5_-d6k "documentation" 667
+($9 675 < 0_-fvi_hrnjywg5_-d6k "documentation" 671
 (name "documentation"
 )
 (value "Load TopObject from specific Repository"
 )
 (uid "0_-fvi_hrnjywg5_-d6k"))
-($9 672 < 0_-fvi_hrnjywg5_-d6j "opType" 667
+($9 676 < 0_-fvi_hrnjywg5_-d6j "opType" 671
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d6j"))
-($9 673 < 0_-fvi_hrnjywg5_-d6i "guid" 667
+($9 677 < 0_-fvi_hrnjywg5_-d6i "guid" 671
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-23-15:11:29_00009"
 )
 (uid "0_-fvi_hrnjywg5_-d6i"))
-($9 674 < 0_-fvi_hrnjywg5_-d6h "code:java" 667
+($9 678 < 0_-fvi_hrnjywg5_-d6h "code:java" 671
 (name "code:java"
 )
 (value "// NB must be done by direct access"
@@ -4095,10 +4118,14 @@ objectdomain.uml.core.Stereotype-owns $19
 "}"
 )
 (uid "0_-fvi_hrnjywg5_-d6h"))
-($9 675 < 0_-fvi_hrnjywg5_-d6g "code:python" 667
+($9 679 < 0_-fvi_hrnjywg5_-d6g "code:python" 671
 (name "code:python"
 )
-(value "# NB must be done by direct access"
+(value "from ccpn.core.lib.XmlLoader import _load"
+"_load(self)"
+"return"
+""
+"# NB must be done by direct access"
 "if self.isLoaded or self.inConstructor or self.isReading:"
 "  print (\"WARNING %s: cannot be loaded while isLoaded:%s, inConstructor:%s, isReading:%s\""
 "                       % (self, self.isLoaded, self.inConstructor, self.isReading))"
@@ -4130,33 +4157,37 @@ objectdomain.uml.core.Stereotype-owns $19
 "                       % (repository, repository.format, repository.url.protocol))"
 )
 (uid "0_-fvi_hrnjywg5_-d6g"))
-($11 676 < 0_-fvi_hrnjywg5_-d6f "load" 666
+($11 680 < 0_-fvi_hrnjywg5_-d6f "load" 670
 (name "load"
 )
 (uid "0_-fvi_hrnjywg5_-d6f"))
-($9 677 < 0_-fvi_hrnjywg5_-d6e "opType" 676
+($9 681 < 0_-fvi_hrnjywg5_-d6e "opType" 680
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d6e"))
-($9 678 < 0_-fvi_hrnjywg5_-d6d "guid" 676
+($9 682 < 0_-fvi_hrnjywg5_-d6d "guid" 680
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-09-14-18:48:27_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d6d"))
-($9 679 < 0_-fvi_hrnjywg5_-d6c "code:python" 676
+($9 683 < 0_-fvi_hrnjywg5_-d6c "code:python" 680
 (name "code:python"
 )
-(value "repositories = self.activeRepositories"
+(value "from ccpn.core.lib.XmlLoader import _load"
+"_load(self)"
+"return"
+""
+"repositories = self.activeRepositories"
 "if repositories:"
 "  self.loadFrom(repositories[0])"
 "else:"
 "  raise ApiError('No active repository found for TopObject %s' % self)"
 )
 (uid "0_-fvi_hrnjywg5_-d6c"))
-($9 680 < 0_-fvi_hrnjywg5_-d6b "code:java" 676
+($9 684 < 0_-fvi_hrnjywg5_-d6b "code:java" 680
 (name "code:java"
 )
 (value "java.util.List<? extends memops.api.Implementation.Repository> repositories = getActiveRepositories();"
@@ -4166,29 +4197,29 @@ objectdomain.uml.core.Stereotype-owns $19
 "  throw new memops.general.ApiException(\"No active repository found for TopObject\" + this);"
 )
 (uid "0_-fvi_hrnjywg5_-d6b"))
-($9 681 < 0_-fvi_hrnjywg5_-d6a "documentation" 676
+($9 685 < 0_-fvi_hrnjywg5_-d6a "documentation" 680
 (name "documentation"
 )
 (value "Load data corresponding to TopObject"
 )
 (uid "0_-fvi_hrnjywg5_-d6a"))
-($11 682 < 0_-fvi_hrnjywg5_-d69 "restore" 666
+($11 686 < 0_-fvi_hrnjywg5_-d69 "restore" 670
 (name "restore"
 )
 (uid "0_-fvi_hrnjywg5_-d69"))
-($9 683 < 0_-fvi_hrnjywg5_-d68 "opType" 682
+($9 687 < 0_-fvi_hrnjywg5_-d68 "opType" 686
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d68"))
-($9 684 < 0_-fvi_hrnjywg5_-d67 "guid" 682
+($9 688 < 0_-fvi_hrnjywg5_-d67 "guid" 686
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-23-15:11:29_00012"
 )
 (uid "0_-fvi_hrnjywg5_-d67"))
-($9 685 < 0_-fvi_hrnjywg5_-d66 "code:python" 682
+($9 689 < 0_-fvi_hrnjywg5_-d66 "code:python" 686
 (name "code:python"
 )
 (value "repository = self.root.findFirstRepository(name=\"backup\")"
@@ -4198,7 +4229,7 @@ objectdomain.uml.core.Stereotype-owns $19
 "  raise ApiError('No backup repository found for TopObject %s' % self)"
 )
 (uid "0_-fvi_hrnjywg5_-d66"))
-($9 686 < 0_-fvi_hrnjywg5_-d65 "code:java" 682
+($9 690 < 0_-fvi_hrnjywg5_-d65 "code:java" 686
 (name "code:java"
 )
 (value "memops.api.Implementation.Repository repository = getRoot().findFirstRepository(\"name\", \"backup\");"
@@ -4208,110 +4239,110 @@ objectdomain.uml.core.Stereotype-owns $19
 "  throw new memops.general.ApiException(\"No backup repository found for TopObject \" + this);"
 )
 (uid "0_-fvi_hrnjywg5_-d65"))
-($9 687 < 0_-fvi_hrnjywg5_-d64 "documentation" 682
+($9 691 < 0_-fvi_hrnjywg5_-d64 "documentation" 686
 (name "documentation"
 )
 (value "restore data from current backup location"
 )
 (uid "0_-fvi_hrnjywg5_-d64"))
-($10 688 < 0_-fvi_hrnjywg5_-d63 "#<anon> (FileTopObject, FileStorageObject)" 666
+($10 692 < 0_-fvi_hrnjywg5_-d63 "#<anon> (FileTopObject, FileStorageObject)" 670
 (uid "0_-fvi_hrnjywg5_-d63"))
-($9 689 < 0_-fvi_hrnjywg5_-d62 "documentation" 666
+($9 693 < 0_-fvi_hrnjywg5_-d62 "documentation" 670
 (name "documentation"
 )
 (value "Object to hold file and URL information for a package, *not* including memops.Implementation"
 )
 (uid "0_-fvi_hrnjywg5_-d62"))
-($9 690 < 0_-fvi_hrnjywg5_-d61 "guid" 666
+($9 694 < 0_-fvi_hrnjywg5_-d61 "guid" 670
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-03-14:53:27_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d61"))
-($2 691 < 0_-fvi_hrnjywg5_-d60 "_Implementation-details" 1
+($2 695 < 0_-fvi_hrnjywg5_-d60 "_Implementation-details" 1
 (name "_Implementation-details"
 )
 (uid "0_-fvi_hrnjywg5_-d60")
 (diagramType "class"))
-($3 692 < 0_-fvi_hrnjywg5_-d5z "MemopsObject" 691
+($3 696 < 0_-fvi_hrnjywg5_-d5z "MemopsObject" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5z")
 (bbx 450 20 130 80))
-($3 693 < 0_-fvi_hrnjywg5_-d5y "ApplicationData" 691
+($3 697 < 0_-fvi_hrnjywg5_-d5y "ApplicationData" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5y")
 (bbx 1180 170 120 90))
-($3 694 < 0_-fvi_hrnjywg5_-d5x "MemopsRoot" 691
+($3 698 < 0_-fvi_hrnjywg5_-d5x "MemopsRoot" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5x")
 (bbx 830 260 220 170))
-($3 695 < 0_-fvi_hrnjywg5_-d5w "AppDataBoolean" 691
+($3 699 < 0_-fvi_hrnjywg5_-d5w "AppDataBoolean" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5w")
 (bbx 1360 20 120 80))
-($4 696 < 0_-fvi_hrnjywg5_-d5v "" 691
+($4 700 < 0_-fvi_hrnjywg5_-d5v "" 695
 (uid "0_-fvi_hrnjywg5_-d5v")
 (points 1360 45 1340 45 1340 210 1300 210))
-($3 697 < 0_-fvi_hrnjywg5_-d5s "AppDataInt" 691
+($3 701 < 0_-fvi_hrnjywg5_-d5s "AppDataInt" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5s")
 (bbx 1360 290 80 80))
-($4 698 < 0_-fvi_hrnjywg5_-d5r "" 691
+($4 702 < 0_-fvi_hrnjywg5_-d5r "" 695
 (uid "0_-fvi_hrnjywg5_-d5r")
 (points 1360 310 1340 310 1340 210 1300 210))
-($3 699 < 0_-fvi_hrnjywg5_-d5o "AppDataFloat" 691
+($3 703 < 0_-fvi_hrnjywg5_-d5o "AppDataFloat" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5o")
 (bbx 1370 160 100 80))
-($4 700 < 0_-fvi_hrnjywg5_-d5n "" 691
+($4 704 < 0_-fvi_hrnjywg5_-d5n "" 695
 (uid "0_-fvi_hrnjywg5_-d5n")
 (points 1370 180 1340 180 1340 210 1300 210))
-($3 701 < 0_-fvi_hrnjywg5_-d5m "AppDataString" 691
+($3 705 < 0_-fvi_hrnjywg5_-d5m "AppDataString" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5m")
 (bbx 1360 420 100 80))
-($4 702 < 0_-fvi_hrnjywg5_-d5l "" 691
+($4 706 < 0_-fvi_hrnjywg5_-d5l "" 695
 (uid "0_-fvi_hrnjywg5_-d5l")
 (points 1360 440 1340 440 1340 210 1300 210))
-($3 703 < 0_-fvi_hrnjywg5_-d5k "Url" 691
+($3 707 < 0_-fvi_hrnjywg5_-d5k "Url" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5k")
-(bbx 1150 310 170 190))
-($3 704 < 0_-fvi_hrnjywg5_-d5j "FileStorageObject" 691
+(bbx 1150 310 170 210))
+($3 708 < 0_-fvi_hrnjywg5_-d5j "FileStorageObject" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5j")
 (bbx 250 380 190 240))
-($3 705 < 0_-fvi_hrnjywg5_-d5i "UrlProtocol" 691
+($3 709 < 0_-fvi_hrnjywg5_-d5i "UrlProtocol" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5i")
 (bbx 400 680 80 60))
-($4 706 < 0_-fvi_hrnjywg5_-d5h "" 691
+($4 710 < 0_-fvi_hrnjywg5_-d5h "" 695
 (uid "0_-fvi_hrnjywg5_-d5h")
 (points 830 415 440 415))
-($3 707 < 0_-fvi_hrnjywg5_-d5g "StorageFormat" 691
+($3 711 < 0_-fvi_hrnjywg5_-d5g "StorageFormat" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5g")
 (bbx 640 630 100 60))
-($3 708 < 0_-fvi_hrnjywg5_-d5f "DbTopObject" 691
+($3 712 < 0_-fvi_hrnjywg5_-d5f "DbTopObject" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5f")
 (bbx 100 430 90 50))
-($3 709 < 0_-fvi_hrnjywg5_-d5e "TopObject" 691
+($3 713 < 0_-fvi_hrnjywg5_-d5e "TopObject" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5e")
 (bbx 60 240 140 90))
-($4 710 < 0_-fvi_hrnjywg5_-d5d "" 691
+($4 714 < 0_-fvi_hrnjywg5_-d5d "" 695
 (uid "0_-fvi_hrnjywg5_-d5d")
 (points 175 330 175 430))
-($3 711 < 0_-fvi_hrnjywg5_-d5c "PackageLocator" 691
+($3 715 < 0_-fvi_hrnjywg5_-d5c "PackageLocator" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5c")
 (bbx 490 290 170 60))
-($3 712 < 0_-fvi_hrnjywg5_-d5b "Repository" 691
+($3 716 < 0_-fvi_hrnjywg5_-d5b "Repository" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d5b")
 (bbx 540 460 200 110))
-($6 713 < 0_-fvi_hrnjywg5_-d5a "" 691
+($6 717 < 0_-fvi_hrnjywg5_-d5a "" 695
 (toMultiplicityPosition 570 440)
 (toRolePosition 570 420)
 (uid "0_-fvi_hrnjywg5_-d5a")
@@ -4319,197 +4350,197 @@ objectdomain.uml.core.Stereotype-owns $19
 (fromRolePosition 580 380)
 (toOrderedPosition 605 440)
 (fromMultiplicityPosition 610 355))
-($3 714 < 0_-fvi_hrnjywg5_-d59 "DataObject" 691
+($3 718 < 0_-fvi_hrnjywg5_-d59 "DataObject" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d59")
 (bbx 30 20 210 160))
-($3 715 < 0_-fvi_hrnjywg5_-d58 "FileMemopsRoot" 691
+($3 719 < 0_-fvi_hrnjywg5_-d58 "FileMemopsRoot" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d58")
 (bbx 790 560 220 130))
-($3 716 < 0_-fvi_hrnjywg5_-d57 "DbMemopsRoot" 691
+($3 720 < 0_-fvi_hrnjywg5_-d57 "DbMemopsRoot" 695
 (uid "0_-fvi_hrnjywg5_-d57")
 (bbx 900 480 110 50))
-($6 717 < 0_-fvi_hrnjywg5_-d56 "" 691
+($6 721 < 0_-fvi_hrnjywg5_-d56 "" 695
 (toMultiplicityPosition 665 355)
 (toRolePosition 630 390)
 (uid "0_-fvi_hrnjywg5_-d56")
 (points 830 350 660 350)
 (fromMultiplicityPosition 805 355))
-($6 718 < 0_-fvi_hrnjywg5_-d55 "" 691
+($6 722 < 0_-fvi_hrnjywg5_-d55 "" 695
 (toMultiplicityPosition 745 490)
 (toRolePosition 760 490)
 (uid "0_-fvi_hrnjywg5_-d55")
 (points 840 430 840 485 740 485)
 (fromMultiplicityPosition 820 435))
-($3 719 < 0_-fvi_hrnjywg5_-d54 "ImplementationObject" 691
+($3 723 < 0_-fvi_hrnjywg5_-d54 "ImplementationObject" 695
 (uid "0_-fvi_hrnjywg5_-d54")
 (bbx 550 150 150 70))
-($4 720 < 0_-fvi_hrnjywg5_-d53 "" 691
+($4 724 < 0_-fvi_hrnjywg5_-d53 "" 695
 (uid "0_-fvi_hrnjywg5_-d53")
-(points 100 240 100 160))
-($3 721 < 0_-fvi_hrnjywg5_-d52 "MemopsDataTypeObject" 691
+(points 100 240 100 180))
+($3 725 < 0_-fvi_hrnjywg5_-d52 "MemopsDataTypeObject" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d52")
 (bbx 1110 20 160 90))
-($4 722 < 0_-fvi_hrnjywg5_-d51 "" 691
+($4 726 < 0_-fvi_hrnjywg5_-d51 "" 695
 (uid "0_-fvi_hrnjywg5_-d51")
 (points 850 260 850 175 700 175))
-($4 723 < 0_-fvi_hrnjywg5_-d50 "" 691
+($4 727 < 0_-fvi_hrnjywg5_-d50 "" 695
 (uid "0_-fvi_hrnjywg5_-d50")
 (points 585 290 585 220))
-($4 724 < 0_-fvi_hrnjywg5_-d4z "" 691
+($4 728 < 0_-fvi_hrnjywg5_-d4z "" 695
 (uid "0_-fvi_hrnjywg5_-d4z")
 (points 700 460 700 220))
-($4 725 < 0_-fvi_hrnjywg5_-d4y "" 691
+($4 729 < 0_-fvi_hrnjywg5_-d4y "" 695
 (uid "0_-fvi_hrnjywg5_-d4y")
 (points 1205 170 1205 110))
-($4 726 < 0_-fvi_hrnjywg5_-d4x "" 691
+($4 730 < 0_-fvi_hrnjywg5_-d4x "" 695
 (uid "0_-fvi_hrnjywg5_-d4x")
 (points 1165 310 1165 110))
-($4 727 < 0_-fvi_hrnjywg5_-d4w "" 691
+($4 731 < 0_-fvi_hrnjywg5_-d4w "" 695
 (uid "0_-fvi_hrnjywg5_-d4w")
 (points 955 430 955 480))
-($6 728 < 0_-fvi_hrnjywg5_-d4v "" 691
+($6 732 < 0_-fvi_hrnjywg5_-d4v "" 695
 (toMultiplicityPosition 825 265)
 (toRolePosition 750 265)
 (uid "0_-fvi_hrnjywg5_-d4v")
 (points 650 220 650 265 830 265))
-($6 729 < 0_-fvi_hrnjywg5_-d4u "" 691
+($6 733 < 0_-fvi_hrnjywg5_-d4u "" 695
 (toMultiplicityPosition 120 215)
 (uid "0_-fvi_hrnjywg5_-d4u")
-(points 135 160 135 240))
-($4 730 < 0_-fvi_hrnjywg5_-d4t "" 691
+(points 135 180 135 240))
+($4 734 < 0_-fvi_hrnjywg5_-d4t "" 695
 (uid "0_-fvi_hrnjywg5_-d4t")
 (points 860 430 860 560))
-($17 731 < 0_-fvi_hrnjywg5_-d4s "Comment" 691
+($17 735 < 0_-fvi_hrnjywg5_-d4s "Comment" 695
 (uid "0_-fvi_hrnjywg5_-d4s")
 (bbx 10 360 210 40))
-($17 732 < 0_-fvi_hrnjywg5_-d4r "Comment1" 691
+($17 736 < 0_-fvi_hrnjywg5_-d4r "Comment1" 695
 (uid "0_-fvi_hrnjywg5_-d4r")
 (bbx 890 420 170 60))
-($4 733 < 0_-fvi_hrnjywg5_-d4q "" 691
+($4 737 < 0_-fvi_hrnjywg5_-d4q "" 695
 (uid "0_-fvi_hrnjywg5_-d4q")
 (points 240 55 450 55))
-($4 734 < 0_-fvi_hrnjywg5_-d4p "" 691
+($4 738 < 0_-fvi_hrnjywg5_-d4p "" 695
 (uid "0_-fvi_hrnjywg5_-d4p")
 (points 555 150 555 100))
-($6 735 < 0_-fvi_hrnjywg5_-d4o "" 691
+($6 739 < 0_-fvi_hrnjywg5_-d4o "" 695
 (toMultiplicityPosition 870 230)
 (toRolePosition 880 230)
 (uid "0_-fvi_hrnjywg5_-d4o")
 (points 580 80 870 80 870 260))
-($6 736 < 0_-fvi_hrnjywg5_-d4n "" 691
+($6 740 < 0_-fvi_hrnjywg5_-d4n "" 695
 (toMultiplicityPosition 210 270)
 (toRolePosition 305 290)
 (uid "0_-fvi_hrnjywg5_-d4n")
 (points 830 270 200 270)
 (fromRolePosition 790 235))
-($3 737 < 0_-fvi_hrnjywg5_-d4m "PathString" 691
+($3 741 < 0_-fvi_hrnjywg5_-d4m "PathString" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d4m")
 (bbx 510 630 80 60))
-($6 738 < 0_-fvi_hrnjywg5_-d4l "" 691
+($6 742 < 0_-fvi_hrnjywg5_-d4l "" 695
 (toMultiplicityPosition 470 305)
 (uid "0_-fvi_hrnjywg5_-d4l")
 (points 200 295 490 295))
-($6 739 < 0_-fvi_hrnjywg5_-d4k "" 691
+($6 743 < 0_-fvi_hrnjywg5_-d4k "" 695
 (toMultiplicityPosition 665 300)
 (uid "0_-fvi_hrnjywg5_-d4k")
 (points 830 325 660 325))
-($6 740 < 0_-fvi_hrnjywg5_-d4j "" 691
+($6 744 < 0_-fvi_hrnjywg5_-d4j "" 695
 (toMultiplicityPosition 525 585)
 (toRolePosition 545 570)
 (uid "0_-fvi_hrnjywg5_-d4j")
 (points 440 580 540 580 540 570)
 (toOrderedPosition 540 595))
-($6 741 < 0_-fvi_hrnjywg5_-d4i "" 691
+($6 745 < 0_-fvi_hrnjywg5_-d4i "" 695
 (uid "0_-fvi_hrnjywg5_-d4i")
 (points 830 285 200 285)
 (fromMultiplicityPosition 805 300))
-($3 742 < 0_-fvi_hrnjywg5_-d4h "FileTopObject" 691
+($3 746 < 0_-fvi_hrnjywg5_-d4h "FileTopObject" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d4h")
 (bbx 20 500 140 90))
-($4 743 < 0_-fvi_hrnjywg5_-d4g "" 691
+($4 747 < 0_-fvi_hrnjywg5_-d4g "" 695
 (uid "0_-fvi_hrnjywg5_-d4g")
 (points 90 330 90 500))
-($4 744 < 0_-fvi_hrnjywg5_-d4f "" 691
+($4 748 < 0_-fvi_hrnjywg5_-d4f "" 695
 (uid "0_-fvi_hrnjywg5_-d4f")
 (points 160 555 250 555))
-($3 745 < 0_-fvi_hrnjywg5_-d4e "ComplexDataType" 691
+($3 749 < 0_-fvi_hrnjywg5_-d4e "ComplexDataType" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d4e")
 (bbx 900 10 170 190))
-($4 746 < 0_-fvi_hrnjywg5_-d4d "" 691
+($4 750 < 0_-fvi_hrnjywg5_-d4d "" 695
 (uid "0_-fvi_hrnjywg5_-d4d")
 (points 580 60 900 60))
-($4 747 < 0_-fvi_hrnjywg5_-d4c "" 691
+($4 751 < 0_-fvi_hrnjywg5_-d4c "" 695
 (uid "0_-fvi_hrnjywg5_-d4c")
 (points 1110 80 1070 80))
-($3 748 < 0_-fvi_hrnjywg5_-d4b "SymmTracelessMatrix" 691
+($3 752 < 0_-fvi_hrnjywg5_-d4b "SymmTracelessMatrix" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d4b")
 (bbx 1070 560 150 140))
-($4 749 < 0_-fvi_hrnjywg5_-d4a "" 691
+($4 753 < 0_-fvi_hrnjywg5_-d4a "" 695
 (uid "0_-fvi_hrnjywg5_-d4a")
 (points 1120 560 1120 110))
-($3 750 < 0_-fvi_hrnjywg5_-d49 "ThreeValueAnswer" 691
+($3 754 < 0_-fvi_hrnjywg5_-d49 "ThreeValueAnswer" 695
 (autoSizeToFit true)
 (uid "0_-fvi_hrnjywg5_-d49")
 (bbx 50 630 130 60))
-($7 751 < 0_-fvi_hrnjywg5_-d48 "MemopsDataTypeObject" 1
+($7 755 < 0_-fvi_hrnjywg5_-d48 "MemopsDataTypeObject" 1
 (name "MemopsDataTypeObject"
 )
 (uid "0_-fvi_hrnjywg5_-d48")
 (isAbstract true))
-($8 752 < 0_-fvi_hrnjywg5_-d47 "override" 751
+($8 756 < 0_-fvi_hrnjywg5_-d47 "override" 755
 (changeability "frozen")
 (name "override"
 )
 (uid "0_-fvi_hrnjywg5_-d47")
 (multiplicity "1"))
-($9 753 < 0_-fvi_hrnjywg5_-d46 "documentation" 752
+($9 757 < 0_-fvi_hrnjywg5_-d46 "documentation" 756
 (name "documentation"
 )
 (value "Overrride switch for DataObjType. Works like MemopsRoot.override, but only for the object itself. If set to True on creation must be reset to False explicitly later. Once set to False can only be reset to True by bypassing the API. "
 )
 (uid "0_-fvi_hrnjywg5_-d46"))
-($9 754 < 0_-fvi_hrnjywg5_-d45 "guid" 752
+($9 758 < 0_-fvi_hrnjywg5_-d45 "guid" 756
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-28-16:40:44_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d45"))
-($9 755 < 0_-fvi_hrnjywg5_-d44 "isImplementation" 752
+($9 759 < 0_-fvi_hrnjywg5_-d44 "isImplementation" 756
 (name "isImplementation"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d44"))
-($11 756 < 0_-fvi_hrnjywg5_-d43 "endOverride" 751
+($11 760 < 0_-fvi_hrnjywg5_-d43 "endOverride" 755
 (name "endOverride"
 )
 (uid "0_-fvi_hrnjywg5_-d43"))
-($9 757 < 0_-fvi_hrnjywg5_-d42 "documentation" 756
+($9 761 < 0_-fvi_hrnjywg5_-d42 "documentation" 760
 (name "documentation"
 )
 (value "removes DataObj from override status"
 )
 (uid "0_-fvi_hrnjywg5_-d42"))
-($9 758 < 0_-fvi_hrnjywg5_-d41 "opType" 756
+($9 762 < 0_-fvi_hrnjywg5_-d41 "opType" 760
 (name "opType"
 )
 (value "other"
 )
 (uid "0_-fvi_hrnjywg5_-d41"))
-($9 759 < 0_-fvi_hrnjywg5_-d40 "code:java" 756
+($9 763 < 0_-fvi_hrnjywg5_-d40 "code:java" 760
 (name "code:java"
 )
 (value "overrideSet.remove(java.lang.System.identityHashCode(this));"
 )
 (uid "0_-fvi_hrnjywg5_-d40"))
-($9 760 < 0_-fvi_hrnjywg5_-d3z "code:python" 756
+($9 764 < 0_-fvi_hrnjywg5_-d3z "code:python" 760
 (name "code:python"
 )
 (value "# NB must be done by direct data access"
@@ -4517,168 +4548,168 @@ objectdomain.uml.core.Stereotype-owns $19
 "  del self.__dict__['override']"
 )
 (uid "0_-fvi_hrnjywg5_-d3z"))
-($9 761 < 0_-fvi_hrnjywg5_-d3y "guid" 756
+($9 765 < 0_-fvi_hrnjywg5_-d3y "guid" 760
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-04-29-14:37:48_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d3y"))
-($10 762 < 0_-fvi_hrnjywg5_-d3x "#<anon> (MemopsDataTypeObject, ComplexDataType)" 751
+($10 766 < 0_-fvi_hrnjywg5_-d3x "#<anon> (MemopsDataTypeObject, ComplexDataType)" 755
 (uid "0_-fvi_hrnjywg5_-d3x"))
-($9 763 < 0_-fvi_hrnjywg5_-d3w "documentation" 751
+($9 767 < 0_-fvi_hrnjywg5_-d3w "documentation" 755
 (name "documentation"
 )
 (value "Superclass for DataObjTypes"
 )
 (uid "0_-fvi_hrnjywg5_-d3w"))
-($9 764 < 0_-fvi_hrnjywg5_-d3v "guid" 751
+($9 768 < 0_-fvi_hrnjywg5_-d3v "guid" 755
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-12-15-19:00:39_00003"
 )
 (uid "0_-fvi_hrnjywg5_-d3v"))
-($7 765 < 0_-fvi_hrnjywg5_-d3u "ComplexDataType" 1
+($7 769 < 0_-fvi_hrnjywg5_-d3u "ComplexDataType" 1
 (name "ComplexDataType"
 )
 (uid "0_-fvi_hrnjywg5_-d3u")
 (isAbstract true))
-($8 766 < 0_-fvi_hrnjywg5_-d3t "className" 765
+($8 770 < 0_-fvi_hrnjywg5_-d3t "className" 769
 (changeability "frozen")
 (name "className"
 )
 (uid "0_-fvi_hrnjywg5_-d3t")
 (multiplicity "1"))
-($9 767 < 0_-fvi_hrnjywg5_-d3s "documentation" 766
+($9 771 < 0_-fvi_hrnjywg5_-d3s "documentation" 770
 (name "documentation"
 )
 (value "Name of class of object. If class names differ for different implementations, name of the coresponding Python class. This is really a class attribute and may be implemented as such by languages that support the concept."
 )
 (uid "0_-fvi_hrnjywg5_-d3s"))
-($9 768 < 0_-fvi_hrnjywg5_-d3r "isImplementation" 766
+($9 772 < 0_-fvi_hrnjywg5_-d3r "isImplementation" 770
 (name "isImplementation"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d3r"))
-($9 769 < 0_-fvi_hrnjywg5_-d3q "guid" 766
+($9 773 < 0_-fvi_hrnjywg5_-d3q "guid" 770
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-22-14:11:28_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d3q"))
-($8 770 < 0_-fvi_hrnjywg5_-d3p "packageName" 765
+($8 774 < 0_-fvi_hrnjywg5_-d3p "packageName" 769
 (changeability "frozen")
 (name "packageName"
 )
 (uid "0_-fvi_hrnjywg5_-d3p")
 (multiplicity "1"))
-($9 771 < 0_-fvi_hrnjywg5_-d3o "documentation" 770
+($9 775 < 0_-fvi_hrnjywg5_-d3o "documentation" 774
 (name "documentation"
 )
 (value "Name of package containing class, as a dot-separated string. E.g. 'ccp.nmr.Nmr'. This is really a class attribute and may be implemented as such by languages that support the concept."
 )
 (uid "0_-fvi_hrnjywg5_-d3o"))
-($9 772 < 0_-fvi_hrnjywg5_-d3n "isImplementation" 770
+($9 776 < 0_-fvi_hrnjywg5_-d3n "isImplementation" 774
 (name "isImplementation"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d3n"))
-($9 773 < 0_-fvi_hrnjywg5_-d3m "guid" 770
+($9 777 < 0_-fvi_hrnjywg5_-d3m "guid" 774
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-22-14:12:02_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d3m"))
-($8 774 < 0_-fvi_hrnjywg5_-d3l "packageShortName" 765
+($8 778 < 0_-fvi_hrnjywg5_-d3l "packageShortName" 769
 (changeability "frozen")
 (name "packageShortName"
 )
 (uid "0_-fvi_hrnjywg5_-d3l"))
-($9 775 < 0_-fvi_hrnjywg5_-d3k "documentation" 774
+($9 779 < 0_-fvi_hrnjywg5_-d3k "documentation" 778
 (name "documentation"
 )
 (value "Short name of package containing class, generally as four or fewer upper case characters. E.g. 'NMRC'. Package shortnames are unique across packages. They are not set (value None) for packages that contain other packages. This is really a class attribute and may be implemented as such by languages that support the concept.1"
 )
 (uid "0_-fvi_hrnjywg5_-d3k"))
-($9 776 < 0_-fvi_hrnjywg5_-d3j "isImplementation" 774
+($9 780 < 0_-fvi_hrnjywg5_-d3j "isImplementation" 778
 (name "isImplementation"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d3j"))
-($9 777 < 0_-fvi_hrnjywg5_-d3i "guid" 774
+($9 781 < 0_-fvi_hrnjywg5_-d3i "guid" 778
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-22-14:12:02_00002"
 )
 (uid "0_-fvi_hrnjywg5_-d3i"))
-($8 778 < 0_-fvi_hrnjywg5_-d3h "qualifiedName" 765
+($8 782 < 0_-fvi_hrnjywg5_-d3h "qualifiedName" 769
 (changeability "frozen")
 (name "qualifiedName"
 )
 (uid "0_-fvi_hrnjywg5_-d3h")
 (multiplicity "1"))
-($9 779 < 0_-fvi_hrnjywg5_-d3g "documentation" 778
+($9 783 < 0_-fvi_hrnjywg5_-d3g "documentation" 782
 (name "documentation"
 )
 (value "Fully qualified name of class, equal to (packageName + '.' + className). If class names differ between implementations, name of corresponding Python class. This is really a class attribute and may be implemented as such by languages that support the concept."
 )
 (uid "0_-fvi_hrnjywg5_-d3g"))
-($9 780 < 0_-fvi_hrnjywg5_-d3f "isDerived" 778
+($9 784 < 0_-fvi_hrnjywg5_-d3f "isDerived" 782
 (name "isDerived"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d3f"))
-($9 781 < 0_-fvi_hrnjywg5_-d3e "guid" 778
+($9 785 < 0_-fvi_hrnjywg5_-d3e "guid" 782
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-22-14:12:02_00003"
 )
 (uid "0_-fvi_hrnjywg5_-d3e"))
-($11 782 < 0_-fvi_hrnjywg5_-d3d "getQualifiedName" 765
+($11 786 < 0_-fvi_hrnjywg5_-d3d "getQualifiedName" 769
 (name "getQualifiedName"
 )
 (uid "0_-fvi_hrnjywg5_-d3d")
 (isQuery true))
-($9 783 < 0_-fvi_hrnjywg5_-d3c "opType" 782
+($9 787 < 0_-fvi_hrnjywg5_-d3c "opType" 786
 (name "opType"
 )
 (value "get"
 )
 (uid "0_-fvi_hrnjywg5_-d3c"))
-($9 784 < 0_-fvi_hrnjywg5_-d3b "documentation" 782
+($9 788 < 0_-fvi_hrnjywg5_-d3b "documentation" 786
 (name "documentation"
 )
 (value "getter for derived attribute qualifiedName"
 )
 (uid "0_-fvi_hrnjywg5_-d3b"))
-($9 785 < 0_-fvi_hrnjywg5_-d3a "code:python" 782
+($9 789 < 0_-fvi_hrnjywg5_-d3a "code:python" 786
 (name "code:python"
 )
 (value "result = '.'.join((self.__class__._packageName, self.__class__.__name__))"
 )
 (uid "0_-fvi_hrnjywg5_-d3a"))
-($9 786 < 0_-fvi_hrnjywg5_-d39 "code:java" 782
+($9 790 < 0_-fvi_hrnjywg5_-d39 "code:java" 786
 (name "code:java"
 )
 (value "result = getPackageName() + \".\" + getClassName();"
 )
 (uid "0_-fvi_hrnjywg5_-d39"))
-($9 787 < 0_-fvi_hrnjywg5_-d38 "guid" 782
+($9 791 < 0_-fvi_hrnjywg5_-d38 "guid" 786
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-22-14:12:02_00005"
 )
 (uid "0_-fvi_hrnjywg5_-d38"))
-($8 788 < 0_-fvi_hrnjywg5_-d37 "fieldNames" 765
+($8 792 < 0_-fvi_hrnjywg5_-d37 "fieldNames" 769
 (changeability "frozen")
 (name "fieldNames"
 )
 (uid "0_-fvi_hrnjywg5_-d37")
 (multiplicity "*"))
-($9 789 < 0_-fvi_hrnjywg5_-d36 "documentation" 788
+($9 793 < 0_-fvi_hrnjywg5_-d36 "documentation" 792
 (name "documentation"
 )
 (value "Names of all object fields in alphabetical order. Attribute names and role  names (where relevant) are given in alphabetical order (for each type). "
@@ -4686,77 +4717,77 @@ objectdomain.uml.core.Stereotype-owns $19
 "If you need more information about the classes, the place to look is in the obejct .metaclass MetaModel object."
 )
 (uid "0_-fvi_hrnjywg5_-d36"))
-($9 790 < 0_-fvi_hrnjywg5_-d35 "baseName" 788
+($9 794 < 0_-fvi_hrnjywg5_-d35 "baseName" 792
 (name "baseName"
 )
 (value "fieldName"
 )
 (uid "0_-fvi_hrnjywg5_-d35"))
-($9 791 < 0_-fvi_hrnjywg5_-d34 "guid" 788
+($9 795 < 0_-fvi_hrnjywg5_-d34 "guid" 792
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-02-26-14:05:19_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d34"))
-($9 792 < 0_-fvi_hrnjywg5_-d33 "isImplementation" 788
+($9 796 < 0_-fvi_hrnjywg5_-d33 "isImplementation" 792
 (name "isImplementation"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d33"))
-($8 793 < 0_-fvi_hrnjywg5_-d32 "inConstructor" 765
+($8 797 < 0_-fvi_hrnjywg5_-d32 "inConstructor" 769
 (changeability "frozen")
 (name "inConstructor"
 )
 (uid "0_-fvi_hrnjywg5_-d32")
 (multiplicity "1"))
-($9 794 < 0_-fvi_hrnjywg5_-d31 "documentation" 793
+($9 798 < 0_-fvi_hrnjywg5_-d31 "documentation" 797
 (name "documentation"
 )
 (value "Implementation switch that determines if an object is being constructed, and turns off some validity checking."
 )
 (uid "0_-fvi_hrnjywg5_-d31"))
-($9 795 < 0_-fvi_hrnjywg5_-d30 "isImplementation" 793
+($9 799 < 0_-fvi_hrnjywg5_-d30 "isImplementation" 797
 (name "isImplementation"
 )
 (value "True"
 )
 (uid "0_-fvi_hrnjywg5_-d30"))
-($9 796 < 0_-fvi_hrnjywg5_-d2z "guid" 793
+($9 800 < 0_-fvi_hrnjywg5_-d2z "guid" 797
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-22-14:12:02_00004"
 )
 (uid "0_-fvi_hrnjywg5_-d2z"))
-($11 797 < 0_-fvi_hrnjywg5_-d2y "toDetailedString##String" 765
+($11 801 < 0_-fvi_hrnjywg5_-d2y "toDetailedString##String" 769
 (name "toDetailedString"
 )
 (uid "0_-fvi_hrnjywg5_-d2y")
 (isQuery true))
-($12 798 < 0_-fvi_hrnjywg5_-d2x "result" 797
+($12 802 < 0_-fvi_hrnjywg5_-d2x "result" 801
 (name "result"
 )
 (kind "return")
 (uid "0_-fvi_hrnjywg5_-d2x"))
-($9 799 < 0_-fvi_hrnjywg5_-d2w "guid" 798
+($9 803 < 0_-fvi_hrnjywg5_-d2w "guid" 802
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-02-29-18:14:41_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d2w"))
-($9 800 < 0_-fvi_hrnjywg5_-d2v "documentation" 797
+($9 804 < 0_-fvi_hrnjywg5_-d2v "documentation" 801
 (name "documentation"
 )
 (value "Return object with all its contents as a detailed, multiline string"
 )
 (uid "0_-fvi_hrnjywg5_-d2v"))
-($9 801 < 0_-fvi_hrnjywg5_-d2u "opType" 797
+($9 805 < 0_-fvi_hrnjywg5_-d2u "opType" 801
 (name "opType"
 )
 (value "otherQuery"
 )
 (uid "0_-fvi_hrnjywg5_-d2u"))
-($9 802 < 0_-fvi_hrnjywg5_-d2t "code:python" 797
+($9 806 < 0_-fvi_hrnjywg5_-d2t "code:python" 801
 (name "code:python"
 )
 (value "ll = ['{']"
@@ -4771,187 +4802,187 @@ objectdomain.uml.core.Stereotype-owns $19
 "result = ''.join(ll)"
 )
 (uid "0_-fvi_hrnjywg5_-d2t"))
-($9 803 < 0_-fvi_hrnjywg5_-d2s "code:java" 797
+($9 807 < 0_-fvi_hrnjywg5_-d2s "code:java" 801
 (name "code:java"
 )
 (value "result = null; /* NBNB TBD */"
 )
 (uid "0_-fvi_hrnjywg5_-d2s"))
-($9 804 < 0_-fvi_hrnjywg5_-d2r "guid" 797
+($9 808 < 0_-fvi_hrnjywg5_-d2r "guid" 801
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-02-26-13:25:50_00002"
 )
 (uid "0_-fvi_hrnjywg5_-d2r"))
-($9 805 < 0_-fvi_hrnjywg5_-d2q "guid" 765
+($9 809 < 0_-fvi_hrnjywg5_-d2q "guid" 769
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2007-10-18-17:15:48_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d2q"))
-($9 806 < 0_-fvi_hrnjywg5_-d2p "documentation" 765
+($9 810 < 0_-fvi_hrnjywg5_-d2p "documentation" 769
 (name "documentation"
 )
 (value "Topmost Superclass of both classes and complex datatype objects. Contains some implementation attributes"
 )
 (uid "0_-fvi_hrnjywg5_-d2p"))
-($7 807 < 0_-fvi_hrnjywg5_-d2c "IntSign" 1
+($7 811 < 0_-fvi_hrnjywg5_-d2c "IntSign" 1
 (name "IntSign"
 )
 (uid "0_-fvi_hrnjywg5_-d2c"))
-($10 808 < 0_-fvi_hrnjywg5_-d2b "#<anon> (IntSign, Int)" 807
+($10 812 < 0_-fvi_hrnjywg5_-d2b "#<anon> (IntSign, Int)" 811
 (uid "0_-fvi_hrnjywg5_-d2b"))
-($9 809 < 0_-fvi_hrnjywg5_-d2a "documentation" 807
+($9 813 < 0_-fvi_hrnjywg5_-d2a "documentation" 811
 (name "documentation"
 )
 (value "+/- 1 - for sign infomation"
 )
 (uid "0_-fvi_hrnjywg5_-d2a"))
-($9 810 < 0_-fvi_hrnjywg5_-d29 "isOpen" 807
+($9 814 < 0_-fvi_hrnjywg5_-d29 "isOpen" 811
 (name "isOpen"
 )
 (value "False"
 )
 (uid "0_-fvi_hrnjywg5_-d29"))
-($9 811 < 0_-fvi_hrnjywg5_-d28 "enumeration" 807
+($9 815 < 0_-fvi_hrnjywg5_-d28 "enumeration" 811
 (name "enumeration"
 )
 (value "('1','-1')"
 )
 (uid "0_-fvi_hrnjywg5_-d28"))
-($9 812 < 0_-fvi_hrnjywg5_-d27 "guid" 807
+($9 816 < 0_-fvi_hrnjywg5_-d27 "guid" 811
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-04-10-18:39:10_00003"
 )
 (uid "0_-fvi_hrnjywg5_-d27"))
-($7 813 < 0_-fvi_hrnjywg5_-d26 "SymmTracelessMatrix" 1
+($7 817 < 0_-fvi_hrnjywg5_-d26 "SymmTracelessMatrix" 1
 (name "SymmTracelessMatrix"
 )
 (uid "0_-fvi_hrnjywg5_-d26"))
-($8 814 < 0_-fvi_hrnjywg5_-d25 "aAxial" 813
+($8 818 < 0_-fvi_hrnjywg5_-d25 "aAxial" 817
 (changeability "frozen")
 (name "aAxial"
 )
 (uid "0_-fvi_hrnjywg5_-d25")
 (multiplicity "1"))
-($9 815 < 0_-fvi_hrnjywg5_-d24 "documentation" 814
+($9 819 < 0_-fvi_hrnjywg5_-d24 "documentation" 818
 (name "documentation"
 )
 (value "Axial component"
 )
 (uid "0_-fvi_hrnjywg5_-d24"))
-($9 816 < 0_-fvi_hrnjywg5_-d23 "guid" 814
+($9 820 < 0_-fvi_hrnjywg5_-d23 "guid" 818
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-04-16-13:49:38_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d23"))
-($8 817 < 0_-fvi_hrnjywg5_-d22 "aRhombic" 813
+($8 821 < 0_-fvi_hrnjywg5_-d22 "aRhombic" 817
 (changeability "frozen")
 (name "aRhombic"
 )
 (uid "0_-fvi_hrnjywg5_-d22")
 (multiplicity "1"))
-($9 818 < 0_-fvi_hrnjywg5_-d21 "documentation" 817
+($9 822 < 0_-fvi_hrnjywg5_-d21 "documentation" 821
 (name "documentation"
 )
 (value "rhombic component"
 )
 (uid "0_-fvi_hrnjywg5_-d21"))
-($9 819 < 0_-fvi_hrnjywg5_-d20 "guid" 817
+($9 823 < 0_-fvi_hrnjywg5_-d20 "guid" 821
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-04-16-13:49:38_00002"
 )
 (uid "0_-fvi_hrnjywg5_-d20"))
-($8 820 < 0_-fvi_hrnjywg5_-d1z "alpha" 813
+($8 824 < 0_-fvi_hrnjywg5_-d1z "alpha" 817
 (changeability "frozen")
 (name "alpha"
 )
 (uid "0_-fvi_hrnjywg5_-d1z")
 (multiplicity "1"))
-($9 821 < 0_-fvi_hrnjywg5_-d1y "documentation" 820
+($9 825 < 0_-fvi_hrnjywg5_-d1y "documentation" 824
 (name "documentation"
 )
 (value "Euler angle alpha in radians"
 )
 (uid "0_-fvi_hrnjywg5_-d1y"))
-($9 822 < 0_-fvi_hrnjywg5_-d1x "guid" 820
+($9 826 < 0_-fvi_hrnjywg5_-d1x "guid" 824
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-04-16-13:49:38_00003"
 )
 (uid "0_-fvi_hrnjywg5_-d1x"))
-($8 823 < 0_-fvi_hrnjywg5_-d1w "beta" 813
+($8 827 < 0_-fvi_hrnjywg5_-d1w "beta" 817
 (changeability "frozen")
 (name "beta"
 )
 (uid "0_-fvi_hrnjywg5_-d1w")
 (multiplicity "1"))
-($9 824 < 0_-fvi_hrnjywg5_-d1v "documentation" 823
+($9 828 < 0_-fvi_hrnjywg5_-d1v "documentation" 827
 (name "documentation"
 )
 (value "Euler angle beta in radians"
 )
 (uid "0_-fvi_hrnjywg5_-d1v"))
-($9 825 < 0_-fvi_hrnjywg5_-d1u "guid" 823
+($9 829 < 0_-fvi_hrnjywg5_-d1u "guid" 827
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-04-16-13:49:38_00004"
 )
 (uid "0_-fvi_hrnjywg5_-d1u"))
-($8 826 < 0_-fvi_hrnjywg5_-d1t "gamma" 813
+($8 830 < 0_-fvi_hrnjywg5_-d1t "gamma" 817
 (changeability "frozen")
 (name "gamma"
 )
 (uid "0_-fvi_hrnjywg5_-d1t")
 (multiplicity "1"))
-($9 827 < 0_-fvi_hrnjywg5_-d1s "documentation" 826
+($9 831 < 0_-fvi_hrnjywg5_-d1s "documentation" 830
 (name "documentation"
 )
 (value "Euler angle gamma in radians"
 )
 (uid "0_-fvi_hrnjywg5_-d1s"))
-($9 828 < 0_-fvi_hrnjywg5_-d1r "guid" 826
+($9 832 < 0_-fvi_hrnjywg5_-d1r "guid" 830
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-04-16-13:49:38_00005"
 )
 (uid "0_-fvi_hrnjywg5_-d1r"))
-($10 829 < 0_-fvi_hrnjywg5_-d1q "#<anon> (SymmTracelessMatrix, MemopsDataTypeObject)" 813
+($10 833 < 0_-fvi_hrnjywg5_-d1q "#<anon> (SymmTracelessMatrix, MemopsDataTypeObject)" 817
 (uid "0_-fvi_hrnjywg5_-d1q"))
-($9 830 < 0_-fvi_hrnjywg5_-d1p "documentation" 813
+($9 834 < 0_-fvi_hrnjywg5_-d1p "documentation" 817
 (name "documentation"
 )
 (value "Symmetric traceless tenaor, used for instance for alignment tensors."
 )
 (uid "0_-fvi_hrnjywg5_-d1p"))
-($9 831 < 0_-fvi_hrnjywg5_-d1o "guid" 813
+($9 835 < 0_-fvi_hrnjywg5_-d1o "guid" 817
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-04-16-13:49:36_00004"
 )
 (uid "0_-fvi_hrnjywg5_-d1o"))
-($7 832 < 0_-fvi_hrnjywg5_-d1n "RgbColor" 1
+($7 836 < 0_-fvi_hrnjywg5_-d1n "RgbColor" 1
 (name "RgbColor"
 )
 (uid "0_-fvi_hrnjywg5_-d1n"))
-($10 833 < 0_-fvi_hrnjywg5_-d1m "#<anon> (RgbColor, HexString)" 832
+($10 837 < 0_-fvi_hrnjywg5_-d1m "#<anon> (RgbColor, HexString)" 836
 (uid "0_-fvi_hrnjywg5_-d1m"))
-($9 834 < 0_-fvi_hrnjywg5_-d1l "documentation" 832
+($9 838 < 0_-fvi_hrnjywg5_-d1l "documentation" 836
 (name "documentation"
 )
 (value "RGB colour specification- "
 )
 (uid "0_-fvi_hrnjywg5_-d1l"))
-($9 835 < 0_-fvi_hrnjywg5_-d1k "guid" 832
+($9 839 < 0_-fvi_hrnjywg5_-d1k "guid" 836
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-05-05-15:12:50_00007"
 )
 (uid "0_-fvi_hrnjywg5_-d1k"))
-($15 836 < 0_-fvi_hrnjywg5_-d1j "length_is_7" 832
+($15 840 < 0_-fvi_hrnjywg5_-d1j "length_is_7" 836
 (name "length_is_7"
 )
 (uid "0_-fvi_hrnjywg5_-d1j")
@@ -4963,31 +4994,31 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "value.length() == 7"
 ))
-($9 837 < 0_-fvi_hrnjywg5_-d1i "guid" 836
+($9 841 < 0_-fvi_hrnjywg5_-d1i "guid" 840
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-05-05-15:12:50_00008"
 )
 (uid "0_-fvi_hrnjywg5_-d1i"))
-($7 838 < 0_-fvi_hrnjywg5_-d0t "NegativeFloat" 1
+($7 842 < 0_-fvi_hrnjywg5_-d0t "NegativeFloat" 1
 (name "NegativeFloat"
 )
 (uid "0_-fvi_hrnjywg5_-d0t"))
-($10 839 < 0_-fvi_hrnjywg5_-d0s "#<anon> (NegativeFloat, Float)" 838
+($10 843 < 0_-fvi_hrnjywg5_-d0s "#<anon> (NegativeFloat, Float)" 842
 (uid "0_-fvi_hrnjywg5_-d0s"))
-($9 840 < 0_-fvi_hrnjywg5_-d0r "documentation" 838
+($9 844 < 0_-fvi_hrnjywg5_-d0r "documentation" 842
 (name "documentation"
 )
 (value "Float less than 0"
 )
 (uid "0_-fvi_hrnjywg5_-d0r"))
-($9 841 < 0_-fvi_hrnjywg5_-d0q "guid" 838
+($9 845 < 0_-fvi_hrnjywg5_-d0q "guid" 842
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-05-29-14:27:55_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d0q"))
-($15 842 < 0_-fvi_hrnjywg5_-d0p "value_lt_0" 838
+($15 846 < 0_-fvi_hrnjywg5_-d0p "value_lt_0" 842
 (name "value_lt_0"
 )
 (uid "0_-fvi_hrnjywg5_-d0p")
@@ -5003,31 +5034,31 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:maxExclusive value=\"0\"/>"
 ))
-($9 843 < 0_-fvi_hrnjywg5_-d0o "guid" 842
+($9 847 < 0_-fvi_hrnjywg5_-d0o "guid" 846
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-05-29-14:27:55_00002"
 )
 (uid "0_-fvi_hrnjywg5_-d0o"))
-($7 844 < 0_-fvi_hrnjywg5_-d0n "NegativeInt" 1
+($7 848 < 0_-fvi_hrnjywg5_-d0n "NegativeInt" 1
 (name "NegativeInt"
 )
 (uid "0_-fvi_hrnjywg5_-d0n"))
-($10 845 < 0_-fvi_hrnjywg5_-d0m "#<anon> (NegativeInt, Int)" 844
+($10 849 < 0_-fvi_hrnjywg5_-d0m "#<anon> (NegativeInt, Int)" 848
 (uid "0_-fvi_hrnjywg5_-d0m"))
-($9 846 < 0_-fvi_hrnjywg5_-d0l "documentation" 844
+($9 850 < 0_-fvi_hrnjywg5_-d0l "documentation" 848
 (name "documentation"
 )
 (value "Integer < 0"
 )
 (uid "0_-fvi_hrnjywg5_-d0l"))
-($9 847 < 0_-fvi_hrnjywg5_-d0k "guid" 844
+($9 851 < 0_-fvi_hrnjywg5_-d0k "guid" 848
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-05-29-14:27:55_00003"
 )
 (uid "0_-fvi_hrnjywg5_-d0k"))
-($15 848 < 0_-fvi_hrnjywg5_-d0j "alue_lt_0" 844
+($15 852 < 0_-fvi_hrnjywg5_-d0j "alue_lt_0" 848
 (name "alue_lt_0"
 )
 (uid "0_-fvi_hrnjywg5_-d0j")
@@ -5043,32 +5074,32 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "<xsd:maxExclusive value=\"0\"/>"
 ))
-($9 849 < 0_-fvi_hrnjywg5_-d0i "guid" 848
+($9 853 < 0_-fvi_hrnjywg5_-d0i "guid" 852
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-05-29-14:27:55_00004"
 )
 (uid "0_-fvi_hrnjywg5_-d0i"))
-($7 850 < 0_-fvi_hrnjywg5_-d0b "GuidString" 1
+($7 854 < 0_-fvi_hrnjywg5_-d0b "GuidString" 1
 (name "GuidString"
 )
 (uid "0_-fvi_hrnjywg5_-d0b"))
-($10 851 < 0_-fvi_hrnjywg5_-d0a "#<anon> (GuidString, Line)" 850
+($10 855 < 0_-fvi_hrnjywg5_-d0a "#<anon> (GuidString, Line)" 854
 (uid "0_-fvi_hrnjywg5_-d0a"))
-($9 852 < 0_-fvi_hrnjywg5_-d09 "documentation" 850
+($9 856 < 0_-fvi_hrnjywg5_-d09 "documentation" 854
 (name "documentation"
 )
 (value "GUID (globally unique identifier) string. Specially set up"
 "to allow use as file name etc."
 )
 (uid "0_-fvi_hrnjywg5_-d09"))
-($9 853 < 0_-fvi_hrnjywg5_-d08 "guid" 850
+($9 857 < 0_-fvi_hrnjywg5_-d08 "guid" 854
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-06-30-16:30:50_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d08"))
-($15 854 < 0_-fvi_hrnjywg5_-d07 "value_is_url_safe" 850
+($15 858 < 0_-fvi_hrnjywg5_-d07 "value_is_url_safe" 854
 (name "value_is_url_safe"
 )
 (uid "0_-fvi_hrnjywg5_-d07")
@@ -5080,79 +5111,79 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "value.matches(\"^[_a-zA-Z0-9-]*$\")"
 ))
-($9 855 < 0_-fvi_hrnjywg5_-d06 "guid" 854
+($9 859 < 0_-fvi_hrnjywg5_-d06 "guid" 858
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2008-06-30-16:30:50_00002"
 )
 (uid "0_-fvi_hrnjywg5_-d06"))
-($7 856 < 0_-fvi_hrnjywg5_-d05 "Page" 1
+($7 860 < 0_-fvi_hrnjywg5_-d05 "Page" 1
 (name "Page"
 )
 (uid "0_-fvi_hrnjywg5_-d05"))
-($10 857 < 0_-fvi_hrnjywg5_-d04 "#<anon> (Page, String)" 856
+($10 861 < 0_-fvi_hrnjywg5_-d04 "#<anon> (Page, String)" 860
 (uid "0_-fvi_hrnjywg5_-d04"))
-($9 858 < 0_-fvi_hrnjywg5_-d03 "documentation" 856
+($9 862 < 0_-fvi_hrnjywg5_-d03 "documentation" 860
 (name "documentation"
 )
 (value "Limited-length string, max length 4000"
 )
 (uid "0_-fvi_hrnjywg5_-d03"))
-($9 859 < 0_-fvi_hrnjywg5_-d02 "length" 856
+($9 863 < 0_-fvi_hrnjywg5_-d02 "length" 860
 (name "length"
 )
 (value "4000"
 )
 (uid "0_-fvi_hrnjywg5_-d02"))
-($9 860 < 0_-fvi_hrnjywg5_-d01 "guid" 856
+($9 864 < 0_-fvi_hrnjywg5_-d01 "guid" 860
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2009-01-23-10:52:32_00001"
 )
 (uid "0_-fvi_hrnjywg5_-d01"))
-($7 861 < 0_-fvi_hrnjywg5_-d00 "ThreeValueAnswer" 1
+($7 865 < 0_-fvi_hrnjywg5_-d00 "ThreeValueAnswer" 1
 (name "ThreeValueAnswer"
 )
 (uid "0_-fvi_hrnjywg5_-d00"))
-($10 862 < 0_-fvi_hrnjywg5_-czz "#<anon> (ThreeValueAnswer, Word)" 861
+($10 866 < 0_-fvi_hrnjywg5_-czz "#<anon> (ThreeValueAnswer, Word)" 865
 (uid "0_-fvi_hrnjywg5_-czz"))
-($9 863 < 0_-fvi_hrnjywg5_-czy "documentation" 861
+($9 867 < 0_-fvi_hrnjywg5_-czy "documentation" 865
 (name "documentation"
 )
 (value "Enumeration: 'yes' , 'no', 'maybe'"
 )
 (uid "0_-fvi_hrnjywg5_-czy"))
-($9 864 < 0_-fvi_hrnjywg5_-czx "isOpen" 861
+($9 868 < 0_-fvi_hrnjywg5_-czx "isOpen" 865
 (name "isOpen"
 )
 (value "False"
 )
 (uid "0_-fvi_hrnjywg5_-czx"))
-($9 865 < 0_-fvi_hrnjywg5_-czw "enumeration" 861
+($9 869 < 0_-fvi_hrnjywg5_-czw "enumeration" 865
 (name "enumeration"
 )
 (value "('yes', 'no', 'maybe')"
 )
 (uid "0_-fvi_hrnjywg5_-czw"))
-($9 866 < 0_-fvi_hrnjywg5_-czv "guid" 861
+($9 870 < 0_-fvi_hrnjywg5_-czv "guid" 865
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2010-11-17-16:21:33_00001"
 )
 (uid "0_-fvi_hrnjywg5_-czv"))
-($7 867 < 0_-fvi_hrnjywg5_-czu "HexString" 1
+($7 871 < 0_-fvi_hrnjywg5_-czu "HexString" 1
 (name "HexString"
 )
 (uid "0_-fvi_hrnjywg5_-czu"))
-($10 868 < 0_-fvi_hrnjywg5_-czt "#<anon> (HexString, String)" 867
+($10 872 < 0_-fvi_hrnjywg5_-czt "#<anon> (HexString, String)" 871
 (uid "0_-fvi_hrnjywg5_-czt"))
-($9 869 < 0_-fvi_hrnjywg5_-czs "guid" 867
+($9 873 < 0_-fvi_hrnjywg5_-czs "guid" 871
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2011-12-02-09:49:50_00001"
 )
 (uid "0_-fvi_hrnjywg5_-czs"))
-($15 870 < 0_-fvi_hrnjywg5_-czr "HexStringFormat" 867
+($15 874 < 0_-fvi_hrnjywg5_-czr "HexStringFormat" 871
 (name "HexStringFormat"
 )
 (uid "0_-fvi_hrnjywg5_-czr")
@@ -5164,25 +5195,25 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "true"
 ))
-($9 871 < 0_-fvi_hrnjywg5_-czq "guid" 870
+($9 875 < 0_-fvi_hrnjywg5_-czq "guid" 874
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2011-12-02-09:49:50_00002"
 )
 (uid "0_-fvi_hrnjywg5_-czq"))
-($7 872 < 0_-fvi_hrnjywg5_-czp "RgbaColor" 1
+($7 876 < 0_-fvi_hrnjywg5_-czp "RgbaColor" 1
 (name "RgbaColor"
 )
 (uid "0_-fvi_hrnjywg5_-czp"))
-($10 873 < 0_-fvi_hrnjywg5_-czo "#<anon> (RgbaColor, HexString)" 872
+($10 877 < 0_-fvi_hrnjywg5_-czo "#<anon> (RgbaColor, HexString)" 876
 (uid "0_-fvi_hrnjywg5_-czo"))
-($9 874 < 0_-fvi_hrnjywg5_-czn "guid" 872
+($9 878 < 0_-fvi_hrnjywg5_-czn "guid" 876
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2011-12-02-09:49:50_00003"
 )
 (uid "0_-fvi_hrnjywg5_-czn"))
-($15 875 < 0_-fvi_hrnjywg5_-czm "length_is_9" 872
+($15 879 < 0_-fvi_hrnjywg5_-czm "length_is_9" 876
 (name "length_is_9"
 )
 (uid "0_-fvi_hrnjywg5_-czm")
@@ -5194,38 +5225,38 @@ objectdomain.uml.core.Stereotype-owns $19
 "_"
 "value.length() == 9"
 ))
-($9 876 < 0_-fvi_hrnjywg5_-czl "guid" 875
+($9 880 < 0_-fvi_hrnjywg5_-czl "guid" 879
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2011-12-02-09:49:50_00004"
 )
 (uid "0_-fvi_hrnjywg5_-czl"))
-($7 877 < 0_-m68_hshjcqir_-p95 "KeyWord" 1
+($7 881 < 0_-m68_hshjcqir_-p95 "KeyWord" 1
 (name "KeyWord"
 )
 (uid "0_-m68_hshjcqir_-p95"))
-($10 878 < 0_-m68_hshjcqir_-p94 "#<anon> (KeyWord, Word)" 877
+($10 882 < 0_-m68_hshjcqir_-p94 "#<anon> (KeyWord, Word)" 881
 (uid "0_-m68_hshjcqir_-p94"))
-($9 879 < 0_-i16_hshmnq6g_-p98 "documentation" 877
+($9 883 < 0_-i16_hshmnq6g_-p98 "documentation" 881
 (name "documentation"
 )
 (value "Max 1024 character string containing only printable, non-white-space ASCII charactes, excluding '.;:\\\"'"
 "Dot and colon are used for CCPN wrapper model punctuation, backslash and doublequote are reserved for string quoting, and semicolon is reserved for future punctuation. "
 )
 (uid "0_-i16_hshmnq6g_-p98"))
-($9 880 < 0_-i16_hshmnq6g_-p97 "length" 877
+($9 884 < 0_-i16_hshmnq6g_-p97 "length" 881
 (name "length"
 )
 (value "1024"
 )
 (uid "0_-i16_hshmnq6g_-p97"))
-($9 881 < 0_-i16_hshmnq6g_-p95 "guid" 877
+($9 885 < 0_-i16_hshmnq6g_-p95 "guid" 881
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2014-03-07-15:48:27_00001"
 )
 (uid "0_-i16_hshmnq6g_-p95"))
-($15 882 < 0_-m68_hshjcqir_-p92 "only_keyword_characters" 877
+($15 886 < 0_-m68_hshjcqir_-p92 "only_keyword_characters" 881
 (name "only_keyword_characters"
 )
 (uid "0_-m68_hshjcqir_-p92")
@@ -5238,87 +5269,83 @@ objectdomain.uml.core.Stereotype-owns $19
 "isValid = true;"
 "_"
 ))
-($9 883 < 0_-i16_hshmnq6g_-p96 "guid" 882
+($9 887 < 0_-i16_hshmnq6g_-p96 "guid" 886
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2014-03-07-15:48:27_00002"
 )
 (uid "0_-i16_hshmnq6g_-p96"))
-($7 884 < 0_6e6_ig7sn6om_-p98 "IeeeFloat" 1
+($7 888 < 0_6e6_ig7sn6om_-p98 "IeeeFloat" 1
 (name "IeeeFloat"
 )
 (uid "0_6e6_ig7sn6om_-p98"))
-($9 885 < 0_6e6_ig7sn6om_-p97 "documentation" 884
+($9 889 < 0_6e6_ig7sn6om_-p97 "documentation" 888
 (name "documentation"
 )
 (value "Basic data type, handling single precision (32 bit) floating point numbers, including"
 "NaN, Inf and -Inf"
 )
 (uid "0_6e6_ig7sn6om_-p97"))
-($9 886 < 0_6e6_ig7sn6om_-p95 "typeCode:python" 884
+($9 890 < 0_6e6_ig7sn6om_-p95 "typeCode:python" 888
 (name "typeCode:python"
 )
 (value "IeeeFloat"
 )
 (uid "0_6e6_ig7sn6om_-p95"))
-($9 887 < 0_6e6_ig7sn6om_-p94 "typeCode:xml" 884
+($9 891 < 0_6e6_ig7sn6om_-p94 "typeCode:xml" 888
 (name "typeCode:xml"
 )
 (value "float"
 )
 (uid "0_6e6_ig7sn6om_-p94"))
-($9 888 < 0_6e6_ig7sn6om_-p92 "guid" 884
+($9 892 < 0_6e6_ig7sn6om_-p92 "guid" 888
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2015-10-26-11:28:17_00001"
 )
 (uid "0_6e6_ig7sn6om_-p92"))
-($7 889 < ajvq9s_joo_ikxbcnnd_-p98 "Multiple" 1
+($7 893 < ajvq9s_joo_ikxbcnnd_-p98 "Multiple" 1
 (name "Multiple"
 )
 (uid "ajvq9s_joo_ikxbcnnd_-p98"))
-($9 890 < ajvq9s_joo_ikxbcnnd_-p97 "documentation" 889
+($9 894 < ajvq9s_joo_ikxbcnnd_-p97 "documentation" 893
 (name "documentation"
 )
 (value "Multiple-value serializable data type. Allows anything suported in ccpncore.util.jsonIo."
 "For a start primitive types, lists, dicts and OrderedDicts, pandas DataFrames, Serias, and Panels, numpy ndarrays, and ccpncore Tensors"
 )
 (uid "ajvq9s_joo_ikxbcnnd_-p97"))
-($9 891 < ajvq9s_joo_ikxbcnnd_-p96 "typeCode:python" 889
+($9 895 < ajvq9s_joo_ikxbcnnd_-p96 "typeCode:python" 893
 (name "typeCode:python"
 )
 (value "Multiple"
 )
 (uid "ajvq9s_joo_ikxbcnnd_-p96"))
-($9 892 < ajvq9s_joo_ikxbcnnd_-p5p "guid" 889
+($9 896 < ajvq9s_joo_ikxbcnnd_-p5p "guid" 893
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2016-02-21-22:03:00_00001"
 )
 (uid "ajvq9s_joo_ikxbcnnd_-p5p"))
-($9 893 < 0_-fvi_hrnjywg5_-czk "shortName" 1
+($9 897 < 0_-fvi_hrnjywg5_-czk "shortName" 1
 (name "shortName"
 )
 (value "IMPL"
 )
 (uid "0_-fvi_hrnjywg5_-czk"))
-($9 894 < 0_-fvi_hrnjywg5_-czj "documentation" 1
+($9 898 < 0_-fvi_hrnjywg5_-czj "documentation" 1
 (name "documentation"
 )
 (value "The memops implementation - the basic machinery that makes the various subroutine libraries function."
 )
 (uid "0_-fvi_hrnjywg5_-czj"))
-($9 895 < 0_-fvi_hrnjywg5_-czi "guid" 1
+($9 899 < 0_-fvi_hrnjywg5_-czi "guid" 1
 (name "guid"
 )
 (value "www.ccpn.ac.uk_Fogh_2006-08-16-14:22:53_00025"
 )
 (uid "0_-fvi_hrnjywg5_-czi"))
-($18 896)
-($18 898)
-($18 899)
 ($18 900)
-($18 901)
 ($18 902)
 ($18 903)
 ($18 904)
@@ -5365,18 +5392,18 @@ objectdomain.uml.core.Stereotype-owns $19
 ($18 945)
 ($18 946)
 ($18 947)
+($18 948)
 ($18 949)
-($21 950)
-($21 951)
-($21 952)
-($21 953)
-($21 954
-(body "*"
-))
+($18 950)
+($18 951)
+($18 953)
+($21 954)
 ($21 955)
 ($21 956)
 ($21 957)
-($21 958)
+($21 958
+(body "*"
+))
 ($21 959)
 ($21 960)
 ($21 961)
@@ -5402,14 +5429,14 @@ objectdomain.uml.core.Stereotype-owns $19
 ($21 981)
 ($21 982)
 ($21 983)
-($18 986)
-($18 987)
-($18 988)
-($21 989)
+($21 984)
+($21 985)
+($21 986)
+($21 987)
 ($18 990)
 ($18 991)
 ($18 992)
-($18 993)
+($21 993)
 ($18 994)
 ($18 995)
 ($18 996)
@@ -5454,11 +5481,11 @@ objectdomain.uml.core.Stereotype-owns $19
 ($18 1035)
 ($18 1036)
 ($18 1037)
-($21 1038)
+($18 1038)
 ($18 1039)
 ($18 1040)
 ($18 1041)
-($18 1042)
+($21 1042)
 ($18 1043)
 ($18 1044)
 ($18 1045)
@@ -5516,229 +5543,233 @@ objectdomain.uml.core.Stereotype-owns $19
 ($18 1097)
 ($18 1098)
 ($18 1099)
-($19 897 @ -yk94ms_-e3s_e41656c6_-fw7 2 "stereotypes" objectdomain.uml.mechanisms.StereotypePackage-owns "DataType" $19)
-($20 948 @ -yk94ms_-e3s_e41656c6_-fvw 2 "styles" objectdomain.uml.mechanisms.StylePackage-owns "memops.Implementation" $20)
-($7 984 @ 0_-fvi_hrnjywg5_-nio 5 "Logical" $1 "ccp" $1 "general" $1 "Taxonomy" $1 "Taxonomy" $7)
-($7 985 @ 0_-fvi_hrnjywg5_-gla 5 "Logical" $1 "ccp" $1 "nmr" $1 "NmrCalc" $1 "NmrCalcStore" $7)
-(stereotypeAssn 141 897)
-(projectionAssn 3 141 896)
-(stereotypeAssn 161 897)
-(projectionAssn 4 161 898)
-(stereotypeAssn 153 897)
-(projectionAssn 5 153 899)
-(stereotypeAssn 172 897)
-(projectionAssn 6 172 900)
-(stereotypeAssn 167 897)
+($18 1100)
+($18 1101)
+($18 1102)
+($18 1103)
+($19 901 @ -yk94ms_-e3s_e41656c6_-fw7 2 "stereotypes" objectdomain.uml.mechanisms.StereotypePackage-owns "DataType" $19)
+($20 952 @ -yk94ms_-e3s_e41656c6_-fvw 2 "styles" objectdomain.uml.mechanisms.StylePackage-owns "memops.Implementation" $20)
+($7 988 @ 0_-fvi_hrnjywg5_-nio 5 "Logical" $1 "ccp" $1 "general" $1 "Taxonomy" $1 "Taxonomy" $7)
+($7 989 @ 0_-fvi_hrnjywg5_-gla 5 "Logical" $1 "ccp" $1 "nmr" $1 "NmrCalc" $1 "NmrCalcStore" $7)
+(stereotypeAssn 141 901)
+(projectionAssn 3 141 900)
+(stereotypeAssn 161 901)
+(projectionAssn 4 161 902)
+(stereotypeAssn 153 901)
+(projectionAssn 5 153 903)
+(stereotypeAssn 172 901)
+(projectionAssn 6 172 904)
+(stereotypeAssn 167 901)
 (subtypeAssn 168 167)
-(stereotypeAssn 443 897)
-(subtypeAssn 444 443)
-(supertypeAssn 444 172)
-(generalizationAssn 443 444)
-(supertypeAssn 168 443)
+(stereotypeAssn 447 901)
+(subtypeAssn 448 447)
+(supertypeAssn 448 172)
+(generalizationAssn 447 448)
+(supertypeAssn 168 447)
 (generalizationAssn 167 168)
-(projectionAssn 7 167 901)
-(stereotypeAssn 178 897)
+(projectionAssn 7 167 905)
+(stereotypeAssn 178 901)
 (subtypeAssn 179 178)
-(stereotypeAssn 661 897)
-(subtypeAssn 662 661)
-(stereotypeAssn 655 897)
-(subtypeAssn 656 655)
-(supertypeAssn 656 172)
-(generalizationAssn 655 656)
-(supertypeAssn 662 655)
-(generalizationAssn 661 662)
-(supertypeAssn 179 661)
+(stereotypeAssn 665 901)
+(subtypeAssn 666 665)
+(stereotypeAssn 659 901)
+(subtypeAssn 660 659)
+(supertypeAssn 660 172)
+(generalizationAssn 659 660)
+(supertypeAssn 666 659)
+(generalizationAssn 665 666)
+(supertypeAssn 179 665)
 (generalizationAssn 178 179)
-(projectionAssn 8 178 902)
-(stereotypeAssn 431 897)
-(subtypeAssn 432 431)
-(supertypeAssn 432 161)
-(generalizationAssn 431 432)
-(projectionAssn 9 431 903)
+(projectionAssn 8 178 906)
+(stereotypeAssn 437 901)
+(subtypeAssn 438 437)
+(supertypeAssn 438 161)
+(generalizationAssn 437 438)
+(projectionAssn 9 437 907)
 (to 10 4)
 (from 10 9)
-(projectionAssn 10 432 904)
-(projectionAssn 11 443 905)
+(projectionAssn 10 438 908)
+(projectionAssn 11 447 909)
 (to 12 6)
 (from 12 11)
-(projectionAssn 12 444 906)
+(projectionAssn 12 448 910)
 (to 13 11)
 (from 13 7)
-(projectionAssn 13 168 907)
-(stereotypeAssn 461 897)
-(subtypeAssn 462 461)
-(supertypeAssn 462 161)
-(generalizationAssn 461 462)
-(projectionAssn 14 461 908)
+(projectionAssn 13 168 911)
+(stereotypeAssn 465 901)
+(subtypeAssn 466 465)
+(supertypeAssn 466 161)
+(generalizationAssn 465 466)
+(projectionAssn 14 465 912)
 (to 15 4)
 (from 15 14)
-(projectionAssn 15 462 909)
-(stereotypeAssn 467 897)
-(projectionAssn 16 467 910)
-(stereotypeAssn 149 897)
-(projectionAssn 17 149 911)
-(stereotypeAssn 629 897)
-(subtypeAssn 630 629)
-(supertypeAssn 630 467)
-(generalizationAssn 629 630)
-(projectionAssn 18 629 912)
+(projectionAssn 15 466 913)
+(stereotypeAssn 471 901)
+(projectionAssn 16 471 914)
+(stereotypeAssn 149 901)
+(projectionAssn 17 149 915)
+(stereotypeAssn 633 901)
+(subtypeAssn 634 633)
+(supertypeAssn 634 471)
+(generalizationAssn 633 634)
+(projectionAssn 18 633 916)
 (to 19 16)
 (from 19 18)
-(projectionAssn 19 630 913)
-(stereotypeAssn 634 897)
-(projectionAssn 20 634 914)
-(stereotypeAssn 416 897)
-(subtypeAssn 417 416)
-(supertypeAssn 417 172)
-(generalizationAssn 416 417)
-(projectionAssn 21 416 915)
+(projectionAssn 19 634 917)
+(stereotypeAssn 638 901)
+(projectionAssn 20 638 918)
+(stereotypeAssn 422 901)
+(subtypeAssn 423 422)
+(supertypeAssn 423 172)
+(generalizationAssn 422 423)
+(projectionAssn 21 422 919)
 (to 22 6)
 (from 22 21)
-(projectionAssn 22 417 916)
-(stereotypeAssn 455 897)
-(subtypeAssn 456 455)
-(supertypeAssn 456 153)
-(generalizationAssn 455 456)
-(projectionAssn 23 455 917)
+(projectionAssn 22 423 920)
+(stereotypeAssn 459 901)
+(subtypeAssn 460 459)
+(supertypeAssn 460 153)
+(generalizationAssn 459 460)
+(projectionAssn 23 459 921)
 (to 24 5)
 (from 24 23)
-(projectionAssn 24 456 918)
-(stereotypeAssn 423 897)
-(subtypeAssn 424 423)
-(supertypeAssn 424 153)
-(generalizationAssn 423 424)
-(projectionAssn 25 423 919)
+(projectionAssn 24 460 922)
+(stereotypeAssn 429 901)
+(subtypeAssn 430 429)
+(supertypeAssn 430 153)
+(generalizationAssn 429 430)
+(projectionAssn 25 429 923)
 (to 26 5)
 (from 26 25)
-(projectionAssn 26 424 920)
-(stereotypeAssn 449 897)
-(subtypeAssn 450 449)
-(supertypeAssn 450 153)
-(generalizationAssn 449 450)
-(projectionAssn 27 449 921)
+(projectionAssn 26 430 924)
+(stereotypeAssn 453 901)
+(subtypeAssn 454 453)
+(supertypeAssn 454 153)
+(generalizationAssn 453 454)
+(projectionAssn 27 453 925)
 (to 28 5)
 (from 28 27)
-(projectionAssn 28 450 922)
-(projectionAssn 29 655 923)
+(projectionAssn 28 454 926)
+(projectionAssn 29 659 927)
 (to 30 6)
 (from 30 29)
-(projectionAssn 30 656 924)
-(projectionAssn 31 661 925)
+(projectionAssn 30 660 928)
+(projectionAssn 31 665 929)
 (to 32 29)
 (from 32 31)
-(projectionAssn 32 662 926)
+(projectionAssn 32 666 930)
 (to 33 31)
 (from 33 8)
-(projectionAssn 33 179 927)
-(stereotypeAssn 807 897)
-(subtypeAssn 808 807)
-(supertypeAssn 808 161)
-(generalizationAssn 807 808)
-(projectionAssn 34 807 928)
+(projectionAssn 33 179 931)
+(stereotypeAssn 811 901)
+(subtypeAssn 812 811)
+(supertypeAssn 812 161)
+(generalizationAssn 811 812)
+(projectionAssn 34 811 932)
 (to 35 4)
 (from 35 34)
-(projectionAssn 35 808 929)
-(stereotypeAssn 832 897)
-(subtypeAssn 833 832)
-(stereotypeAssn 867 897)
-(subtypeAssn 868 867)
-(supertypeAssn 868 172)
-(generalizationAssn 867 868)
-(supertypeAssn 833 867)
-(generalizationAssn 832 833)
-(projectionAssn 36 832 930)
-(stereotypeAssn 838 897)
-(subtypeAssn 839 838)
-(supertypeAssn 839 153)
-(generalizationAssn 838 839)
-(projectionAssn 37 838 931)
+(projectionAssn 35 812 933)
+(stereotypeAssn 836 901)
+(subtypeAssn 837 836)
+(stereotypeAssn 871 901)
+(subtypeAssn 872 871)
+(supertypeAssn 872 172)
+(generalizationAssn 871 872)
+(supertypeAssn 837 871)
+(generalizationAssn 836 837)
+(projectionAssn 36 836 934)
+(stereotypeAssn 842 901)
+(subtypeAssn 843 842)
+(supertypeAssn 843 153)
+(generalizationAssn 842 843)
+(projectionAssn 37 842 935)
 (to 38 5)
 (from 38 37)
-(projectionAssn 38 839 932)
-(stereotypeAssn 844 897)
-(subtypeAssn 845 844)
-(supertypeAssn 845 161)
-(generalizationAssn 844 845)
-(projectionAssn 39 844 933)
+(projectionAssn 38 843 936)
+(stereotypeAssn 848 901)
+(subtypeAssn 849 848)
+(supertypeAssn 849 161)
+(generalizationAssn 848 849)
+(projectionAssn 39 848 937)
 (to 40 4)
 (from 40 39)
-(projectionAssn 40 845 934)
-(stereotypeAssn 850 897)
-(subtypeAssn 851 850)
-(supertypeAssn 851 167)
-(generalizationAssn 850 851)
-(projectionAssn 41 850 935)
+(projectionAssn 40 849 938)
+(stereotypeAssn 854 901)
+(subtypeAssn 855 854)
+(supertypeAssn 855 167)
+(generalizationAssn 854 855)
+(projectionAssn 41 854 939)
 (to 42 7)
 (from 42 41)
-(projectionAssn 42 851 936)
-(stereotypeAssn 856 897)
-(subtypeAssn 857 856)
-(supertypeAssn 857 172)
-(generalizationAssn 856 857)
-(projectionAssn 43 856 937)
+(projectionAssn 42 855 940)
+(stereotypeAssn 860 901)
+(subtypeAssn 861 860)
+(supertypeAssn 861 172)
+(generalizationAssn 860 861)
+(projectionAssn 43 860 941)
 (to 44 6)
 (from 44 43)
-(projectionAssn 44 857 938)
-(projectionAssn 45 867 939)
+(projectionAssn 44 861 942)
+(projectionAssn 45 871 943)
 (to 46 6)
 (from 46 45)
-(projectionAssn 46 868 940)
+(projectionAssn 46 872 944)
 (to 47 45)
 (from 47 36)
-(projectionAssn 47 833 941)
-(stereotypeAssn 872 897)
-(subtypeAssn 873 872)
-(supertypeAssn 873 867)
-(generalizationAssn 872 873)
-(projectionAssn 48 872 942)
+(projectionAssn 47 837 945)
+(stereotypeAssn 876 901)
+(subtypeAssn 877 876)
+(supertypeAssn 877 871)
+(generalizationAssn 876 877)
+(projectionAssn 48 876 946)
 (to 49 45)
 (from 49 48)
-(projectionAssn 49 873 943)
-(stereotypeAssn 877 897)
-(subtypeAssn 878 877)
-(supertypeAssn 878 178)
-(generalizationAssn 877 878)
-(projectionAssn 50 877 944)
+(projectionAssn 49 877 947)
+(stereotypeAssn 881 901)
+(subtypeAssn 882 881)
+(supertypeAssn 882 178)
+(generalizationAssn 881 882)
+(projectionAssn 50 881 948)
 (to 51 8)
 (from 51 50)
-(projectionAssn 51 878 945)
-(stereotypeAssn 884 897)
-(projectionAssn 52 884 946)
-(stereotypeAssn 889 897)
-(projectionAssn 53 889 947)
-(styleAssn 55 948)
+(projectionAssn 51 882 949)
+(stereotypeAssn 888 901)
+(projectionAssn 52 888 950)
+(stereotypeAssn 893 901)
+(projectionAssn 53 893 951)
+(styleAssn 55 952)
 (typeAssn 133 119)
 (assocEndAssn 119 133)
 (subtypeAssn 138 119)
-(stereotypeAssn 765 897)
-(typeRefAssn 766 178)
-(typeExpression 766 950)
+(stereotypeAssn 769 901)
 (typeRefAssn 770 178)
-(typeExpression 770 950)
+(typeExpression 770 954)
 (typeRefAssn 774 178)
-(typeExpression 774 950)
-(typeRefAssn 778 167)
-(typeExpression 778 950)
-(typeRefAssn 788 178)
-(typeExpression 788 951)
-(typeRefAssn 793 141)
-(typeExpression 793 950)
-(typeAssn 798 172)
-(typeExpression 798 952)
-(supertypeAssn 138 765)
+(typeExpression 774 954)
+(typeRefAssn 778 178)
+(typeExpression 778 954)
+(typeRefAssn 782 167)
+(typeExpression 782 954)
+(typeRefAssn 792 178)
+(typeExpression 792 955)
+(typeRefAssn 797 141)
+(typeExpression 797 954)
+(typeAssn 802 172)
+(typeExpression 802 956)
+(supertypeAssn 138 769)
 (generalizationAssn 119 138)
 (typeRefAssn 120 141)
-(typeExpression 120 953)
-(typeAssn 125 634)
-(typeExpression 125 954)
+(typeExpression 120 957)
+(typeAssn 125 638)
+(typeExpression 125 958)
 (typeAssn 251 211)
 (assocEndAssn 211 251)
 (typeAssn 257 211)
 (assocEndAssn 211 257)
 (typeAssn 262 211)
 (assocEndAssn 211 262)
-(typeAssn 646 211)
-(assocEndAssn 211 646)
+(typeAssn 650 211)
+(assocEndAssn 211 650)
 (assocEndAssn 211 134)
 (typeAssn 271 211)
 (assocEndAssn 211 271)
@@ -5752,508 +5783,508 @@ objectdomain.uml.core.Stereotype-owns $19
 (typeAssn 363 296)
 (assocEndAssn 296 363)
 (typeRefAssn 297 141)
-(typeExpression 297 955)
+(typeExpression 297 959)
 (typeRefAssn 301 141)
-(typeExpression 301 955)
-(typeAssn 513 523)
-(assocEndAssn 523 513)
-(typeAssn 264 523)
-(assocEndAssn 523 264)
-(typeAssn 364 523)
-(assocEndAssn 523 364)
-(subtypeAssn 544 523)
-(typeAssn 645 639)
-(assocEndAssn 639 645)
-(subtypeAssn 650 639)
-(supertypeAssn 650 119)
-(generalizationAssn 639 650)
-(typeRefAssn 640 161)
-(typeExpression 640 956)
-(supertypeAssn 544 639)
-(generalizationAssn 523 544)
-(typeRefAssn 524 167)
-(typeExpression 524 957)
-(stereotypeAssn 410 897)
+(typeExpression 301 959)
+(typeAssn 517 527)
+(assocEndAssn 527 517)
+(typeAssn 264 527)
+(assocEndAssn 527 264)
+(typeAssn 364 527)
+(assocEndAssn 527 364)
+(subtypeAssn 548 527)
+(typeAssn 649 643)
+(assocEndAssn 643 649)
+(subtypeAssn 654 643)
+(supertypeAssn 654 119)
+(generalizationAssn 643 654)
+(typeRefAssn 644 161)
+(typeExpression 644 960)
+(supertypeAssn 548 643)
+(generalizationAssn 527 548)
+(typeRefAssn 528 167)
+(typeExpression 528 961)
+(stereotypeAssn 416 901)
+(subtypeAssn 417 416)
+(supertypeAssn 417 178)
+(generalizationAssn 416 417)
+(typeRefAssn 531 416)
+(typeExpression 531 961)
+(stereotypeAssn 372 901)
+(subtypeAssn 407 372)
+(stereotypeAssn 755 901)
+(subtypeAssn 766 755)
+(supertypeAssn 766 769)
+(generalizationAssn 755 766)
+(typeRefAssn 756 141)
+(typeExpression 756 962)
+(supertypeAssn 407 755)
+(generalizationAssn 372 407)
+(stereotypeAssn 410 901)
 (subtypeAssn 411 410)
 (supertypeAssn 411 178)
 (generalizationAssn 410 411)
-(typeRefAssn 527 410)
-(typeExpression 527 957)
-(stereotypeAssn 372 897)
-(subtypeAssn 401 372)
-(stereotypeAssn 751 897)
-(subtypeAssn 762 751)
-(supertypeAssn 762 765)
-(generalizationAssn 751 762)
-(typeRefAssn 752 141)
-(typeExpression 752 958)
-(supertypeAssn 401 751)
-(generalizationAssn 372 401)
-(stereotypeAssn 404 897)
-(subtypeAssn 405 404)
-(supertypeAssn 405 178)
-(generalizationAssn 404 405)
-(typeRefAssn 373 404)
-(typeExpression 373 959)
+(typeRefAssn 373 410)
+(typeExpression 373 963)
 (typeRefAssn 376 167)
-(typeExpression 376 959)
+(typeExpression 376 963)
 (typeRefAssn 379 167)
-(typeExpression 379 959)
+(typeExpression 379 963)
 (typeRefAssn 382 167)
-(typeExpression 382 959)
-(stereotypeAssn 437 897)
-(subtypeAssn 438 437)
-(supertypeAssn 438 443)
-(generalizationAssn 437 438)
-(typeRefAssn 385 437)
-(typeExpression 385 959)
+(typeExpression 382 963)
+(stereotypeAssn 443 901)
+(subtypeAssn 444 443)
+(supertypeAssn 444 447)
+(generalizationAssn 443 444)
+(typeRefAssn 385 443)
+(typeExpression 385 963)
 (typeRefAssn 388 161)
-(typeExpression 388 960)
-(typeRefAssn 391 437)
-(typeExpression 391 961)
-(typeRefAssn 530 372)
-(typeExpression 530 957)
-(typeAssn 534 178)
-(typeExpression 534 962)
-(typeAssn 537 437)
-(typeExpression 537 963)
-(typeAssn 318 523)
-(typeExpression 318 961)
-(typeAssn 327 523)
-(typeExpression 327 964)
+(typeExpression 388 964)
+(typeRefAssn 391 443)
+(typeExpression 391 965)
+(typeRefAssn 534 372)
+(typeExpression 534 961)
+(typeAssn 538 178)
+(typeExpression 538 966)
+(typeAssn 541 443)
+(typeExpression 541 967)
+(typeAssn 318 527)
+(typeExpression 318 965)
+(typeAssn 327 527)
+(typeExpression 327 968)
 (typeRefAssn 341 141)
-(typeExpression 341 965)
+(typeExpression 341 969)
 (typeRefAssn 345 141)
-(typeExpression 345 966)
+(typeExpression 345 970)
 (typeRefAssn 354 178)
-(typeExpression 354 967)
+(typeExpression 354 971)
 (typeRefAssn 358 178)
-(typeExpression 358 967)
+(typeExpression 358 971)
 (supertypeAssn 249 296)
 (generalizationAssn 211 249)
 (subtypeAssn 267 211)
-(supertypeAssn 267 639)
+(supertypeAssn 267 643)
 (generalizationAssn 211 267)
 (subtypeAssn 268 211)
-(supertypeAssn 268 625)
+(supertypeAssn 268 629)
 (generalizationAssn 211 268)
 (subtypeAssn 269 211)
-(typeAssn 597 178)
-(typeExpression 597 968)
-(typeAssn 612 437)
-(typeExpression 612 969)
-(typeAssn 576 477)
-(assocEndAssn 477 576)
-(typeAssn 272 477)
-(assocEndAssn 477 272)
-(typeAssn 495 477)
-(assocEndAssn 477 495)
-(typeAssn 285 477)
-(assocEndAssn 477 285)
-(subtypeAssn 492 477)
-(supertypeAssn 492 473)
-(generalizationAssn 477 492)
-(subtypeAssn 493 477)
-(typeAssn 575 548)
-(assocEndAssn 548 575)
-(subtypeAssn 580 548)
-(supertypeAssn 580 119)
-(generalizationAssn 548 580)
-(typeRefAssn 549 889)
-(typeExpression 549 970)
-(stereotypeAssn 109 897)
+(typeAssn 601 178)
+(typeExpression 601 972)
+(typeAssn 616 443)
+(typeExpression 616 973)
+(typeAssn 580 481)
+(assocEndAssn 481 580)
+(typeAssn 272 481)
+(assocEndAssn 481 272)
+(typeAssn 499 481)
+(assocEndAssn 481 499)
+(typeAssn 285 481)
+(assocEndAssn 481 285)
+(subtypeAssn 496 481)
+(supertypeAssn 496 477)
+(generalizationAssn 481 496)
+(subtypeAssn 497 481)
+(typeAssn 579 552)
+(assocEndAssn 552 579)
+(subtypeAssn 584 552)
+(supertypeAssn 584 119)
+(generalizationAssn 552 584)
+(typeRefAssn 553 893)
+(typeExpression 553 974)
+(stereotypeAssn 109 901)
 (subtypeAssn 116 109)
-(supertypeAssn 116 751)
+(supertypeAssn 116 755)
 (generalizationAssn 109 116)
 (typeRefAssn 110 167)
-(typeExpression 110 971)
+(typeExpression 110 975)
 (typeRefAssn 113 167)
-(typeExpression 113 971)
-(typeRefAssn 554 109)
-(typeExpression 554 972)
-(typeRefAssn 558 161)
-(typeExpression 558 956)
+(typeExpression 113 975)
+(typeRefAssn 558 109)
+(typeExpression 558 976)
 (typeRefAssn 562 161)
-(typeExpression 562 973)
-(typeRefAssn 565 172)
-(typeExpression 565 974)
-(typeRefAssn 568 889)
-(typeExpression 568 975)
-(typeRefAssn 571 161)
-(typeExpression 571 976)
-(supertypeAssn 493 548)
-(generalizationAssn 477 493)
-(subtypeAssn 500 477)
-(subtypeAssn 688 666)
-(supertypeAssn 688 296)
-(generalizationAssn 666 688)
-(typeAssn 668 523)
-(typeExpression 668 977)
-(supertypeAssn 500 666)
-(generalizationAssn 477 500)
-(typeRefAssn 478 850)
-(typeExpression 478 957)
-(typeRefAssn 488 161)
-(typeExpression 488 978)
-(typeAssn 509 504)
-(assocEndAssn 504 509)
-(typeAssn 259 504)
-(assocEndAssn 504 259)
-(assocEndAssn 504 496)
-(typeAssn 278 504)
-(assocEndAssn 504 278)
-(subtypeAssn 519 504)
-(supertypeAssn 519 639)
-(generalizationAssn 504 519)
-(typeRefAssn 505 178)
-(typeExpression 505 957)
-(typeAssn 496 504)
-(typeAssn 615 477)
-(typeExpression 615 969)
-(supertypeAssn 269 583)
+(typeExpression 562 960)
+(typeRefAssn 566 161)
+(typeExpression 566 977)
+(typeRefAssn 569 172)
+(typeExpression 569 978)
+(typeRefAssn 572 893)
+(typeExpression 572 979)
+(typeRefAssn 575 161)
+(typeExpression 575 980)
+(supertypeAssn 497 552)
+(generalizationAssn 481 497)
+(subtypeAssn 504 481)
+(subtypeAssn 692 670)
+(supertypeAssn 692 296)
+(generalizationAssn 670 692)
+(typeAssn 672 527)
+(typeExpression 672 981)
+(supertypeAssn 504 670)
+(generalizationAssn 481 504)
+(typeRefAssn 482 854)
+(typeExpression 482 961)
+(typeRefAssn 492 161)
+(typeExpression 492 982)
+(typeAssn 513 508)
+(assocEndAssn 508 513)
+(typeAssn 259 508)
+(assocEndAssn 508 259)
+(assocEndAssn 508 500)
+(typeAssn 278 508)
+(assocEndAssn 508 278)
+(subtypeAssn 523 508)
+(supertypeAssn 523 643)
+(generalizationAssn 508 523)
+(typeRefAssn 509 178)
+(typeExpression 509 961)
+(typeAssn 500 508)
+(typeAssn 619 481)
+(typeExpression 619 973)
+(supertypeAssn 269 587)
 (generalizationAssn 211 269)
 (typeRefAssn 212 161)
-(typeExpression 212 979)
+(typeExpression 212 983)
 (typeRefAssn 216 178)
-(typeExpression 216 980)
+(typeExpression 216 984)
 (typeRefAssn 221 141)
-(typeExpression 221 981)
+(typeExpression 221 985)
 (typeRefAssn 224 178)
-(typeExpression 224 967)
+(typeExpression 224 971)
 (typeAssn 230 167)
-(typeExpression 230 982)
+(typeExpression 230 986)
 (typeRefAssn 243 178)
-(typeExpression 243 983)
+(typeExpression 243 987)
 (typeRefAssn 246 141)
-(typeExpression 246 983)
-(typeAssn 253 984)
-(typeAssn 289 985)
+(typeExpression 246 987)
+(typeAssn 253 988)
+(typeAssn 289 989)
 (typeAssn 134 211)
-(projectionAssn 55 119 949)
-(styleAssn 56 948)
-(projectionAssn 56 109 986)
-(styleAssn 57 948)
-(projectionAssn 57 211 987)
-(styleAssn 58 948)
-(stereotypeAssn 183 897)
+(projectionAssn 55 119 953)
+(styleAssn 56 952)
+(projectionAssn 56 109 990)
+(styleAssn 57 952)
+(projectionAssn 57 211 991)
+(styleAssn 58 952)
+(stereotypeAssn 183 901)
 (subtypeAssn 187 183)
 (supertypeAssn 187 109)
 (generalizationAssn 183 187)
 (typeRefAssn 184 141)
-(typeExpression 184 989)
-(projectionAssn 58 183 988)
+(typeExpression 184 993)
+(projectionAssn 58 183 992)
 (to 59 56)
 (from 59 58)
-(projectionAssn 59 187 990)
-(styleAssn 60 948)
-(stereotypeAssn 190 897)
+(projectionAssn 59 187 994)
+(styleAssn 60 952)
+(stereotypeAssn 190 901)
 (subtypeAssn 194 190)
 (supertypeAssn 194 109)
 (generalizationAssn 190 194)
 (typeRefAssn 191 161)
-(typeExpression 191 989)
-(projectionAssn 60 190 991)
+(typeExpression 191 993)
+(projectionAssn 60 190 995)
 (to 61 56)
 (from 61 60)
-(projectionAssn 61 194 992)
-(styleAssn 62 948)
-(stereotypeAssn 197 897)
+(projectionAssn 61 194 996)
+(styleAssn 62 952)
+(stereotypeAssn 197 901)
 (subtypeAssn 201 197)
 (supertypeAssn 201 109)
 (generalizationAssn 197 201)
 (typeRefAssn 198 153)
-(typeExpression 198 989)
-(projectionAssn 62 197 993)
+(typeExpression 198 993)
+(projectionAssn 62 197 997)
 (to 63 56)
 (from 63 62)
-(projectionAssn 63 201 994)
-(styleAssn 64 948)
-(stereotypeAssn 204 897)
+(projectionAssn 63 201 998)
+(styleAssn 64 952)
+(stereotypeAssn 204 901)
 (subtypeAssn 208 204)
 (supertypeAssn 208 109)
 (generalizationAssn 204 208)
 (typeRefAssn 205 172)
-(typeExpression 205 989)
-(projectionAssn 64 204 995)
+(typeExpression 205 993)
+(projectionAssn 64 204 999)
 (to 65 56)
 (from 65 64)
-(projectionAssn 65 208 996)
-(styleAssn 66 948)
-(projectionAssn 66 372 997)
-(styleAssn 67 948)
-(projectionAssn 67 296 998)
+(projectionAssn 65 208 1000)
+(styleAssn 66 952)
+(projectionAssn 66 372 1001)
+(styleAssn 67 952)
+(projectionAssn 67 296 1002)
 (to 68 67)
 (from 68 57)
-(projectionAssn 68 249 999)
-(projectionAssn 69 1 1000)
-(styleAssn 70 948)
-(projectionAssn 70 548 1001)
-(styleAssn 71 948)
-(projectionAssn 71 751 1002)
+(projectionAssn 68 249 1003)
+(projectionAssn 69 1 1004)
+(styleAssn 70 952)
+(projectionAssn 70 552 1005)
+(styleAssn 71 952)
+(projectionAssn 71 755 1006)
 (to 72 71)
 (from 72 66)
-(projectionAssn 72 401 1003)
+(projectionAssn 72 407 1007)
 (to 73 71)
 (from 73 56)
-(projectionAssn 73 116 1004)
-(styleAssn 74 948)
-(projectionAssn 74 504 1005)
+(projectionAssn 73 116 1008)
+(styleAssn 74 952)
+(projectionAssn 74 508 1009)
 (to 75 74)
 (from 75 57)
-(projectionAssn 75 256 1006)
+(projectionAssn 75 256 1010)
 (to 76 74)
 (from 76 57)
-(projectionAssn 76 276 1007)
-(styleAssn 77 948)
-(projectionAssn 77 523 1008)
+(projectionAssn 76 276 1011)
+(styleAssn 77 952)
+(projectionAssn 77 527 1012)
 (to 78 77)
 (from 78 74)
-(projectionAssn 78 508 1009)
+(projectionAssn 78 512 1013)
 (to 79 77)
 (from 79 57)
-(projectionAssn 79 261 1010)
+(projectionAssn 79 261 1014)
 (to 80 77)
 (from 80 67)
-(projectionAssn 80 362 1011)
-(styleAssn 81 948)
-(projectionAssn 81 583 1012)
+(projectionAssn 80 362 1015)
+(styleAssn 81 952)
+(projectionAssn 81 587 1016)
 (to 82 81)
 (from 82 57)
-(projectionAssn 82 269 1013)
-(styleAssn 83 948)
-(projectionAssn 83 625 1014)
+(projectionAssn 82 269 1017)
+(styleAssn 83 952)
+(projectionAssn 83 629 1018)
 (to 84 83)
 (from 84 57)
-(projectionAssn 84 268 1015)
-(styleAssn 85 948)
-(projectionAssn 85 473 1016)
-(styleAssn 86 948)
-(projectionAssn 86 639 1017)
+(projectionAssn 84 268 1019)
+(styleAssn 85 952)
+(projectionAssn 85 477 1020)
+(styleAssn 86 952)
+(projectionAssn 86 643 1021)
 (to 87 57)
 (from 87 86)
-(projectionAssn 87 644 1018)
+(projectionAssn 87 648 1022)
 (to 88 55)
 (from 88 86)
-(projectionAssn 88 650 1019)
+(projectionAssn 88 654 1023)
 (to 89 86)
 (from 89 77)
-(projectionAssn 89 544 1020)
+(projectionAssn 89 548 1024)
 (to 90 86)
 (from 90 57)
-(projectionAssn 90 267 1021)
+(projectionAssn 90 267 1025)
 (to 91 86)
 (from 91 74)
-(projectionAssn 91 519 1022)
+(projectionAssn 91 523 1026)
 (to 92 57)
 (from 92 55)
-(projectionAssn 92 132 1023)
+(projectionAssn 92 132 1027)
 (to 93 55)
 (from 93 70)
-(projectionAssn 93 580 1024)
-(styleAssn 94 948)
-(projectionAssn 94 477 1025)
+(projectionAssn 93 584 1028)
+(styleAssn 94 952)
+(projectionAssn 94 481 1029)
 (to 95 74)
 (from 95 94)
-(projectionAssn 95 494 1026)
+(projectionAssn 95 498 1030)
 (to 96 85)
 (from 96 94)
-(projectionAssn 96 492 1027)
+(projectionAssn 96 496 1031)
 (to 97 70)
 (from 97 94)
-(projectionAssn 97 493 1028)
+(projectionAssn 97 497 1032)
 (to 98 94)
 (from 98 70)
-(projectionAssn 98 574 1029)
+(projectionAssn 98 578 1033)
 (to 99 94)
 (from 99 57)
-(projectionAssn 99 270 1030)
-(styleAssn 100 948)
-(projectionAssn 100 666 1031)
+(projectionAssn 99 270 1034)
+(styleAssn 100 952)
+(projectionAssn 100 670 1035)
 (to 101 67)
 (from 101 100)
-(projectionAssn 101 688 1032)
+(projectionAssn 101 692 1036)
 (to 102 100)
 (from 102 94)
-(projectionAssn 102 500 1033)
-(styleAssn 103 948)
-(projectionAssn 103 765 1034)
+(projectionAssn 102 504 1037)
+(styleAssn 103 952)
+(projectionAssn 103 769 1038)
 (to 104 103)
 (from 104 55)
-(projectionAssn 104 138 1035)
+(projectionAssn 104 138 1039)
 (to 105 103)
 (from 105 71)
-(projectionAssn 105 762 1036)
-(styleAssn 106 948)
-(stereotypeAssn 813 897)
-(subtypeAssn 829 813)
-(supertypeAssn 829 751)
-(generalizationAssn 813 829)
-(typeRefAssn 814 153)
-(typeExpression 814 1038)
-(typeRefAssn 817 153)
-(typeExpression 817 1038)
-(typeRefAssn 820 153)
-(typeExpression 820 1038)
-(typeRefAssn 823 153)
-(typeExpression 823 1038)
-(typeRefAssn 826 153)
-(typeExpression 826 1038)
-(projectionAssn 106 813 1037)
+(projectionAssn 105 766 1040)
+(styleAssn 106 952)
+(stereotypeAssn 817 901)
+(subtypeAssn 833 817)
+(supertypeAssn 833 755)
+(generalizationAssn 817 833)
+(typeRefAssn 818 153)
+(typeExpression 818 1042)
+(typeRefAssn 821 153)
+(typeExpression 821 1042)
+(typeRefAssn 824 153)
+(typeExpression 824 1042)
+(typeRefAssn 827 153)
+(typeExpression 827 1042)
+(typeRefAssn 830 153)
+(typeExpression 830 1042)
+(projectionAssn 106 817 1041)
 (to 107 71)
 (from 107 106)
-(projectionAssn 107 829 1039)
+(projectionAssn 107 833 1043)
 (to 108 94)
 (from 108 57)
-(projectionAssn 108 282 1040)
-(styleAssn 692 948)
-(projectionAssn 692 119 1041)
-(styleAssn 693 948)
-(projectionAssn 693 109 1042)
-(styleAssn 694 948)
-(projectionAssn 694 211 1043)
-(styleAssn 695 948)
-(projectionAssn 695 183 1044)
-(to 696 693)
-(from 696 695)
-(projectionAssn 696 187 1045)
-(styleAssn 697 948)
-(projectionAssn 697 190 1046)
-(to 698 693)
-(from 698 697)
-(projectionAssn 698 194 1047)
-(styleAssn 699 948)
-(projectionAssn 699 197 1048)
-(to 700 693)
+(projectionAssn 108 282 1044)
+(styleAssn 696 952)
+(projectionAssn 696 119 1045)
+(styleAssn 697 952)
+(projectionAssn 697 109 1046)
+(styleAssn 698 952)
+(projectionAssn 698 211 1047)
+(styleAssn 699 952)
+(projectionAssn 699 183 1048)
+(to 700 697)
 (from 700 699)
-(projectionAssn 700 201 1049)
-(styleAssn 701 948)
-(projectionAssn 701 204 1050)
-(to 702 693)
+(projectionAssn 700 187 1049)
+(styleAssn 701 952)
+(projectionAssn 701 190 1050)
+(to 702 697)
 (from 702 701)
-(projectionAssn 702 208 1051)
-(styleAssn 703 948)
-(projectionAssn 703 372 1052)
-(styleAssn 704 948)
-(projectionAssn 704 296 1053)
-(styleAssn 705 948)
-(projectionAssn 705 404 1054)
-(to 706 704)
-(from 706 694)
-(projectionAssn 706 249 1055)
-(styleAssn 707 948)
-(projectionAssn 707 410 1056)
-(styleAssn 708 948)
-(projectionAssn 708 473 1057)
-(styleAssn 709 948)
-(projectionAssn 709 477 1058)
+(projectionAssn 702 194 1051)
+(styleAssn 703 952)
+(projectionAssn 703 197 1052)
+(to 704 697)
+(from 704 703)
+(projectionAssn 704 201 1053)
+(styleAssn 705 952)
+(projectionAssn 705 204 1054)
+(to 706 697)
+(from 706 705)
+(projectionAssn 706 208 1055)
+(styleAssn 707 952)
+(projectionAssn 707 372 1056)
+(styleAssn 708 952)
+(projectionAssn 708 296 1057)
+(styleAssn 709 952)
+(projectionAssn 709 410 1058)
 (to 710 708)
-(from 710 709)
-(projectionAssn 710 492 1059)
-(styleAssn 711 948)
-(projectionAssn 711 504 1060)
-(styleAssn 712 948)
-(projectionAssn 712 523 1061)
-(to 713 712)
-(from 713 711)
-(projectionAssn 713 508 1062)
-(styleAssn 714 948)
-(projectionAssn 714 548 1063)
-(styleAssn 715 948)
-(projectionAssn 715 583 1064)
-(styleAssn 716 948)
-(projectionAssn 716 625 1065)
-(to 717 711)
-(from 717 694)
-(projectionAssn 717 256 1066)
-(to 718 712)
-(from 718 694)
-(projectionAssn 718 261 1067)
-(styleAssn 719 948)
-(projectionAssn 719 639 1068)
-(to 720 714)
-(from 720 709)
-(projectionAssn 720 493 1069)
-(styleAssn 721 948)
-(projectionAssn 721 751 1070)
-(to 722 719)
-(from 722 694)
-(projectionAssn 722 267 1071)
-(to 723 719)
-(from 723 711)
-(projectionAssn 723 519 1072)
-(to 724 719)
-(from 724 712)
-(projectionAssn 724 544 1073)
-(to 725 721)
-(from 725 693)
-(projectionAssn 725 116 1074)
-(to 726 721)
-(from 726 703)
-(projectionAssn 726 401 1075)
-(to 727 716)
-(from 727 694)
-(projectionAssn 727 268 1076)
-(to 728 694)
-(from 728 719)
-(projectionAssn 728 644 1077)
-(to 729 709)
-(from 729 714)
-(projectionAssn 729 574 1078)
-(to 730 715)
-(from 730 694)
-(projectionAssn 730 269 1079)
-(projectionAssn 731 653 1080)
-(projectionAssn 732 654 1081)
-(to 733 692)
-(from 733 714)
-(projectionAssn 733 580 1082)
-(to 734 692)
-(from 734 719)
-(projectionAssn 734 650 1083)
-(to 735 694)
-(from 735 692)
-(projectionAssn 735 132 1084)
-(to 736 709)
-(from 736 694)
-(projectionAssn 736 270 1085)
-(styleAssn 737 948)
-(projectionAssn 737 437 1086)
-(to 738 711)
-(from 738 709)
-(projectionAssn 738 494 1087)
-(to 739 711)
-(from 739 694)
-(projectionAssn 739 276 1088)
-(to 740 712)
-(from 740 704)
-(projectionAssn 740 362 1089)
-(to 741 709)
-(from 741 694)
-(projectionAssn 741 282 1090)
-(styleAssn 742 948)
-(projectionAssn 742 666 1091)
-(to 743 742)
-(from 743 709)
-(projectionAssn 743 500 1092)
-(to 744 704)
-(from 744 742)
-(projectionAssn 744 688 1093)
-(styleAssn 745 948)
-(projectionAssn 745 765 1094)
-(to 746 745)
-(from 746 692)
-(projectionAssn 746 138 1095)
-(to 747 745)
-(from 747 721)
-(projectionAssn 747 762 1096)
-(styleAssn 748 948)
-(projectionAssn 748 813 1097)
-(to 749 721)
-(from 749 748)
-(projectionAssn 749 829 1098)
-(styleAssn 750 948)
-(stereotypeAssn 861 897)
-(subtypeAssn 862 861)
-(supertypeAssn 862 178)
-(generalizationAssn 861 862)
-(projectionAssn 750 861 1099)
+(from 710 698)
+(projectionAssn 710 249 1059)
+(styleAssn 711 952)
+(projectionAssn 711 416 1060)
+(styleAssn 712 952)
+(projectionAssn 712 477 1061)
+(styleAssn 713 952)
+(projectionAssn 713 481 1062)
+(to 714 712)
+(from 714 713)
+(projectionAssn 714 496 1063)
+(styleAssn 715 952)
+(projectionAssn 715 508 1064)
+(styleAssn 716 952)
+(projectionAssn 716 527 1065)
+(to 717 716)
+(from 717 715)
+(projectionAssn 717 512 1066)
+(styleAssn 718 952)
+(projectionAssn 718 552 1067)
+(styleAssn 719 952)
+(projectionAssn 719 587 1068)
+(styleAssn 720 952)
+(projectionAssn 720 629 1069)
+(to 721 715)
+(from 721 698)
+(projectionAssn 721 256 1070)
+(to 722 716)
+(from 722 698)
+(projectionAssn 722 261 1071)
+(styleAssn 723 952)
+(projectionAssn 723 643 1072)
+(to 724 718)
+(from 724 713)
+(projectionAssn 724 497 1073)
+(styleAssn 725 952)
+(projectionAssn 725 755 1074)
+(to 726 723)
+(from 726 698)
+(projectionAssn 726 267 1075)
+(to 727 723)
+(from 727 715)
+(projectionAssn 727 523 1076)
+(to 728 723)
+(from 728 716)
+(projectionAssn 728 548 1077)
+(to 729 725)
+(from 729 697)
+(projectionAssn 729 116 1078)
+(to 730 725)
+(from 730 707)
+(projectionAssn 730 407 1079)
+(to 731 720)
+(from 731 698)
+(projectionAssn 731 268 1080)
+(to 732 698)
+(from 732 723)
+(projectionAssn 732 648 1081)
+(to 733 713)
+(from 733 718)
+(projectionAssn 733 578 1082)
+(to 734 719)
+(from 734 698)
+(projectionAssn 734 269 1083)
+(projectionAssn 735 657 1084)
+(projectionAssn 736 658 1085)
+(to 737 696)
+(from 737 718)
+(projectionAssn 737 584 1086)
+(to 738 696)
+(from 738 723)
+(projectionAssn 738 654 1087)
+(to 739 698)
+(from 739 696)
+(projectionAssn 739 132 1088)
+(to 740 713)
+(from 740 698)
+(projectionAssn 740 270 1089)
+(styleAssn 741 952)
+(projectionAssn 741 443 1090)
+(to 742 715)
+(from 742 713)
+(projectionAssn 742 498 1091)
+(to 743 715)
+(from 743 698)
+(projectionAssn 743 276 1092)
+(to 744 716)
+(from 744 708)
+(projectionAssn 744 362 1093)
+(to 745 713)
+(from 745 698)
+(projectionAssn 745 282 1094)
+(styleAssn 746 952)
+(projectionAssn 746 670 1095)
+(to 747 746)
+(from 747 713)
+(projectionAssn 747 504 1096)
+(to 748 708)
+(from 748 746)
+(projectionAssn 748 692 1097)
+(styleAssn 749 952)
+(projectionAssn 749 769 1098)
+(to 750 749)
+(from 750 696)
+(projectionAssn 750 138 1099)
+(to 751 749)
+(from 751 725)
+(projectionAssn 751 766 1100)
+(styleAssn 752 952)
+(projectionAssn 752 817 1101)
+(to 753 725)
+(from 753 752)
+(projectionAssn 753 833 1102)
+(styleAssn 754 952)
+(stereotypeAssn 865 901)
+(subtypeAssn 866 865)
+(supertypeAssn 866 178)
+(generalizationAssn 865 866)
+(projectionAssn 754 865 1103)
