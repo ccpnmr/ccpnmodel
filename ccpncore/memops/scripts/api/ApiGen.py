@@ -1474,6 +1474,10 @@ class ApiGen(ApiInterface, PermissionInterface, PersistenceInterface,
     self.checkIsNotDeleted(op, inClass)
 
     if opType == 'set':
+      # potential insertion of extra code into setters - not working yet
+      # - need to check op.isImplicit
+      # if inClass.setterCodeStubs:
+      #   self.writeHandCode(inClass, 'setterCodeStubs')
       self.checkIfValueUnchanged(element)
     elif opType == 'add':
       self.checkValueIsNotInList(element)

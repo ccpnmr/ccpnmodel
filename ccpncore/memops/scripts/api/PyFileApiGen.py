@@ -73,7 +73,7 @@ class PyFileApiGen(FileApiGen, PyApiGen):
       self.writeOne("from ccpn.util.Logging import getLogger")
       # Initialise _logger to getLogger
       self.setDictEntry(self.getDataDict(self.varNames['self']),
-                        self.toLiteral('_logger'), 'getlogger()')
+                        self.toLiteral('_logger'), 'getLogger()')
       self.indent -= self.INDENT
       self.writeOne("except ImportError:")
       self.indent += self.INDENT
@@ -251,7 +251,12 @@ for %s, %s in sorted(%s.items()):
                   self.logicalOp(dd['notOverride'], 'and', dd['notIsReading']))
     
     else:
-    
+
+      if isinstance(op, MetaModel.MetaOperation) and not op.isImplicit:
+        # get root
+        topcc = inClass.container.topObjectClass
+        self.getImplLink(dd['self'], 'root', dd['root'], topcc)  # root = self?
+
       overrideElem = inClass.getElement('override')
       
       self.setVar(dd['notOverride'], self.negate(self.boolean(

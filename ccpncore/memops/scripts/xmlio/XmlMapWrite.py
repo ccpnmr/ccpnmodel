@@ -5,8 +5,8 @@
 # Licence, Reference and Credits
 #=========================================================================================
 __copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2023"
-__credits__ = ("Ed Brooksbank, Joanna Fox, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
-               "Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__credits__ = ("Ed Brooksbank, Joanna Fox, Morgan Hayward, Victoria A Higman, Luca Mureddu",
+               "Eliza Płoskoń, Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
 __licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
@@ -16,8 +16,8 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 # Last code modification
 #=========================================================================================
 __modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2023-03-16 17:43:21 +0000 (Thu, March 16, 2023) $"
-__version__ = "$Revision: 3.1.1 $"
+__dateModified__ = "$dateModified: 2023-12-20 11:21:08 +0000 (Wed, December 20, 2023) $"
+__version__ = "$Revision: 3.2.1 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -1847,13 +1847,18 @@ require some code modifications.
     self.peekStack('objStack', 'stackObj', varType=tt, castType=tt)
 
     # NOTE:ED, check if the object has a negative serial
+    self.writeNewline()
     self.writeComment('NOTE:ED - Only works for 1 bad object in each parent')
-    self.printMessage(self.toLiteral("if next((True for (tag2, value) in elem.items() if tag2 == 'serial' and value == '-1'), None):"))
+    self.write("if next((True for (tag2, value) in elem.items() if tag2 == 'serial' and value == '-1'), None):")
     self.indent += self.INDENT
-    self.printApiError(self.toLiteral('---> skipping  '), 'constructor')
+    self.printMessage(self.toLiteral('---> skipping  '), 'constructor')
     self.printMessage('elem', self.toLiteral('type(elem)'), 'value', self.toLiteral('type(value)'))
-    self.printMessage(self.toLiteral('elem.set(tag2, "0")'))
+    self.write('elem.set(tag2, "0")')
+    self.writeComment('raise ApiError("---> skipping  "')
+    self.writeComment(' + ": %s" % (constructor,)')
+    self.writeComment(')')
     self.indent -= self.INDENT
+    self.writeNewline()
 
     self.streamCallConstructor('obj', 'constructor',
             parent='stackObj', castType=self.baseClassVarType)
@@ -3118,12 +3123,15 @@ intrapackge and later out-of-package children are set.
     tt = self.callFunc('getParent', 'obj', doWrite=False)
 
     # NOTE:ED - remove raise, print message instead
-    self.printApiError(self.toLiteral('Cannot add child - key already in use'), ss, tt, 'key')
+    self.writeComment('NOTE:ED - remove raise, print message instead')
+    self.printMessage(self.toLiteral('Cannot add child - key already in use'), ss, tt, 'key')
     self.printMessage('obj', self.toLiteral('   -   '), 'obj.serial')
     self.printMessage('parDict')
-    self.writeNewline()
     self.continueLoop()  # this is essential to continue loading other objects
-    self.writeNewline()
+    # comment old raise - just for clarity
+    self.writeComment('raise ApiError("""Cannot add child - key already in use"""')
+    self.writeComment(' + ": %s:%s:%s" % (obj.getQualifiedName(), obj.getParent(), key)')
+    self.writeComment(')')
     # self.raiseApiError('Cannot add child - key already in use', ss, tt, 'key')
 
     self.elseIf()
@@ -3275,7 +3283,12 @@ derefencing as you go using objectDict.
       ss = self.getDictEntry('objectDict', 'vv', keyIsMandatory=True)
       self.setVar('oo', ss)
       self.catchException()
-      self.raiseApiError('Linked-to object with ID not found', 'obj', 'name', 'vv')
+      self.printMessage(self.toLiteral('Linked-to object with ID not found'), 'obj', 'name','vv')
+      self.continueLoop()
+      self.writeComment('raise ApiError("""Linked-to object with ID not found"""')
+      self.writeComment(' + ": %s:%s:%s" % (obj, name, vv)')
+      self.writeComment(')')
+      # self.raiseApiError('Linked-to object with ID not found', 'obj', 'name', 'vv')
       self.endTry()
       self.writeNewline()
 
@@ -3297,11 +3310,12 @@ derefencing as you go using objectDict.
 
       # NOTE:ED - remove raise, skip this bad exo-link
       self.writeComment('NOTE:ED - skip this bad exo-link')
-      self.printApiError('Linked-to object with ID not found', 'obj', 'name',
-                         'vv')
+      self.printMessage(self.toLiteral('Linked-to object with ID not found'), 'obj', 'name','vv')
       self.continueLoop()
-      # self.raiseApiError('Linked-to object with ID not found', 'obj', 'name',
-      #                    'vv')
+      self.writeComment('raise ApiError("""Linked-to object with ID not found"""')
+      self.writeComment(' + ": %s:%s:%s" % (obj, name, vv)')
+      self.writeComment(')')
+      # self.raiseApiError('Linked-to object with ID not found', 'obj', 'name', 'vv')
 
       self.endTry()
       self.writeNewline()
