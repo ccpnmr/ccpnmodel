@@ -38564,7 +38564,7 @@ resonanceGroupSerial can be passed in at creation time
     getter for derived attribute is1d
     """
     dataDict = self.__dict__
-    result = (self.axisCodes and self.axisCodes[1] == 'intensity')
+    result = (self.axisCodes and 'intensity' in self.axisCodes)
     return result
 
   getIsDeleted = ccpnmodel.ccpncore.api.memops.Implementation.MemopsObject.getIsDeleted
