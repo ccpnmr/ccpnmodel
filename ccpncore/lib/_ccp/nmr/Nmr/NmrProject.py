@@ -5,8 +5,9 @@
 # Licence, Reference and Credits
 #=========================================================================================
 __copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2024"
-__credits__ = ("Ed Brooksbank, Joanna Fox, Morgan Hayward, Victoria A Higman, Luca Mureddu",
-               "Eliza Płoskoń, Timothy J Ragan, Brian O Smith, Gary S Thompson & Geerten W Vuister")
+__credits__ = ("Ed Brooksbank, Morgan Hayward, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Daniel Thompson",
+               "Gary S Thompson & Geerten W Vuister")
 __licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
 __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
                  "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
@@ -14,9 +15,9 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
-__dateModified__ = "$dateModified: 2024-01-03 12:25:07 +0000 (Wed, January 03, 2024) $"
-__version__ = "$Revision: 3.2.1 $"
+__modifiedBy__ = "$modifiedBy: Geerten Vuister $"
+__dateModified__ = "$dateModified: 2024-12-05 17:31:14 +0000 (Thu, December 05, 2024) $"
+__version__ = "$Revision: 3.3.0.develop $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -27,11 +28,11 @@ __date__ = "$Date: 2017-03-23 14:02:49 +0000 (Thu, March 23, 2017) $"
 # Start of code
 #=========================================================================================
 import os
-
 from typing import Sequence
-from ccpnmodel.ccpncore.lib import Constants
+
+# from ccpnmodel.ccpncore.lib import Constants
 from ccpnmodel.ccpncore.lib import V2Upgrade
-from ccpn.util.Logging import getLogger
+# from ccpn.util.Logging import getLogger
 
 
 # def loadDataSource(self:'NmrProject', filePath, dataFileFormat, name=None):
@@ -263,38 +264,44 @@ def initialiseData(self:'NmrProject'):
   #   else:
   #     defaultChain.code = '@-'
   # Get or (re)make default NmrChain
-  defaultChain = self.findFirstNmrChain(code=Constants.defaultNmrChainCode)
-  if defaultChain is None:
-    defaultChain = self.newNmrChain(code=Constants.defaultNmrChainCode)
+  # defaultChain = self.findFirstNmrChain(code=Constants.defaultNmrChainCode)
+  # if defaultChain is None:
+  #   defaultChain = self.newNmrChain(code=Constants.defaultNmrChainCode)
 
   # Make sure all non-offset ResonanceGroups have directNmrChain set.
   for rg in self.sortedResonanceGroups():
+
     if rg.mainGroupSerial == rg.serial:
       rg.mainGroupSerial = None
+
     if rg.mainGroupSerial is None and rg.directNmrChain is None:
       if hasattr(rg, 'chainSerial') and rg.chainSerial is not None:
         rg.directNmrChain = self.findFirstNmrChain(serial=rg.chainSerial)
       if rg.directNmrChain is None:
-        rg.directNmrChain = defaultChain
+        # rg.directNmrChain = defaultChain
+        raise RuntimeError(
+          f'A unrecoverable error occurred while creating ApiProject instance: undefined directNmrChain for {rg}')
 
   # Make ResonanceGroup for Resonances without them
   # Should not be necessary, for a well-set-up project, but for dodgy ones ...?
+  # GWV 4/12/24: hard error if this happens
   resonances = [x for x in self.sortedResonances() if x.resonanceGroup is None]
   if resonances:
-    defaultNmrChain = self.findFirstNmrChain(code=Constants.defaultNmrChainCode)
-    if defaultNmrChain is None:
-      defaultNmrChain = self.newNmrChain(code=Constants.defaultNmrChainCode)
-    # Also set defaultResonanceGroup
-    defaultResonanceGroup = (
-      defaultNmrChain.findFirstResonanceGroup(seqCode=None,seqInsertCode='@')
-      or self.newResonanceGroup(directNmrChain=defaultNmrChain, seqInsertCode='@',
-                                details="Default ResonanceGroup")
-    )
-    for resonance in resonances:
-      implName = resonance.implName
-      if resonance.implName:
-        resonance.implName = '%s@%s' % (implName, resonance.serial)
-    defaultResonanceGroup.resonances = resonances
+    raise RuntimeError(f'A unrecoverable error occurred while creating ApiProject instance: un-accounted resonances found')
+    # defaultNmrChain = self.findFirstNmrChain(code=Constants.defaultNmrChainCode)
+    # if defaultNmrChain is None:
+    #   defaultNmrChain = self.newNmrChain(code=Constants.defaultNmrChainCode)
+    # # Also set defaultResonanceGroup
+    # defaultResonanceGroup = (
+    #   defaultNmrChain.findFirstResonanceGroup(seqCode=None,seqInsertCode='@')
+    #   or self.newResonanceGroup(directNmrChain=defaultNmrChain, seqInsertCode='@',
+    #                             details="Default ResonanceGroup")
+    # )
+    # for resonance in resonances:
+    #   implName = resonance.implName
+    #   if resonance.implName:
+    #     resonance.implName = '%s@%s' % (implName, resonance.serial)
+    # defaultResonanceGroup.resonances = resonances
 
   # Upgrade old-style constraint lists
   for nmrConstraintStore in project.sortedNmrConstraintStores():
