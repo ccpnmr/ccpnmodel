@@ -58169,8 +58169,8 @@ class NmrProject(ccpnmodel.ccpncore.api.memops.Implementation.TopObject):
         dataDict['createdBy'] = root.__dict__.get('currentUserId')
         
         
-        # nc = self.newNmrChain(code='@-', details="Default NmrChain, used for ResonanceGroups not in other chains. Cannot be deleted or renamed.")
-        # objectsCreated.add(nc)
+        nc = self.newNmrChain(code='@-', details="Default NmrChain, used for ResonanceGroups not in other chains. Cannot be deleted or renamed.")
+        objectsCreated.add(nc)
         
         sampleStore = self.sampleStore
         if sampleStore is None:
