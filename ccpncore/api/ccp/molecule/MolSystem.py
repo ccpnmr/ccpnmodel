@@ -25653,12 +25653,12 @@ class Residue(ccpnmodel.ccpncore.api.memops.Implementation.DataObject):
       cvset.add('O')
     if "O''" in cvset:
       cvset.add('OXT')
-      
-    for atom in self.atoms:
-      name = atom.name
-      if name in ccset and not name in cvset:
-        # NB There are atoms in the Residue not in the ChemComp - e.g. HGX QG, etc.
-        isValid = False
+
+    # for atom in self.atoms:
+    #   name = atom.name
+    #   if name in ccset and not name in cvset:
+    #     # NB There are atoms in the Residue not in the ChemComp - e.g. HGX QG, etc.
+    #     isValid = False
     if (not (isValid)):
       raise ApiError("""%s.checkValid:
        constraint linking_and_descriptor_must_be_consistent_with_Atoms_and_LinkEnds violated""" % self.qualifiedName

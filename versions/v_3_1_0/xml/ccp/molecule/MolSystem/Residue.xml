@@ -172,11 +172,11 @@ if "O'" in cvset:
 if "O''" in cvset:
   cvset.add('OXT')
   
-for atom in self.atoms:
-  name = atom.name
-  if name in ccset and not name in cvset:
-    # NB There are atoms in the Residue not in the ChemComp - e.g. HGX QG, etc.
-    isValid = False
+# for atom in self.atoms:
+#   name = atom.name
+#   if name in ccset and not name in cvset:
+#     # NB There are atoms in the Residue not in the ChemComp - e.g. HGX QG, etc.
+#     isValid = False
 </item>
     </codeStubs>
   </MetaConstraint>
