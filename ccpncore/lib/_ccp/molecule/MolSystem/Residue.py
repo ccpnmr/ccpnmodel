@@ -4,7 +4,7 @@
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2024"
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2025"
 __credits__ = ("Ed Brooksbank, Morgan Hayward, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
                "Timothy J Ragan, Brian O Smith, Daniel Thompson",
                "Gary S Thompson & Geerten W Vuister")
@@ -15,9 +15,9 @@ __reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: Geerten Vuister $"
-__dateModified__ = "$dateModified: 2024-12-10 20:51:19 +0000 (Tue, December 10, 2024) $"
-__version__ = "$Revision: 3.3.0.develop $"
+__modifiedBy__ = "$modifiedBy: Luca Mureddu $"
+__dateModified__ = "$dateModified: 2025-10-28 15:56:20 +0000 (Tue, October 28, 2025) $"
+__version__ = "$Revision: 3.3.5 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -119,6 +119,8 @@ def getAtomNameDifferences(self) -> Tuple[List[str], List[str]]:
     chemComp = refChemCompVar.chemComp
     molType = chemComp.molType
     namingSystem = chemComp.findFirstNamingSystem(name='PDB_REMED')
+    if namingSystem is None:
+        return [], []
     linking = self.linking
 
     refAtomNames = set()
