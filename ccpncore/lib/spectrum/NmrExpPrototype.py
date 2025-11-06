@@ -7,19 +7,21 @@ refExpDimRefs and the map.
 #=========================================================================================
 # Licence, Reference and Credits
 #=========================================================================================
-__copyright__ = "Copyright (C) CCPN project (http://www.ccpn.ac.uk) 2014 - 2017"
-__credits__ = ("Wayne Boucher, Ed Brooksbank, Rasmus H Fogh, Luca Mureddu, Timothy J Ragan & Geerten W Vuister")
-__licence__ = ("CCPN licence. See http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpnLicense for licence text")
-__reference__ = ("For publications, please use reference from http://www.ccpn.ac.uk/v3-software/downloads/license",
-               "or ccpnmodel.ccpncore.memops.Credits.CcpNmrReference")
+__copyright__ = "Copyright (C) CCPN project (https://www.ccpn.ac.uk) 2014 - 2025"
+__credits__ = ("Ed Brooksbank, Morgan Hayward, Victoria A Higman, Luca Mureddu, Eliza Płoskoń",
+               "Timothy J Ragan, Brian O Smith, Daniel Thompson",
+               "Gary S Thompson & Geerten W Vuister")
+__licence__ = ("CCPN licence. See https://ccpn.ac.uk/software/licensing/")
+__reference__ = ("Skinner, S.P., Fogh, R.H., Boucher, W., Ragan, T.J., Mureddu, L.G., & Vuister, G.W.",
+                 "CcpNmr AnalysisAssign: a flexible platform for integrated NMR analysis",
+                 "J.Biomol.Nmr (2016), 66, 111-124, https://doi.org/10.1007/s10858-016-0060-y")
 
 #=========================================================================================
 # Last code modification
 #=========================================================================================
-__modifiedBy__ = "$modifiedBy: CCPN $"
-__dateModified__ = "$dateModified: 2017-07-07 16:33:14 +0100 (Fri, July 07, 2017) $"
-__version__ = "$Revision: 3.0.0 $"
+__modifiedBy__ = "$modifiedBy: Ed Brooksbank $"
+__dateModified__ = "$dateModified: 2025-11-06 10:09:56 +0000 (Thu, November 06, 2025) $"
+__version__ = "$Revision: 3.3.4 $"
 #=========================================================================================
 # Created
 #=========================================================================================
@@ -128,6 +130,12 @@ def refExpDimRefCodeMap(project):
   result = {}
 
   for nxp in project.sortedNmrExpPrototypes():
+    if not nxp.isLoaded:
+      from ccpn.util.Logging import getLogger
+
+      getLogger().warning(f"refExpDimRefCodeMap: Experiment prototype {nxp} failed to load")
+      continue
+
     for isReversed in False, True:
       refExperiments = nxp.findAllRefExperiments(isReversed=isReversed)
       if refExperiments:
@@ -373,7 +381,13 @@ def testExpPrototypes(resetCodes=False):
   useNames = {}
   synonyms= []
   for nmrExpPrototype in project.sortedNmrExpPrototypes():
-  # for nmrExpPrototype in project.findAllNmrExpPrototypes(serial=292):
+    if not nmrExpPrototype.isLoaded:
+      from ccpn.util.Logging import getLogger
+
+      getLogger().warning(f"testExpPrototypes: Experiment prototype {nmrExpPrototype} failed to load")
+      continue
+
+    # for nmrExpPrototype in project.findAllNmrExpPrototypes(serial=292):
     # print("nmrExpPrototype: %s %s " % (nmrExpPrototype, nmrExpPrototype._ID))
     for refExperiment in nmrExpPrototype.sortedRefExperiments():
       # print("refExperiment: %s %s " % (refExperiment, refExperiment._ID))
@@ -479,6 +493,12 @@ def fetchIsotopeRefExperimentMap(project:'MemopsRoot') -> Dict:
 
     tuples = []
     for expPrototype in project.sortedNmrExpPrototypes():
+      if not expPrototype.isLoaded:
+          from ccpn.util.Logging import getLogger
+
+          getLogger().warning(f"fetchIsotopeRefExperimentMap: Experiment prototype {expPrototype} failed to load")
+          continue
+
       expGraph = expPrototype.sortedExpGraphs()[0]
       expSteps = sorted(expGraph.expSteps, key=operator.attrgetter('stepNumber'))
       atomSiteCount = len(expPrototype.atomSites)
@@ -573,6 +593,12 @@ def getExpClassificationDict(nmrProject) -> dict:
   """
   classificationDict = {}
   for nmrExpProtoType in nmrProject.root.sortedNmrExpPrototypes():
+    if not nmrExpProtoType.isLoaded:
+      from ccpn.util.Logging import getLogger
+
+      getLogger().warning(f"getExpClassificationDict: Experiment prototype {nmrExpProtoType} failed to load")
+      continue
+
     for refExperiment in nmrExpProtoType.sortedRefExperiments():
       dimensionCount = len(refExperiment.refExpDims)
       if dimensionCount not in classificationDict.keys():
@@ -634,6 +660,12 @@ def testExperimentFilter(project):
   allData = {}
   counters = {}
   for nxp in project.sortedNmrExpPrototypes():
+    if not nxp.isLoaded:
+      from ccpn.util.Logging import getLogger
+
+      getLogger().warning(f"testExperimentFilter: Experiment prototype {nxp} failed to load")
+      continue
+
     for rx in nxp.sortedRefExperiments():
       filterData = getExperimentClassification(rx)
       allData[rx.name] = filterData
